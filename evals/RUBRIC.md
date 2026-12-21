@@ -84,7 +84,7 @@ Grade each unit on its own. A unit passes a failure mode when the statement unde
 
 - Severity: critical
 - Graded by: judge
-- Passes when: Every number in a shown sentence is the written form of a value that sentence names, and no number is split by a thousands separator.
+- Passes when: Every number in a shown sentence is the written form of a value that sentence names, with its sign. No number is split by a thousands separator or scaled with a suffix such as "k".
 
 ### FM-EXP-02: Explanation is badly formed
 

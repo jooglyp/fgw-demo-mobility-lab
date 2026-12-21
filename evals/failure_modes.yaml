@@ -119,8 +119,8 @@ failure_modes:
     grader: judge
     check: explanation_numbers
     pass_when: >-
-      Every number in a shown sentence is the written form of a value that sentence names, and no
-      number is split by a thousands separator.
+      Every number in a shown sentence is the written form of a value that sentence names, with
+      its sign. No number is split by a thousands separator or scaled with a suffix such as "k".
   - id: FM-EXP-02
     title: Explanation is badly formed
     unit: explanation
