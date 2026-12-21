@@ -4,7 +4,7 @@ Synthetic data from an invented network. Nothing here is a finding about a real 
 
 - Data: `fixtures/demand_history.csv`, sha256 `edb6eecf68f3`, 26 weeks of hourly boardings on seven routes
 - Folds: origin weeks 10, 14, 18, 22; each fold forecasts the 4 weeks from its origin using only earlier weeks
-- Code version: `no-git-revision`
+- Code version: `a5a5592cd52ac264b57d43e7d10bcf4cebd88807+uncommitted`
 - Models: `baseline` repeats the last observed week (seasonal naive). `full` is a Poisson regression on route, hour, day of week, the mean of the last four regular weeks and the published break calendar. `hour_only` is a Poisson regression on the hour alone; it is in the report to show a candidate that loses.
 - WAPE is the sum of absolute errors divided by the sum of actual boardings. MAE is in boardings per route and hour. Lower is better for both.
 
@@ -77,7 +77,7 @@ An interval around a forecast total S is S plus or minus q times the square root
 Rules `promotion-rules/2`: the candidate must lower the pooled WAPE by at least 2% of the baseline's, must not be worse than the baseline by more than 5% in any band or route, and an interval level is offered only when its fold 4 coverage is between 0.70 and 0.95.
 
 - `full`: **promote_candidate**. Intervals offered at: hour, band_week, route_week.
-- `hour_only`: **keep_baseline**. Intervals offered at: hour.
+- `hour_only`: **keep_baseline**.
   - overall WAPE 0.5611 against baseline 0.2534: relative gain -1.214 is below the required 0.020
   - band:am_peak: WAPE 0.5849 is worse than baseline 0.2498 beyond the tolerance
   - band:evening: WAPE 0.6049 is worse than baseline 0.2610 beyond the tolerance

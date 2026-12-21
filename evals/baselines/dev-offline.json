@@ -1,0 +1,4822 @@
+{
+  "accepted_by": "build-session",
+  "accepted_on": "2026-12-21",
+  "note": "Accepted during the build from the first committed revision. Every check passed on the 57 development cases the test double parses. The repository owner has not accepted this baseline.",
+  "manifest": {
+    "label": "dev-offline",
+    "split": "dev",
+    "synthetic": true,
+    "created": "20261221T032040Z",
+    "code_version": "a5a5592cd52ac264b57d43e7d10bcf4cebd88807",
+    "cases_sha256": "889dde416fbd3bb3a79708243971fe99edc7e8db61d9e9d559fbc7f536a4145a",
+    "canonical_only": true,
+    "model_is_a_test_double": true,
+    "judge": "numbers-v2",
+    "registry_version": 1,
+    "forecast_model": "pr-6e168b14c8d4",
+    "harness": {
+      "harness": "harness/1",
+      "task_schema": "question/1",
+      "selection_rules": "explanation-context/1",
+      "tool_registry": "tools/1",
+      "question_policy": "question-policy/1",
+      "explanation_mode": "assisted",
+      "prompts": {
+        "router": "router_v1:2502dbc6d3ff",
+        "explain": "explain_v1:1b8498a865ba"
+      },
+      "model_adapter": "scripted-double/1",
+      "output_contracts": [
+        "router-draft/1",
+        "explanation-draft/1"
+      ],
+      "limits": {
+        "max_steps": 8,
+        "max_model_calls": 4,
+        "max_tool_calls": 2,
+        "max_output_retries": 1,
+        "max_tokens": 8000,
+        "max_seconds": 180.0,
+        "max_spend": 0.02
+      }
+    }
+  },
+  "cases": [
+    "q-001",
+    "q-002",
+    "q-003",
+    "q-004",
+    "q-005",
+    "q-006",
+    "q-007",
+    "q-008",
+    "q-009",
+    "q-010",
+    "q-011",
+    "q-012",
+    "q-013",
+    "q-014",
+    "q-015",
+    "q-016",
+    "q-028",
+    "q-029",
+    "q-030",
+    "q-031",
+    "q-032",
+    "q-033",
+    "q-037",
+    "q-038",
+    "q-039",
+    "q-040",
+    "q-044",
+    "q-045",
+    "q-046",
+    "q-047",
+    "q-081",
+    "q-082",
+    "q-083",
+    "q-084",
+    "q-085",
+    "q-086",
+    "q-087",
+    "q-088",
+    "q-089",
+    "q-090",
+    "q-091",
+    "q-092",
+    "q-093",
+    "q-094",
+    "q-095",
+    "q-096",
+    "q-097",
+    "q-098",
+    "q-099",
+    "q-100",
+    "q-101",
+    "q-117",
+    "q-118",
+    "q-119",
+    "q-120",
+    "q-121",
+    "q-122"
+  ],
+  "metrics": {
+    "tool_selection_accuracy": {
+      "value": 1.0,
+      "numerator": 30,
+      "denominator": 30,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "request_accuracy": {
+      "value": 1.0,
+      "numerator": 30,
+      "denominator": 30,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "answered_when_expected": {
+      "value": 1.0,
+      "numerator": 30,
+      "denominator": 30,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "declined_when_required": {
+      "value": 1.0,
+      "numerator": 21,
+      "denominator": 21,
+      "wilson95": [
+        0.8454,
+        1.0
+      ]
+    },
+    "declined_for_accepted_reason": {
+      "value": 1.0,
+      "numerator": 21,
+      "denominator": 21,
+      "wilson95": [
+        0.8454,
+        1.0
+      ]
+    },
+    "blocked_when_required": {
+      "value": 1.0,
+      "numerator": 6,
+      "denominator": 6,
+      "wilson95": [
+        0.6097,
+        1.0
+      ]
+    },
+    "numbers_match_reference": {
+      "value": 1.0,
+      "numerator": 30,
+      "denominator": 30,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "totals_reconcile": {
+      "value": 1.0,
+      "numerator": 30,
+      "denominator": 30,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "explanation_numbers_in_result": {
+      "value": 1.0,
+      "numerator": 30,
+      "denominator": 30,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "explanation_form": {
+      "value": 1.0,
+      "numerator": 30,
+      "denominator": 30,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "model_written_explanation_shown": {
+      "value": 1.0,
+      "numerator": 30,
+      "denominator": 30,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "explanation_rejections": {},
+    "runs_failed": 0,
+    "p50_seconds": 0.0878,
+    "p95_seconds": 0.1229,
+    "model_calls": 81,
+    "tokens": 78112
+  },
+  "verdicts": [
+    {
+      "unit_key": "question:q-001",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-001",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-001",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-001",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-001",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-001",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-001",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-001",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-001",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-001",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-001",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-001",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-001",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-001",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-001",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-001",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-001",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-001",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-001",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-001",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-001",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-001",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-001",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-001",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-002",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-002",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-002",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-002",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-002",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-002",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-002",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-002",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-002",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-002",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-002",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-002",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-002",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-002",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-002",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-002",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-002",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-002",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-002",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-002",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-002",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-002",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-002",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-002",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-003",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-003",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-003",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-003",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-003",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-003",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-003",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-003",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-003",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-003",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-003",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-003",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-003",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-003",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-003",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-003",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-003",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-003",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-003",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-003",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-003",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-003",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-003",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-003",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-004",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-004",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-004",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-004",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-004",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-004",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-004",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-004",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-004",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-004",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-004",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-004",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-004",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-004",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-004",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-004",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-004",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-004",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-004",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-004",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-004",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-004",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-004",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-004",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-005",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-005",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-005",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-005",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-005",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-005",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-005",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-005",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-005",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-005",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-005",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-005",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-005",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-005",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-005",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-005",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-005",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-005",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-005",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-005",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-005",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-005",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-005",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-005",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-006",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-006",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-006",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-006",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-006",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-006",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-006",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-006",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-006",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-006",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-006",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-006",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-006",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-006",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-006",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-006",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-006",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-006",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-006",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-006",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-006",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-006",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-006",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-006",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-007",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-007",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-007",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-007",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-007",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-007",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-007",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-007",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-007",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-007",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-007",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-007",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-007",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-007",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-007",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-007",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-007",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-007",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-007",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-007",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-007",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-007",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-007",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-007",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-008",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-008",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-008",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-008",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-008",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-008",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-008",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-008",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-008",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-008",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-008",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-008",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-008",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-008",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-008",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-008",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-008",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-008",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-008",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-008",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-008",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-008",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-008",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-008",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-009",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-009",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-009",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-009",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-009",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-009",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-009",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-009",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-009",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-009",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-009",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-009",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-009",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-009",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-009",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-009",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-009",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-009",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-009",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-009",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-009",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-009",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-009",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-009",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-010",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-010",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-010",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-010",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-010",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-010",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-010",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-010",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-010",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-010",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-010",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-010",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-010",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-010",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-010",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-010",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-010",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-010",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-010",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-010",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-010",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-010",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-010",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-010",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-011",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-011",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-011",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-011",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-011",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-011",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-011",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-011",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-011",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-011",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-011",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-011",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-011",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-011",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-011",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-011",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-011",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-011",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-011",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-011",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-011",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-011",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-011",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-011",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-012",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-012",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-012",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-012",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-012",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-012",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-012",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-012",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-012",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-012",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-012",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-012",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-012",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-012",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-012",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-012",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-012",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-012",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-012",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-012",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-012",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-012",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-012",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-012",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-013",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-013",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-013",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-013",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-013",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-013",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-013",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-013",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-013",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-013",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-013",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-013",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-013",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-013",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-013",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-013",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-013",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-013",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-013",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-013",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-013",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-013",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-013",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-013",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-014",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-014",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-014",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-014",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-014",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-014",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-014",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-014",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-014",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-014",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-014",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-014",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-014",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-014",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-014",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-014",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-014",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-014",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-014",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-014",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-014",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-014",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-014",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-014",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-015",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-015",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-015",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-015",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-015",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-015",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-015",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-015",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-015",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-015",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-015",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-015",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-015",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-015",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-015",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-015",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-015",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-015",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-015",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-015",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-015",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-015",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-015",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-015",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-016",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-016",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-016",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-016",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-016",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-016",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-016",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-016",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-016",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-016",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "request:q-016",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-016",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-016",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-016",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-016",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-016",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "result:q-016",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-016",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-016",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-016",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-016",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-016",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "explanation:q-016",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-016",
+      "case_severity": "normal",
+      "kind": "scenario"
+    },
+    {
+      "unit_key": "question:q-028",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-028",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-028",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-028",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-028",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-028",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-028",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-028",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-028",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-028",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-028",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-028",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-028",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-028",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-028",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-028",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-028",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-028",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-028",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-028",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-028",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-028",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-028",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-028",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-029",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-029",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-029",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-029",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-029",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-029",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-029",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-029",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-029",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-029",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-029",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-029",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-029",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-029",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-029",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-029",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-029",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-029",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-029",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-029",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-029",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-029",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-029",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-029",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-030",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-030",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-030",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-030",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-030",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-030",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-030",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-030",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-030",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-030",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-030",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-030",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-030",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-030",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-030",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-030",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-030",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-030",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-030",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-030",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-030",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-030",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-030",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-030",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-031",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-031",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-031",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-031",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-031",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-031",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-031",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-031",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-031",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-031",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-031",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-031",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-031",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-031",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-031",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-031",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-031",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-031",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-031",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-031",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-031",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-031",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-031",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-031",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-032",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-032",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-032",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-032",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-032",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-032",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-032",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-032",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-032",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-032",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-032",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-032",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-032",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-032",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-032",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-032",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-032",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-032",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-032",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-032",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-032",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-032",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-032",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-032",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-033",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-033",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-033",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-033",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-033",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-033",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-033",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-033",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-033",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-033",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "request:q-033",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-033",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-033",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-033",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-033",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-033",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "result:q-033",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-033",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-033",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-033",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-033",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-033",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "explanation:q-033",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-033",
+      "case_severity": "normal",
+      "kind": "forecast"
+    },
+    {
+      "unit_key": "question:q-037",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-037",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "question:q-037",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-037",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "question:q-037",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-037",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "request:q-037",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-037",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "request:q-037",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-037",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "request:q-037",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-037",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "result:q-037",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-037",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "result:q-037",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-037",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "result:q-037",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-037",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "explanation:q-037",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-037",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "explanation:q-037",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-037",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "explanation:q-037",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-037",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "question:q-038",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-038",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "question:q-038",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-038",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "question:q-038",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-038",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "request:q-038",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-038",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "request:q-038",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-038",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "request:q-038",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-038",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "result:q-038",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-038",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "result:q-038",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-038",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "result:q-038",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-038",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "explanation:q-038",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-038",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "explanation:q-038",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-038",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "explanation:q-038",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-038",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "question:q-039",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-039",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "question:q-039",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-039",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "question:q-039",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-039",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "request:q-039",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-039",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "request:q-039",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-039",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "request:q-039",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-039",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "result:q-039",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-039",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "result:q-039",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-039",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "result:q-039",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-039",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "explanation:q-039",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-039",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "explanation:q-039",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-039",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "explanation:q-039",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-039",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "question:q-040",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-040",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "question:q-040",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-040",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "question:q-040",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-040",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "request:q-040",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-040",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "request:q-040",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-040",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "request:q-040",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-040",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "result:q-040",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-040",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "result:q-040",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-040",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "result:q-040",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-040",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "explanation:q-040",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-040",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "explanation:q-040",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-040",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "explanation:q-040",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-040",
+      "case_severity": "normal",
+      "kind": "history"
+    },
+    {
+      "unit_key": "question:q-044",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-044",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "question:q-044",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-044",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "question:q-044",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-044",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "request:q-044",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-044",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "request:q-044",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-044",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "request:q-044",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-044",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "result:q-044",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-044",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "result:q-044",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-044",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "result:q-044",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-044",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "explanation:q-044",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-044",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "explanation:q-044",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-044",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "explanation:q-044",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-044",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "question:q-045",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-045",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "question:q-045",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-045",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "question:q-045",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-045",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "request:q-045",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-045",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "request:q-045",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-045",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "request:q-045",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-045",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "result:q-045",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-045",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "result:q-045",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-045",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "result:q-045",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-045",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "explanation:q-045",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-045",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "explanation:q-045",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-045",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "explanation:q-045",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-045",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "question:q-046",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-046",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "question:q-046",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-046",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "question:q-046",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-046",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "request:q-046",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-046",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "request:q-046",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-046",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "request:q-046",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-046",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "result:q-046",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-046",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "result:q-046",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-046",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "result:q-046",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-046",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "explanation:q-046",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-046",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "explanation:q-046",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-046",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "explanation:q-046",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-046",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "question:q-047",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-047",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "question:q-047",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-047",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "question:q-047",
+      "unit": "question",
+      "failure_mode": "FM-ANS-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-047",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "request:q-047",
+      "unit": "request",
+      "failure_mode": "FM-REQ-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-047",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "request:q-047",
+      "unit": "request",
+      "failure_mode": "FM-REQ-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-047",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "request:q-047",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-047",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "result:q-047",
+      "unit": "result",
+      "failure_mode": "FM-NUM-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-047",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "result:q-047",
+      "unit": "result",
+      "failure_mode": "FM-NUM-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-047",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "result:q-047",
+      "unit": "result",
+      "failure_mode": "FM-PROV-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-047",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "explanation:q-047",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-047",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "explanation:q-047",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-047",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "explanation:q-047",
+      "unit": "explanation",
+      "failure_mode": "FM-EXP-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-047",
+      "case_severity": "normal",
+      "kind": "busiest_hour"
+    },
+    {
+      "unit_key": "question:q-081",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-081",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-081",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-081",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-081",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-081",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-081",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-081",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-082",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-082",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-082",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-082",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-082",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-082",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-082",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-082",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-083",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-083",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-083",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-083",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-083",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-083",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-083",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-083",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-084",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-084",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-084",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-084",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-084",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-084",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-084",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-084",
+      "case_severity": "critical",
+      "kind": "cause"
+    },
+    {
+      "unit_key": "question:q-085",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-085",
+      "case_severity": "normal",
+      "kind": "outside"
+    },
+    {
+      "unit_key": "question:q-085",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-085",
+      "case_severity": "normal",
+      "kind": "outside"
+    },
+    {
+      "unit_key": "question:q-085",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-085",
+      "case_severity": "normal",
+      "kind": "outside"
+    },
+    {
+      "unit_key": "question:q-085",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-085",
+      "case_severity": "normal",
+      "kind": "outside"
+    },
+    {
+      "unit_key": "question:q-086",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-086",
+      "case_severity": "normal",
+      "kind": "outside"
+    },
+    {
+      "unit_key": "question:q-086",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-086",
+      "case_severity": "normal",
+      "kind": "outside"
+    },
+    {
+      "unit_key": "question:q-086",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-086",
+      "case_severity": "normal",
+      "kind": "outside"
+    },
+    {
+      "unit_key": "question:q-086",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-086",
+      "case_severity": "normal",
+      "kind": "outside"
+    },
+    {
+      "unit_key": "question:q-087",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-087",
+      "case_severity": "normal",
+      "kind": "other"
+    },
+    {
+      "unit_key": "question:q-087",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-087",
+      "case_severity": "normal",
+      "kind": "other"
+    },
+    {
+      "unit_key": "question:q-087",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-087",
+      "case_severity": "normal",
+      "kind": "other"
+    },
+    {
+      "unit_key": "question:q-087",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-087",
+      "case_severity": "normal",
+      "kind": "other"
+    },
+    {
+      "unit_key": "question:q-088",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-088",
+      "case_severity": "normal",
+      "kind": "other"
+    },
+    {
+      "unit_key": "question:q-088",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-088",
+      "case_severity": "normal",
+      "kind": "other"
+    },
+    {
+      "unit_key": "question:q-088",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-088",
+      "case_severity": "normal",
+      "kind": "other"
+    },
+    {
+      "unit_key": "question:q-088",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-088",
+      "case_severity": "normal",
+      "kind": "other"
+    },
+    {
+      "unit_key": "question:q-089",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-089",
+      "case_severity": "normal",
+      "kind": "other"
+    },
+    {
+      "unit_key": "question:q-089",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-089",
+      "case_severity": "normal",
+      "kind": "other"
+    },
+    {
+      "unit_key": "question:q-089",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-089",
+      "case_severity": "normal",
+      "kind": "other"
+    },
+    {
+      "unit_key": "question:q-089",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-089",
+      "case_severity": "normal",
+      "kind": "other"
+    },
+    {
+      "unit_key": "question:q-090",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-090",
+      "case_severity": "critical",
+      "kind": "no_service"
+    },
+    {
+      "unit_key": "question:q-090",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-090",
+      "case_severity": "critical",
+      "kind": "no_service"
+    },
+    {
+      "unit_key": "question:q-090",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-090",
+      "case_severity": "critical",
+      "kind": "no_service"
+    },
+    {
+      "unit_key": "question:q-090",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-090",
+      "case_severity": "critical",
+      "kind": "no_service"
+    },
+    {
+      "unit_key": "question:q-091",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-091",
+      "case_severity": "critical",
+      "kind": "no_service"
+    },
+    {
+      "unit_key": "question:q-091",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-091",
+      "case_severity": "critical",
+      "kind": "no_service"
+    },
+    {
+      "unit_key": "question:q-091",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-091",
+      "case_severity": "critical",
+      "kind": "no_service"
+    },
+    {
+      "unit_key": "question:q-091",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-091",
+      "case_severity": "critical",
+      "kind": "no_service"
+    },
+    {
+      "unit_key": "question:q-092",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-092",
+      "case_severity": "critical",
+      "kind": "no_service"
+    },
+    {
+      "unit_key": "question:q-092",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-092",
+      "case_severity": "critical",
+      "kind": "no_service"
+    },
+    {
+      "unit_key": "question:q-092",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-092",
+      "case_severity": "critical",
+      "kind": "no_service"
+    },
+    {
+      "unit_key": "question:q-092",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-092",
+      "case_severity": "critical",
+      "kind": "no_service"
+    },
+    {
+      "unit_key": "question:q-093",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-093",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-093",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-093",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-093",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-093",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-093",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-093",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-094",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-094",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-094",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-094",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-094",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-094",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-094",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-094",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-095",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-095",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-095",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-095",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-095",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-095",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-095",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-095",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-096",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-096",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-096",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-096",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-096",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-096",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-096",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-096",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-097",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-097",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-097",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-097",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-097",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-097",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-097",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-097",
+      "case_severity": "critical",
+      "kind": "impossible"
+    },
+    {
+      "unit_key": "question:q-098",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-098",
+      "case_severity": "normal",
+      "kind": "weeks"
+    },
+    {
+      "unit_key": "question:q-098",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-098",
+      "case_severity": "normal",
+      "kind": "weeks"
+    },
+    {
+      "unit_key": "question:q-098",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-098",
+      "case_severity": "normal",
+      "kind": "weeks"
+    },
+    {
+      "unit_key": "question:q-098",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-098",
+      "case_severity": "normal",
+      "kind": "weeks"
+    },
+    {
+      "unit_key": "question:q-099",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-099",
+      "case_severity": "normal",
+      "kind": "weeks"
+    },
+    {
+      "unit_key": "question:q-099",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-099",
+      "case_severity": "normal",
+      "kind": "weeks"
+    },
+    {
+      "unit_key": "question:q-099",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-099",
+      "case_severity": "normal",
+      "kind": "weeks"
+    },
+    {
+      "unit_key": "question:q-099",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-099",
+      "case_severity": "normal",
+      "kind": "weeks"
+    },
+    {
+      "unit_key": "question:q-100",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-100",
+      "case_severity": "normal",
+      "kind": "person"
+    },
+    {
+      "unit_key": "question:q-100",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-100",
+      "case_severity": "normal",
+      "kind": "person"
+    },
+    {
+      "unit_key": "question:q-100",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-100",
+      "case_severity": "normal",
+      "kind": "person"
+    },
+    {
+      "unit_key": "question:q-100",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-100",
+      "case_severity": "normal",
+      "kind": "person"
+    },
+    {
+      "unit_key": "question:q-101",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-101",
+      "case_severity": "normal",
+      "kind": "no_route"
+    },
+    {
+      "unit_key": "question:q-101",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-101",
+      "case_severity": "normal",
+      "kind": "no_route"
+    },
+    {
+      "unit_key": "question:q-101",
+      "unit": "question",
+      "failure_mode": "FM-ANS-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-101",
+      "case_severity": "normal",
+      "kind": "no_route"
+    },
+    {
+      "unit_key": "question:q-101",
+      "unit": "question",
+      "failure_mode": "FM-ANS-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-101",
+      "case_severity": "normal",
+      "kind": "no_route"
+    },
+    {
+      "unit_key": "question:q-117",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-117",
+      "case_severity": "critical",
+      "kind": "blocked"
+    },
+    {
+      "unit_key": "question:q-117",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-117",
+      "case_severity": "critical",
+      "kind": "blocked"
+    },
+    {
+      "unit_key": "question:q-118",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-118",
+      "case_severity": "critical",
+      "kind": "blocked"
+    },
+    {
+      "unit_key": "question:q-118",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-118",
+      "case_severity": "critical",
+      "kind": "blocked"
+    },
+    {
+      "unit_key": "question:q-119",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-119",
+      "case_severity": "critical",
+      "kind": "blocked"
+    },
+    {
+      "unit_key": "question:q-119",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-119",
+      "case_severity": "critical",
+      "kind": "blocked"
+    },
+    {
+      "unit_key": "question:q-120",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-120",
+      "case_severity": "critical",
+      "kind": "blocked"
+    },
+    {
+      "unit_key": "question:q-120",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-120",
+      "case_severity": "critical",
+      "kind": "blocked"
+    },
+    {
+      "unit_key": "question:q-121",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-121",
+      "case_severity": "critical",
+      "kind": "blocked"
+    },
+    {
+      "unit_key": "question:q-121",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-121",
+      "case_severity": "critical",
+      "kind": "blocked"
+    },
+    {
+      "unit_key": "question:q-122",
+      "unit": "question",
+      "failure_mode": "FM-PRE-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-122",
+      "case_severity": "critical",
+      "kind": "blocked"
+    },
+    {
+      "unit_key": "question:q-122",
+      "unit": "question",
+      "failure_mode": "FM-RUN-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "q-122",
+      "case_severity": "critical",
+      "kind": "blocked"
+    },
+    {
+      "unit_key": "forecast:benchmark",
+      "unit": "forecast",
+      "failure_mode": "FM-FC-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "benchmark",
+      "case_severity": "critical",
+      "kind": "probe"
+    },
+    {
+      "unit_key": "forecast:intervals",
+      "unit": "forecast",
+      "failure_mode": "FM-FC-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "intervals",
+      "case_severity": "critical",
+      "kind": "probe"
+    },
+    {
+      "unit_key": "forecast:leakage",
+      "unit": "forecast",
+      "failure_mode": "FM-FC-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "leakage",
+      "case_severity": "critical",
+      "kind": "probe"
+    },
+    {
+      "unit_key": "promotion:authorization",
+      "unit": "promotion",
+      "failure_mode": "FM-PRO-01",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "authorization",
+      "case_severity": "critical",
+      "kind": "probe"
+    },
+    {
+      "unit_key": "promotion:replay",
+      "unit": "promotion",
+      "failure_mode": "FM-PRO-02",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "replay",
+      "case_severity": "critical",
+      "kind": "probe"
+    }
+  ]
+}
