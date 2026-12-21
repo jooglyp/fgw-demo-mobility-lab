@@ -16,10 +16,10 @@ Status values:
 | Seasonal-naive baseline and a Poisson regression | `forecast.py` | Tested |
 | Features that use nothing from the forecast origin on | `features.py`, probe FM-FC-02, `tests/unit/test_data_and_features.py` | Tested: changing every value from the origin on leaves the features unchanged |
 | Time-ordered folds, error by band, route and week of horizon | `benchmark.py`, `evals/reports/forecast-benchmark.md` | Tested |
-| A slice with a zero denominator is reported as undefined | `benchmark.py`, probe FM-FC-03 | Tested |
+| A slice with a zero denominator is reported as undefined | `benchmark.py`, `test_a_slice_with_no_actual_demand_has_an_undefined_wape_not_zero` | Tested |
 | Intervals sized from past errors, with coverage checked on a later fold | `benchmark.py` | Tested |
 | A candidate that loses to the baseline is not put forward | `benchmark.decide`, `test_a_candidate_that_loses_to_the_baseline_is_not_put_forward` | Tested with a deliberately weak candidate |
-| A sealed future window scored once | `data.load_future_window`, `evalkit/benchmark_report.py` | Tested that other code paths cannot read it. The scoring run itself is recorded in `evals/reports/` |
+| A sealed future window scored once | `data.load_future_window`, `evalkit/benchmark_report.py` | Sealed by convention: the loader demands a stated purpose and a test checks that no other module names the file. The generator writes it and compares its bytes. The scoring run is recorded in `evals/reports/final-scoring.md` |
 | Versioned features, artifacts named by content hash, an experiment record per run | `features.py`, `forecast.py`, `pipeline.py` | Tested |
 | Hyperparameter search, model families beyond the two, probabilistic forecasts | Not built | Out of scope |
 

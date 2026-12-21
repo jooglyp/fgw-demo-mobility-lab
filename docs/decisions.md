@@ -74,6 +74,6 @@ The regression is fitted by Newton's method in about 60 lines of numpy with a sm
 
 **Decision.** A batch request with `candidate: baseline` fits nothing and puts the seasonal-naive baseline forward. It goes through the same review and the same executor. There is no shortcut for one person.
 
-**Result.** Tested: fall back, ask a question (the answer names the baseline version and offers an interval only at the level where the baseline's coverage passed), fall back again (nothing to propose), promote the full model again (the same artifact version as before, because versions are content hashes).
+**Result.** Tested: fall back, ask a question (the answer names the baseline version and carries no interval, because the baseline's intervals passed the coverage check at the hourly level only and the tools report totals per band and per route), fall back again (nothing to propose), promote the full model again (the same artifact version as before, because versions are content hashes).
 
 **Cost.** A fallback needs two people and a few seconds of batch time. For a model that is producing wrong answers right now that may be too slow, and the lab has no switch that stops answering.

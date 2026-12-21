@@ -11,9 +11,9 @@ All data is synthetic. Nothing here has been deployed. Sections marked design on
 | Which model is in service | Executor only | Tools, `/api/model` | one row in `kv` |
 | Runs and their saved steps | API (create), worker (advance) | API | `runs` |
 | Approvals | API, on a reviewer's decision | Executor | `approvals` |
-| Promotions | Executor, once per effect key | Audit readers | `promotions` |
+| Promotions | Executor, once per effect key, in one transaction with the pointer to the model in service and the run status | Audit readers | `promotions` |
 | Audit events | Every state change | `/api/pipeline/runs/{id}/audit` | `audit`, append only |
-| Question runs: request, result, explanation, usage, harness manifest | API | The asker | `runs` |
+| Question runs: request, result, explanation, usage, harness manifest | API | The asker and anyone with the operator role | `runs` |
 | Experiment record of a batch run | Worker | People | a JSON file under `var/experiments` |
 
 The question text is stored with its own run so the asker can read the answer back. It is not written to the audit trail and not to trace attributes. A test checks both.

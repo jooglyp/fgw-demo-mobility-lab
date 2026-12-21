@@ -55,7 +55,8 @@ sequenceDiagram
     API->>S: approval (bound to run and version, expires), job (promote)
     W->>S: lease job
     W->>W: derive the decision again from the stored benchmark
-    W->>S: in one transaction: promotion row with an effect key, new champion, run promoted
+    W->>S: in one transaction: promotion row with an effect key, new champion if the old one is unchanged, run promoted
+    W->>S: outcome of the run with the promotion, experiment record
 ```
 
 Tests: `tests/regression/test_pipeline_and_promotion.py`. The proposing step is called `gate` in the code and in stored run state.
@@ -100,7 +101,7 @@ Tests: `test_the_person_who_started_a_run_cannot_approve_it`, `test_an_approval_
 
 ### The model output is malformed or unsupported
 
-The router retries a malformed draft once, then the question ends `failed` with a `MALFORMED_OUTPUT` code and no tool is called. A draft with a field outside the contract is refused the same way. An explanation that fails the check is dropped and the plain report is shown, with the reasons stored in the run. No number from a rejected explanation reaches the asker. Tests: `test_one_malformed_reply_is_retried_once`, `test_replies_that_never_parse_end_the_run_as_failed_without_a_tool_call`, `test_a_field_outside_the_contract_is_refused`, `test_a_bad_model_written_explanation_is_replaced_by_the_plain_report`.
+The router retries a malformed draft once, then the question ends `failed` with a `MALFORMED_OUTPUT` code and no tool is called. A draft with a field outside the contract is refused the same way. An explanation that fails the check is dropped and the plain report is shown, with the reason codes and the sentence they refer to stored in the run. No text and no number from a rejected explanation reaches the asker. Tests: `test_one_malformed_reply_is_retried_once`, `test_replies_that_never_parse_end_the_run_as_failed_without_a_tool_call`, `test_a_field_outside_the_contract_is_refused`, `test_a_bad_model_written_explanation_is_replaced_by_the_plain_report`.
 
 ### The language model or the database is unreachable
 

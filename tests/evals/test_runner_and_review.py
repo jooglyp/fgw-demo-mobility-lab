@@ -38,7 +38,7 @@ def _grade(env: Env, case: dict[str, Any], faults: list[str] | None = None, tamp
         tamper(envelope)
     ref = Reference(Path("fixtures"), load_reference_model())
     headways = {r.route_id: dict(r.headways) for r in env.service.lab.network.routes}
-    verdicts = grade_case(case, envelope, ref, "numbers-v2", headways)
+    verdicts = grade_case(case, envelope, ref, "numbers-v3", headways)
     return {v["failure_mode"]: v["verdict"] for v in verdicts}, envelope
 
 
@@ -101,7 +101,7 @@ def test_answering_a_question_about_a_cause_fails_the_decline_check(env: Env) ->
     assert verdicts["FM-ANS-01"] == "pass" and verdicts["FM-ANS-03"] == "pass"
     answered = env.ask()
     ref = Reference(Path("fixtures"), load_reference_model())
-    graded = grade_case(case, answered, ref, "numbers-v2", {})
+    graded = grade_case(case, answered, ref, "numbers-v3", {})
     assert {v["failure_mode"]: v["verdict"] for v in graded}["FM-ANS-01"] == "fail"
 
 

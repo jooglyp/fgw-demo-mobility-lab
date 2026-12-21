@@ -101,16 +101,16 @@
  "features_version": "features/3",
  "intercept": 1.40731081,
  "intervals": {
-  "benchmark_id": "bench-6a14c98e23d2",
+  "benchmark_id": "bench-7caeb48a45bb",
   "factors": {
-   "band_week": 5.8018,
-   "hour": 2.5363,
-   "route_week": 9.583
+   "band_week": 6.2825,
+   "hour": 2.5142,
+   "route_week": 10.1098
   },
   "nominal": 0.8
  },
  "kind": "poisson-regression",
- "model_version": "pr-6e168b14c8d4",
+ "model_version": "pr-8cb3107ef02b",
  "network_sha256": "677628c5113f01b4db79e0483d6471a33eddccbb0a90d9af50e59c705f4a3586",
  "origin_date": "2031-03-03",
  "origin_week": 26,

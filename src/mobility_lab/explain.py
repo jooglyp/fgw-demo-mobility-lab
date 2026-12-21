@@ -28,13 +28,33 @@ NUMBER = re.compile(r"\d+(?:\.\d+)?")
 _GROUPED = re.compile(r"\d[,\u202f ]\d{3}\b")  # 1,516 or 1 516: a number split by a separator
 # A unit word right after a number, and the word that must then be in the value's unit.
 _UNIT_AFTER = re.compile(
-    r"^\s*(?:-|\u2013)?\s*(percent|%|minutes?|mins?|boardings?|riders?|passengers?|departures?|trips?|"
-    r"vehicle hours?|seats?|weeks?|hours?)\b",
+    r"^\s*(?:-|\u2013)?\s*(percent|per cent|%|minutes?|mins?|boardings?|riders?|passengers?|"
+    r"departures?|trips?|vehicle hours?|seats?|weeks?|hours?)(?![A-Za-z])"
+    r"(?:\s+(?:per|a|an|each|every)\s+([A-Za-z]+))?",
+    re.I,
+)
+# A minus sign that belongs to the number after it: attached to it and not to a word or a
+# number before it. The hyphen of a range ("2456-3066", "2456 - 3066") is not a sign.
+_SIGN_BEFORE = re.compile(r"(?:^|[\s(])[-\u2212]$")
+# A number that is scaled or combined into another number: 3.5k, 3.5 thousand, 3184/2761, 7½.
+_SCALED_AFTER = re.compile(
+    r"^\s?(?:k|m|bn|thousand|million|billion|hundred|dozen)\b|^\s?[/*x\u00d7]\s?\d|^[\u00bd\u00bc\u00be]",
+    re.I,
+)
+_COMBINED_BEFORE = re.compile(r"\d\s?[/*x\u00d7]\s?$", re.I)
+# Quantities written in words. The check cannot compare them with a value, so a sentence that
+# has one is not shown.
+_NUMBER_WORDS = re.compile(
+    r"\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|"
+    r"sixty|seventy|eighty|ninety|hundreds?|thousands?|millions?|dozens?|twice|thrice|"
+    r"doubl(?:e|es|ed|ing)|tripl(?:e|es|ed|ing)|quadrupl(?:e|es|ed|ing)|hal(?:f|ve|ves|ved|ving)|"
+    r"thirds?|quarters?|[a-z]+fold)\b",
     re.I,
 )
 _UNIT_FAMILY = {
     "percent": "percent",
     "%": "percent",
+    "per cent": "percent",
     "minute": "minutes",
     "min": "minutes",
     "boarding": "boardings",
@@ -184,6 +204,32 @@ def _unit_family(word: str) -> str:
     return _UNIT_FAMILY.get(word, word)
 
 
+def _unit_problem(value: Value, word: str, rate: str | None) -> bool:
+    """Does the unit written after a number disagree with the unit of ``value``?
+
+    "boardings per week" has the head "boardings" and the rate "week". The written word must
+    be of the head's family, and a written rate must be the value's rate.
+    """
+    head, _, per = value.unit.partition(" per ")
+    if _unit_family(word) != _unit_family(head):
+        return True
+    return rate is not None and _unit_family(rate) != _unit_family(per)
+
+
+def _number_problem(value: Value, negative: bool, falls: bool, after: str) -> str | None:
+    """Why this value cannot be what the text wrote, or None when it fits."""
+    below_zero = value.display.startswith("-")
+    if negative and not below_zero:
+        return "SIGN_MISMATCH"
+    # The size of a negative value without its sign needs a word that says it goes down.
+    if below_zero and not negative and not falls:
+        return "SIGN_MISMATCH"
+    unit = _UNIT_AFTER.match(after)
+    if unit and _unit_problem(value, unit.group(1), unit.group(2)):
+        return "UNIT_MISMATCH"
+    return None
+
+
 def check(
     draft: ExplanationDraft, result: ToolResult, allowed: list[Value]
 ) -> list[tuple[str, str]]:
@@ -195,28 +241,36 @@ def check(
         where = f"sentence {number}"
         unknown = [vid for vid in sentence.values if vid not in by_id]
         if unknown:
-            found.append(("UNKNOWN_VALUE_ID", f"{where}: {','.join(unknown)}"))
+            found.append(("UNKNOWN_VALUE_ID", where))
         cited = [by_id[vid] for vid in sentence.values if vid in by_id]
         cited_anywhere.update(v.id for v in cited)
         if not cited:
             found.append(("SENTENCE_WITHOUT_VALUE", where))
         text = sentence.text
+        # The details below say where and what kind, never the text or the number that was
+        # rejected: they are returned to the asker.
         if _GROUPED.search(text):
             found.append(("NUMBER_NOT_IN_RESULT", f"{where}: a number is written with a separator"))
-        displays = {v.display.lstrip("-"): v for v in cited}
+        if _NUMBER_WORDS.search(text):
+            found.append(("NUMBER_IN_WORDS", where))
+        up, down = bool(_UP.search(text)), bool(_DOWN.search(text))
         for match in NUMBER.finditer(text):
-            value = displays.get(match.group())
-            if value is None:
-                found.append(("NUMBER_NOT_IN_RESULT", f"{where}: {match.group()}"))
+            before, after = text[: match.start()], text[match.end() :]
+            if _SCALED_AFTER.match(after) or _COMBINED_BEFORE.search(before):
+                found.append(("NUMBER_NOT_IN_RESULT", f"{where}: a number is scaled or combined"))
                 continue
-            unit = _UNIT_AFTER.match(text[match.end() :])
-            if unit and _unit_family(unit.group(1)) not in value.unit:
-                found.append(("UNIT_MISMATCH", f"{where}: {match.group()} {unit.group(1)}"))
+            candidates = [v for v in cited if v.display.lstrip("-") == match.group()]
+            if not candidates:
+                found.append(("NUMBER_NOT_IN_RESULT", f"{where}: a number that is no cited value"))
+                continue
+            negative = bool(_SIGN_BEFORE.search(before))
+            problems = [_number_problem(v, negative, down and not up, after) for v in candidates]
+            if all(problems):
+                found.append((problems[0] or "", where))
         if _CAUSAL.search(text):
             found.append(("CAUSAL_OR_CERTAIN_CLAIM", where))
         signed = [v for v in cited if v.id in SIGNED and isinstance(v.value, int | float)]
         if signed:
-            up, down = bool(_UP.search(text)), bool(_DOWN.search(text))
             sign = signed[0].value or 0
             if (
                 (sign < 0 and up and not down)

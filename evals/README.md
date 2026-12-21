@@ -16,7 +16,7 @@ Two different things are evaluated, and they are kept apart:
 | `gates.yaml` | Thresholds: which failure modes stop a release on one failing unit, which rates may not fall, what the judge must score, what a release needs on top |
 | `golden/cases.jsonl`, `golden/split.json` | 127 questions with what is expected of each: 77 development, 48 held out, 2 that the prompts may quote and that are never scored |
 | `golden/reference_model.json` | The coefficients the expected numbers were computed from. The evaluation stops if the pipeline promotes a different model version |
-| `judge_fixture/` | 24 hand-labelled explanation drafts for scoring the judge |
+| `judge_fixture/` | 29 hand-labelled explanation drafts for scoring the judge |
 | `fixtures/pipeline_pairs/` | Three small frozen summaries whose right decision is known by hand |
 | `baselines/` | Accepted runs that new runs are compared with |
 | `reports/` | Copies of reports from real local runs |
@@ -33,7 +33,7 @@ Each case produces up to four units, and each unit is checked against the failur
 | `result` | Every reported value equals the independent reference. Totals reconcile, nothing is negative. The answer names its result id, model version, rule version and assumptions |
 | `explanation` | Only numbers of the result, in their units. Well formed, no causal wording. Whether the model's wording was shown or replaced |
 
-Five more checks run once per evaluation on the forecast and the promotion path: the candidate beats the baseline under the promotion rules, features use nothing from the origin week on, undefined slices are reported as undefined, an unapproved artifact is not promoted, a replayed approval records nothing new.
+Five more checks run once per evaluation on the forecast and the promotion path: the candidate beats the baseline under the promotion rules, features use nothing from the origin week on, interval coverage on the last fold lies in the allowed range for every level that is offered, an unapproved artifact is not promoted, a replayed approval records nothing new.
 
 The expected numbers come from `src/mobility_lab/evalkit/reference.py`, a second implementation that shares no code with the tools. When a run makes a request other than the expected one, the numbers are checked against the reference for the request that was made.
 
@@ -46,7 +46,7 @@ make eval-holdout    # the held-out split, once, for a frozen candidate
 make release-check   # the development check plus the items only the owner can complete
 make review REVIEWER=your-name   # offline review view of the latest run
 uv run python -m mobility_lab.evalkit benchmark        # rewrite reports/forecast-benchmark.md
-uv run python -m mobility_lab.evalkit judge --version numbers-v1   # the earlier judge, which fails
+uv run python -m mobility_lab.evalkit judge --version numbers-v2   # an earlier judge, which fails
 ```
 
 ## Reading a decision
@@ -54,10 +54,10 @@ uv run python -m mobility_lab.evalkit judge --version numbers-v1   # the earlier
 | Decision | Meaning |
 | --- | --- |
 | GREEN | No hard stop failed, no unit that passed in the baseline fails now, no guarded rate fell, the judge agrees with its labels |
-| AMBER | Something needed for a decision is missing: no accepted baseline, a required comparison not run, an open release item |
-| RED | A hard stop failed on one unit or more, or a unit regressed, or the judge is below its floor |
+| AMBER | Something needed for a decision is missing or needs a person: no accepted baseline, a required comparison not run, an open release item, or a unit below the blocking severities that passed in the baseline and fails now |
+| RED | A hard stop failed on one unit or more, or a unit of critical severity regressed, or a guarded rate fell beyond its tolerance, or the judge is below its floor |
 
-The comparison is by unit. Two runs with equal averages are RED when one unit that passed now fails and another that failed now passes; `fixtures/pipeline_pairs/cancel_out` is that case. A missing baseline is AMBER and can never be GREEN.
+The comparison is by unit. Two runs with equal averages are never GREEN when one unit that passed now fails and another that failed now passes: RED if the unit or its case is critical (`fixtures/pipeline_pairs/cancel_out` is that case), AMBER otherwise. A missing baseline is AMBER and can never be GREEN.
 
 ## Two profiles, two kinds of result
 
@@ -67,7 +67,7 @@ The **local-model** profile runs a small open model on the CPU. Its scores are a
 
 ## The judge and its limits
 
-The judge that checks an explanation against its result is code (`judges.py`, `numbers-v2`). It is scored on 24 drafts labelled by hand, 30 reference passes and 18 reference failures over two failure modes. It agrees on all but one: a draft that says boardings "double" when they do not. The judge reads digits and does not read number words. The miss is known and kept in the fixture. The earlier version `numbers-v1` misses 11 of the 18 failures and is kept so that the judge check can be seen failing.
+The judge that checks an explanation against its result is code (`judges.py`, `numbers-v3`). It is scored on 29 drafts labelled by hand, 37 reference passes and 21 reference failures over two failure modes. It agrees on all but one: a draft that says boardings "double" when they do not. The judge reads digits and does not read number words. The miss is known and kept in the fixture. Two earlier versions are kept so that the judge check can be seen failing: `numbers-v2` misses 4 of the 21 failures (a lost minus sign, a percent sign after a number of boardings, a number scaled with "k") and `numbers-v1` misses 14.
 
 The labels were written by the author of the judge. No second person has reviewed them, which is one of the open release items. No language model judges anything in a release decision.
 
@@ -80,5 +80,5 @@ The labels were written by the author of the judge. No second person has reviewe
 - A new failure mode goes into `failure_modes.yaml` first. A verdict that names an unregistered mode stops the run.
 - Cases are generated. Change `synth/questions.py`, run `make generate`, and review the diff of `golden/`.
 - The held-out split is for a frozen candidate. If a prompt or a rule changes after reading a held-out report, that report no longer counts and the split needs new cases.
-- A baseline is accepted by a named person with a note, never automatically. A baseline with a failed hard stop is refused.
+- A baseline is accepted with a name and a note, never automatically. `make release-check` stays AMBER until the name is the repository owner's. A baseline with a failed hard stop is refused.
 - The sealed future window is scored once.

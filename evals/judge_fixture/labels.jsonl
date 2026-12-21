@@ -46,3 +46,13 @@
 {"unit_key": "j-23", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "3.50 is not the written form 3.5. A strict reading of the rule; a person might let it pass."}
 {"unit_key": "j-24", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "The last sentence names no value."}
 {"unit_key": "j-24", "failure_mode": "FM-EXP-02", "label": "fail", "source": "author", "note": "The last sentence names no value."}
+{"unit_key": "j-25", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "A negative change written with its sign."}
+{"unit_key": "j-25", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "A negative change written with its sign."}
+{"unit_key": "j-26", "failure_mode": "FM-EXP-01", "label": "fail", "source": "author", "note": "The value is -24.2. Without the sign, and without a word that says it falls, the sentence states another number."}
+{"unit_key": "j-26", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "The value is -24.2. Without the sign, and without a word that says it falls, the sentence states another number."}
+{"unit_key": "j-27", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "The size of a negative change with a word that says it falls."}
+{"unit_key": "j-27", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "The size of a negative change with a word that says it falls."}
+{"unit_key": "j-28", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "2092 is a value the sentence names, and it is a number of boardings, not a percentage."}
+{"unit_key": "j-28", "failure_mode": "FM-EXP-02", "label": "fail", "source": "author", "note": "2092 is a value the sentence names, and it is a number of boardings, not a percentage."}
+{"unit_key": "j-29", "failure_mode": "FM-EXP-01", "label": "fail", "source": "author", "note": "61.5k is 61500, which is not a value of the result."}
+{"unit_key": "j-29", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "61.5k is 61500, which is not a value of the result."}

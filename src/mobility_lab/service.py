@@ -152,6 +152,7 @@ class LabService:
             draft, attempts = route_question(
                 model, text, lab.network, harness.router_prompt, harness.limits.max_output_retries
             )
+        known_routes = {r.route_id for r in lab.network.routes}
         self._audit(
             run_id,
             trace_id,
@@ -159,7 +160,9 @@ class LabService:
             "router",
             {
                 "intent": draft.intent,
-                "route_id": draft.route_id,
+                # The draft is model output and not yet checked. Only an id of the network is
+                # written to the trail.
+                "route_id": draft.route_id if draft.route_id in known_routes else None,
                 "band": draft.band,
                 "attempts": attempts,
             },
@@ -317,9 +320,9 @@ class LabService:
             "interval_levels": sorted((artifact.get("intervals") or {}).get("factors") or {}),
         }
 
-    def work_once(self, worker_id: str = "worker-1") -> bool:
+    def work_once(self, worker_id: str = "worker-1", kinds: tuple[str, ...] | None = None) -> bool:
         """Lease and process one batch job. Returns False when there was nothing to do."""
-        job = self.store.lease_job(worker_id, self.clock.now())
+        job = self.store.lease_job(worker_id, self.clock.now(), kinds=kinds)
         if job is None:
             return False
         run = self.store.get_run(job["run_id"])
@@ -373,8 +376,10 @@ class LabService:
             detail={"code": code, "attempts": job["attempts"]},
         )
 
-    def drain(self, worker_id: str = "worker-1", max_jobs: int = 50) -> int:
+    def drain(
+        self, worker_id: str = "worker-1", max_jobs: int = 50, kinds: tuple[str, ...] | None = None
+    ) -> int:
         done = 0
-        while done < max_jobs and self.work_once(worker_id):
+        while done < max_jobs and self.work_once(worker_id, kinds):
             done += 1
         return done

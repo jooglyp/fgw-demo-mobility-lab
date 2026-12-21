@@ -22,7 +22,7 @@ The same split is used on the way out. The model words sentences and names the r
 
 ## Consequences
 
-- The model cannot reach a tool that changes state, cannot choose a model version and cannot produce a number that reaches the asker unchecked.
+- The model cannot reach a tool that changes state, cannot choose a model version and cannot show the asker a number that the result does not hold. What a sentence says about a number is not checked: the check reads digits, signs and units, not meaning.
 - A wrong draft usually ends as a decline with a reason code. The evaluation counts those against the run (FM-ANS-02).
 - Questions that fit none of the four intents are declined. The lab is narrower than a free tool-calling agent, on purpose.
 - Two model calls per answered question. A plain mode with one call exists and is compared in the evaluation.

@@ -72,6 +72,33 @@ def test_a_baseline_from_other_cases_is_not_compared_as_if_it_matched() -> None:
     assert pipeline["decision"] != cmp.GREEN
 
 
+def test_a_regressed_unit_below_the_blocking_severities_is_amber_when_the_average_ties() -> None:
+    gates, registry = cmp.load_gates(), load_registry()
+    normal = next(
+        mode.id
+        for mode in registry.modes
+        if mode.severity not in gates["pipeline_regression"]["block_on_regressed_severity"]
+    )
+
+    def verdict(unit: str, value: str) -> dict[str, str]:
+        return {
+            "unit_key": unit,
+            "failure_mode": normal,
+            "verdict": value,
+            "reason": "",
+            "case_severity": "normal",
+        }
+
+    baseline, _candidate = _pair("improvement")
+    base = {**baseline, "verdicts": [verdict("request:x1", "pass"), verdict("request:x2", "fail")]}
+    cand = {**baseline, "verdicts": [verdict("request:x1", "fail"), verdict("request:x2", "pass")]}
+    same = cmp.compare_pipeline(base, base, gates, registry)
+    assert same["decision"] == cmp.GREEN
+    swapped = cmp.compare_pipeline(base, cand, gates, registry)
+    assert len(swapped["regressions"]) == 1 and len(swapped["improvements"]) == 1
+    assert swapped["decision"] == cmp.AMBER
+
+
 def test_a_missing_required_result_is_red() -> None:
     _baseline, candidate = _pair("improvement")
     candidate["missing_required_results"] = 1
@@ -82,10 +109,14 @@ def test_the_current_judge_agrees_with_the_hand_labels_and_the_old_one_does_not(
     gates = cmp.load_gates()
     current = _judge_regression(gates)
     assert current["decision"] == cmp.GREEN
-    old = _judge_regression(gates, "numbers-v1")
-    assert old["decision"] == cmp.RED
-    assert old["overall"]["tnr"]["value"] < gates["judge"]["deterministic"]["min_tnr"]
-    assert len(old["disagreements"]) > len(current["disagreements"])
+    floor = gates["judge"]["deterministic"]["min_tnr"]
+    misses = len(current["disagreements"])
+    for earlier in ("numbers-v2", "numbers-v1"):  # each earlier version misses more
+        old = _judge_regression(gates, earlier)
+        assert old["decision"] == cmp.RED, earlier
+        assert old["overall"]["tnr"]["value"] < floor
+        assert len(old["disagreements"]) > misses
+        misses = len(old["disagreements"])
 
 
 def test_judge_labels_are_from_the_author_and_cover_both_classes() -> None:

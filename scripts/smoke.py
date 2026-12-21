@@ -107,6 +107,28 @@ def container_uid(docker: str, service: str) -> str:
     return done.stdout.strip() or done.stderr.strip()
 
 
+def container_python(docker: str, service: str, code: str) -> str:
+    """Run a line of Python inside a running container and return what it printed."""
+    done = subprocess.run(
+        [docker, "compose", "exec", "-T", service, "python", "-c", code],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    return done.stdout.strip() or done.stderr.strip()
+
+
+WRITE_PROBE = (
+    "import pathlib\n"
+    "try:\n"
+    "    pathlib.Path('/smoke-probe').write_text('x'); print('writable')\n"
+    "except OSError:\n"
+    "    print('read-only')"
+)
+CAPABILITIES = "print(next(line.split()[1] for line in open('/proc/self/status') if line.startswith('CapEff')))"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("base_url", nargs="?", default="http://127.0.0.1:8080")
@@ -190,6 +212,14 @@ def main() -> None:
     for service in SERVICES:
         uid = container_uid(args.docker, service)
         check(uid.isdigit() and uid != "0", f"{service} container runs as a non-root user", uid)
+        root_fs = container_python(args.docker, service, WRITE_PROBE)
+        check(
+            root_fs == "read-only",
+            f"{service} container cannot write to its root file system",
+            root_fs,
+        )
+        caps = container_python(args.docker, service, CAPABILITIES)
+        check(caps.strip("0") == "", f"{service} container holds no Linux capability", caps)
     print("Smoke test passed.")
 
 

@@ -463,3 +463,95 @@ def test_an_operator_can_fall_back_to_the_baseline_through_the_same_review(env: 
     env.approve(forward, full_version)
     env.service.drain()
     assert env.service.store.champion()["version"] == before["version"]  # type: ignore[index]
+
+
+# -- writes that depend on what was read -----------------------------------------------------
+def test_a_run_rejected_while_its_approval_waits_is_not_promoted(empty_env: Env):
+    env = empty_env
+    run_id, version = env.run_to_review("full")
+    approval = env.approve(run_id, version)  # the promotion job is queued, not yet worked
+    env.service.decide(run_id, LARS, Decision(action="reject", artifact_version=version))
+    assert status(env, run_id) == "rejected"
+    env.service.drain()
+    assert status(env, run_id) == "rejected"
+    # The store itself refuses, whatever the caller read earlier.
+    with pytest.raises(ExecutionRefused) as err:
+        env.service.store.promote(
+            effect_key=f"{run_id}:{version}",
+            run_id=run_id,
+            approval_id=approval,
+            artifact_version=version,
+            expected_previous=None,
+            now=env.clock.now(),
+        )
+    assert err.value.code == "RUN_NOT_AWAITING_APPROVAL"
+    assert env.service.store.count_promotions() == 0 and env.service.store.champion() is None
+
+
+def test_a_rejection_that_read_the_run_before_its_promotion_is_refused(
+    empty_env: Env, monkeypatch: pytest.MonkeyPatch
+):
+    env = empty_env
+    run_id, version = env.run_to_review("full")
+    stale = env.service.store.get_run(run_id)  # what a second reviewer read
+    env.approve(run_id, version)
+    env.service.drain()
+    assert status(env, run_id) == "promoted"
+    real = env.service.store.get_run
+    monkeypatch.setattr(env.service.store, "get_run", lambda _run_id: stale)
+    with pytest.raises(InvalidRequest) as err:
+        env.service.decide(run_id, LARS, Decision(action="reject", artifact_version=version))
+    assert err.value.code == "RUN_NOT_AWAITING_APPROVAL"
+    monkeypatch.setattr(env.service.store, "get_run", real)
+    run = env.service.store.get_run(run_id)
+    assert run["status"] == "promoted" and "promotion" in run["outcome"]
+    assert "decision.recorded" in events(env, run_id)
+    assert events(env, run_id).count("decision.recorded") == 1  # the late rejection left no record
+
+
+def test_a_champion_that_changes_between_the_read_and_the_write_stops_the_promotion(env: Env):
+    """Two executors promote two approved runs at once. Both read the same model in service.
+
+    The second writer is imitated by changing the pointer just before this executor's own
+    update runs. The update is conditional on the value that was read, so it changes nothing,
+    and the whole promotion is rolled back.
+    """
+    import sqlalchemy as sa
+
+    store = env.service.store
+    before = store.champion()
+    assert before is not None
+    run_id, version = env.run_to_review("baseline")
+    approval = env.approve(run_id, version)
+    promotions_before = store.count_promotions()
+    fired: list[bool] = []
+
+    def another_executor_commits_first(_conn, cursor, statement, _params, _context, _many):
+        if statement.lstrip().upper().startswith("UPDATE KV") and not fired:
+            fired.append(True)
+            cursor.execute(
+                "UPDATE kv SET value = ? WHERE key = 'champion'", ('{"version": "pr-other"}',)
+            )
+
+    sa.event.listen(store.engine, "before_cursor_execute", another_executor_commits_first)
+    try:
+        with pytest.raises(ExecutionRefused) as err:
+            pipeline.promote(env.service.lab, approval)
+    finally:
+        sa.event.remove(store.engine, "before_cursor_execute", another_executor_commits_first)
+    assert fired and err.value.code == "CHAMPION_CHANGED"
+    assert store.count_promotions() == promotions_before
+    assert store.champion() == before, "the rolled-back transaction left the pointer alone"
+    assert status(env, run_id) == "awaiting_approval"
+
+
+def test_the_batch_command_works_pipeline_steps_and_leaves_promotions_to_the_worker(
+    empty_env: Env,
+):
+    env = empty_env
+    run_id, version = env.run_to_review("full")
+    env.approve(run_id, version)
+    assert env.service.drain(kinds=("advance",)) == 0
+    assert status(env, run_id) == "awaiting_approval"
+    assert env.service.drain() == 1
+    assert status(env, run_id) == "promoted"

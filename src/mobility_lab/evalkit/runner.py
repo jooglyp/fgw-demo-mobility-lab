@@ -527,7 +527,7 @@ def run_eval(
     harness: HarnessConfig,
     out_root: Path,
     label: str,
-    judge_name: str = "numbers-v2",
+    judge_name: str = "numbers-v3",
     canonical_only: bool = False,
     stub: bool = False,
     only: list[str] | None = None,

@@ -133,6 +133,14 @@ def cmd_gate(args: argparse.Namespace) -> int:
     hard = cmp.check_hard_stops(summary, gates)
     pipeline = cmp.compare_pipeline(baseline, summary, gates, registry)
     judge = _judge_regression(gates)
+    evidence: dict[str, bool] | None = None
+    if args.release:
+        # A release decision is about the code that is checked out. A run made on another
+        # revision, or on a tree with uncommitted changes, does not count for it.
+        evidence = _release_evidence(code_version())
+        evidence["run_is_for_this_code"] = (
+            summary.get("manifest", {}).get("code_version") == code_version()
+        )
     decision = cmp.decide(
         gates,
         hard,
@@ -140,7 +148,7 @@ def cmd_gate(args: argparse.Namespace) -> int:
         judge,
         release=args.release,
         baseline=baseline,
-        evidence=_release_evidence(code_version()) if args.release else None,
+        evidence=evidence,
     )
     if run_dir.is_dir():
         (run_dir / "report.md").write_text(
@@ -262,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--split", default="dev", choices=["dev", "holdout"])
     p.add_argument("--profile", default=None, choices=sorted(PROFILES))
     p.add_argument("--model", default="scripted", choices=["scripted", "llamacpp"])
-    p.add_argument("--judge", default="numbers-v2", choices=sorted(JUDGES))
+    p.add_argument("--judge", default="numbers-v3", choices=sorted(JUDGES))
     p.add_argument("--router-prompt", default=HarnessConfig().router_prompt)
     p.add_argument("--explain-prompt", default=HarnessConfig().explain_prompt)
     p.add_argument("--explanation", default="assisted", choices=["assisted", "plain"])

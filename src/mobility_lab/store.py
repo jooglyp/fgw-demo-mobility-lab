@@ -6,7 +6,9 @@ Timestamps are ISO-8601 UTC strings and JSON is text, so both backends behave
 the same way.
 
 The audit trail holds identifiers, versions, counts and reason codes. It never
-holds question text, prompts or model output.
+holds question text or prompts. Of a model's output it holds the intent and the
+band of a draft, which are values of a fixed list, and a route id only when it
+is one of the network's.
 """
 
 from __future__ import annotations
@@ -102,7 +104,7 @@ approvals = sa.Table(
     sa.Column("artifact_version", sa.String(40), nullable=False),
     sa.Column("reviewer", sa.String(60), nullable=False),
     sa.Column("action", sa.String(12), nullable=False),
-    sa.Column("state", sa.String(16), nullable=False),  # active, consumed, invalidated
+    sa.Column("state", sa.String(16), nullable=False),  # active or consumed
     sa.Column("expires_at", sa.String(40), nullable=False),
     sa.Column("created_at", sa.String(40), nullable=False),
 )
@@ -402,7 +404,10 @@ class Store:
         status: str | None = None,
         state: dict[str, Any] | None = None,
         outcome: dict[str, Any] | None = None,
-    ) -> None:
+        expect_status: str | None = None,
+    ) -> bool:
+        """Write to a run. With ``expect_status`` the write happens only while the run still
+        has that status, and the return value says whether it happened."""
         values: dict[str, Any] = {"updated_at": _iso(now)}
         if status is not None:
             values["status"] = status
@@ -410,8 +415,11 @@ class Store:
             values["state"] = json.dumps(state, sort_keys=True)
         if outcome is not None:
             values["outcome"] = json.dumps(outcome, sort_keys=True)
+        stmt = runs.update().where(runs.c.run_id == run_id)
+        if expect_status is not None:
+            stmt = stmt.where(runs.c.status == expect_status)
         with self.engine.begin() as conn:
-            conn.execute(runs.update().where(runs.c.run_id == run_id).values(**values))
+            return conn.execute(stmt.values(**values)).rowcount == 1
 
     # -- jobs ----------------------------------------------------------------------
     def enqueue(self, run_id: str, kind: str, payload: dict[str, Any], now: datetime) -> str:
@@ -431,22 +439,28 @@ class Store:
         return job_id
 
     def lease_job(
-        self, worker_id: str, now: datetime, lease_seconds: int = 120
+        self,
+        worker_id: str,
+        now: datetime,
+        lease_seconds: int = 120,
+        kinds: tuple[str, ...] | None = None,
     ) -> dict[str, Any] | None:
         """Take one runnable job. A job whose lease ran out is runnable again.
 
-        The conditional update makes the claim safe when several workers poll.
+        The conditional update makes the claim safe when several workers poll. ``kinds``
+        limits the claim to those job kinds.
         """
         now_iso = _iso(now)
+        runnable = sa.or_(
+            jobs.c.state == "queued",
+            sa.and_(jobs.c.state == "leased", jobs.c.lease_until < now_iso),
+        )
+        if kinds is not None:
+            runnable = sa.and_(runnable, jobs.c.kind.in_(kinds))
         with self.engine.begin() as conn:
             candidates = conn.execute(
                 sa.select(jobs.c.job_id, jobs.c.state, jobs.c.lease_until)
-                .where(
-                    sa.or_(
-                        jobs.c.state == "queued",
-                        sa.and_(jobs.c.state == "leased", jobs.c.lease_until < now_iso),
-                    )
-                )
+                .where(runnable)
                 .order_by(jobs.c.created_at)
                 .limit(5)
             ).all()
@@ -553,7 +567,12 @@ class Store:
         The promotion row, the champion pointer and the consumed approval are written in
         one transaction. The effect key is unique, so a replay or a concurrent duplicate
         cannot promote twice. The promotion is refused when the champion is no longer the
-        one the run was evaluated against.
+        one the run was evaluated against, or when the run is no longer waiting for it.
+
+        Two executors that promote two different approved runs at the same moment both read
+        the same champion. The swap is therefore conditional on the value that was read, and
+        the run's status changes in the same transaction: the second one finds the pointer
+        changed, writes nothing and is refused.
         """
         existing = self.get_promotion(effect_key)
         if existing is not None:
@@ -569,11 +588,18 @@ class Store:
                 duplicate = seen is not None
                 if not duplicate:
                     row = conn.execute(
-                        sa.select(kv.c.value).where(kv.c.key == CHAMPION_KEY)
+                        sa.select(kv.c.value).where(kv.c.key == CHAMPION_KEY).with_for_update()
                     ).first()
                     current = json.loads(row.value)["version"] if row else None
                     if current != expected_previous:
                         raise ExecutionRefused(code="CHAMPION_CHANGED")
+                    waiting = conn.execute(
+                        runs.update()
+                        .where(runs.c.run_id == run_id, runs.c.status == "awaiting_approval")
+                        .values(status="promoted", updated_at=_iso(now))
+                    )
+                    if waiting.rowcount != 1:
+                        raise ExecutionRefused(code="RUN_NOT_AWAITING_APPROVAL")
                     conn.execute(
                         promotions.insert().values(
                             effect_key=effect_key,
@@ -588,9 +614,13 @@ class Store:
                         {"version": artifact_version, "run_id": run_id, "promoted_at": _iso(now)}
                     )
                     if row:
-                        conn.execute(
-                            kv.update().where(kv.c.key == CHAMPION_KEY).values(value=pointer)
+                        swapped = conn.execute(
+                            kv.update()
+                            .where(kv.c.key == CHAMPION_KEY, kv.c.value == row.value)
+                            .values(value=pointer)
                         )
+                        if swapped.rowcount != 1:
+                            raise ExecutionRefused(code="CHAMPION_CHANGED")
                     else:
                         conn.execute(kv.insert().values(key=CHAMPION_KEY, value=pointer))
                     conn.execute(

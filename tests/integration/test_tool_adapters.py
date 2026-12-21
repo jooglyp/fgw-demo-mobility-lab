@@ -110,3 +110,31 @@ def test_the_cli_adapter_enforces_roles_and_cannot_promote(env: Env) -> None:
     assert "decide_promotion" in approver.names() and "promote" not in approver.names()
     with pytest.raises(AccessDenied):
         CliToolAdapter(_ctx(env, ADA, "executor"))
+
+
+def test_the_mcp_endpoint_refuses_a_request_under_another_host_name(env: Env) -> None:
+    """DNS rebinding: a page on another site makes the browser call this endpoint under its own name."""
+    import httpx
+
+    app = create_app(env.service, identities_path=IDENTITIES, embedded_worker=False)
+    hello = {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+            "protocolVersion": "2025-03-26",
+            "capabilities": {},
+            "clientInfo": {"name": "test", "version": "0"},
+        },
+    }
+    headers = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
+    with serve_in_thread(app) as base_url:
+        allowed = httpx.post(f"{base_url}/tools/mcp", json=hello, headers=headers, timeout=10)
+        refused = httpx.post(
+            f"{base_url}/tools/mcp",
+            json=hello,
+            headers={**headers, "Host": "rebound.example"},
+            timeout=10,
+        )
+    assert allowed.status_code == 200, allowed.text
+    assert refused.status_code in (403, 421), refused.status_code

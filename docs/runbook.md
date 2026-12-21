@@ -17,7 +17,7 @@ For the local demo and the compose stack. Synthetic data. The commands are real;
 | `no_change` | Nothing new to propose |
 | `promoted`, `rejected` | A reviewer decided and the executor acted |
 | `refused` | The executor found the approval did not fit. The reason code says why. The model in service did not change |
-| `failed` | A step failed three times |
+| `failed` | A job was taken up three times and its last attempt failed. An attempt that was lost to a killed worker counts as one of the three |
 
 ## Step 1: is the service up
 
@@ -50,7 +50,7 @@ curl -s -H "X-Demo-User: operator-omar" http://127.0.0.1:8080/api/pipeline/runs/
 curl -s -H "X-Demo-User: operator-omar" http://127.0.0.1:8080/api/pipeline/runs/<run_id>/audit
 ```
 
-A `failed` run names the error class of the step that failed three times. Saved steps are kept; a new run repeats them. A `refused` run changed nothing: start a new run and have it reviewed.
+A `failed` run names the error class of the last failed attempt. Saved steps are kept; a new run repeats them. A `refused` run changed nothing: start a new run and have it reviewed.
 
 ## Step 4: the model in service looks wrong
 
@@ -64,7 +64,7 @@ uv run mobility-lab tool decide_promotion --user approver-ada --role approver \
   --args '{"run_id": "<run_id>", "action": "approve", "artifact_version": "<proposed_artifact_version>"}'
 ```
 
-The worker then promotes the seasonal-naive baseline. With `make serve` the worker runs inside the API process; with compose it is its own container. This is the only fallback path and it needs two people, like any promotion. Forecasts from the baseline carry wider intervals, or none at the levels where its intervals did not pass the coverage check.
+The worker then promotes the seasonal-naive baseline. With `make serve` the worker runs inside the API process; with compose it is its own container. This is the only fallback path and it needs two people, like any promotion. Answers from the baseline carry no interval: its intervals passed the coverage check at the hourly level only, and the tools report totals per band and per route.
 
 Afterwards, find the answers given with the withdrawn version. Question runs store the model version in their footer. Nothing notifies the people who asked.
 

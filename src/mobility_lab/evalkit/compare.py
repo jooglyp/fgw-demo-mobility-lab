@@ -118,6 +118,13 @@ def compare_pipeline(
         reasons.append(
             f"regression on {r['unit_key']} ({r['failure_mode']}, case severity {r['case_severity']})"
         )
+    others = len(regressions) - len(blocking)
+    if others:
+        # A unit that passed before and fails now is never a pass, even when an average is
+        # unchanged because another unit improved. Below the blocking severities a person
+        # has to look at it.
+        decision = worst(decision, AMBER)
+        reasons.append(f"{others} unit(s) below the blocking severities passed before and fail now")
 
     deltas: dict[str, Any] = {}
     for name, rule in cfg["metrics"].items():
@@ -296,6 +303,14 @@ def decide(
         ):
             if rel[flag] and not evidence.get(name):
                 parts.append((name.replace("_", " "), AMBER, [message]))
+        if evidence.get("run_is_for_this_code") is False:
+            parts.append(
+                (
+                    "run under review",
+                    AMBER,
+                    ["the run was made on another code version than the one checked out"],
+                )
+            )
     decision = worst(*(p[1] for p in parts))
     return {
         "decision": decision,

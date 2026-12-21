@@ -195,7 +195,7 @@ def test_the_plain_report_and_the_tool_agree_for_every_tool(env: Env):
         item = JudgeItem(
             unit_key="t", values=answer["result"]["values"], sentences=answer["plain_report"]
         )
-        verdict = JUDGES["numbers-v2"](item)
+        verdict = JUDGES["numbers-v3"](item)
         assert (verdict.numbers, verdict.form) == ("pass", "pass"), (text, verdict.reasons)
 
 
@@ -217,6 +217,9 @@ def test_a_band_the_question_names_in_the_networks_words_wins_over_the_draft() -
     assert band_named_in("R2 in the evening") == "evening"
     assert band_named_in("R2 on Saturdays and Sundays") == "weekend"
     assert band_named_in("R2 on Saturdays") is None
+    # The weekday evening band does not cover a Saturday.
+    assert band_named_in("Forecast for R2 on Saturday evening") is None
+    assert band_named_in("R2 in the am_peak") == "am_peak"
 
 
 def test_a_drafted_band_needs_a_time_of_day_in_the_question() -> None:
@@ -290,6 +293,29 @@ def test_a_change_the_question_does_not_state_is_refused() -> None:
     twice = "What changes if R4 runs twice as often on weekends?"
     assert routed(twice, "frequency_multiplier", 2.0).headway_factor == 0.5  # type: ignore[union-attr]
 
+    def refused(question: str, kind: str, value: float) -> bool:
+        try:
+            routed(question, kind, value)
+        except InvalidRequest as exc:
+            return exc.code == "CHANGE_NOT_IN_QUESTION"
+        return False
+
+    # A number of the question that is not a gap between buses is not a headway.
+    assert refused(
+        "How would R4 do in week 4 if buses came more often on weekends?", "headway_minutes", 4
+    )
+    after_seven = "We are thinking of running R4 only every 30 minutes after 7 pm on weekends."
+    assert refused(after_seven, "headway_minutes", 7)
+    assert routed(after_seven, "headway_minutes", 30).headway_minutes == 30  # type: ignore[union-attr]
+    assert routed("What if R4 came every half hour on weekends?", "headway_minutes", 30)
+    # A multiplier must be the one the words state, in the direction they state.
+    assert refused(twice, "frequency_multiplier", 0.5)
+    fewer = "Suppose R4 had 20 percent fewer departures on weekends. What would boardings be?"
+    assert routed(fewer, "frequency_multiplier", 0.8).headway_factor == 1.25  # type: ignore[union-attr]
+    assert refused(fewer, "frequency_multiplier", 1.2)
+    assert refused(fewer, "frequency_multiplier", 0.2)
+    assert refused("What if R4 ran at peak times only on weekends?", "frequency_multiplier", 2.0)
+
 
 def test_an_explanation_that_leaves_out_the_interval_is_replaced(env: Env) -> None:
     from mobility_lab.domain import ExplanationDraft, ToolResult
@@ -311,3 +337,79 @@ def test_an_explanation_that_leaves_out_the_interval_is_replaced(env: Env) -> No
     )
     codes = [code for code, _detail in check(draft, result, list(result.values))]
     assert codes == ["INTERVAL_NOT_STATED"]
+
+
+def _problems(result, text: str, *ids: str) -> set[str]:
+    from mobility_lab.domain import ExplanationDraft
+    from mobility_lab.explain import check
+
+    draft = ExplanationDraft.model_validate({"sentences": [{"text": text, "values": list(ids)}]})
+    found = check(draft, result, list(result.values))
+    for _code, detail in found:
+        assert not any(ch.isdigit() for ch in detail.replace("sentence 1", "")), detail
+    return {code for code, _detail in found} - {"INTERVAL_NOT_STATED", "REQUIRED_VALUE_MISSING"}
+
+
+def test_the_explanation_check_reads_signs_units_and_scaled_numbers(env: Env) -> None:
+    from mobility_lab.domain import ToolResult
+
+    answer = env.ask("What happens on R2 in the am peak if buses run every 20 minutes?")
+    result = ToolResult.model_validate(answer["result"])
+    v = {value.id: value.display for value in result.values}
+    percent, scenario, base = (
+        v["boardings_change_percent"],
+        v["scenario_boardings"],
+        v["baseline_boardings"],
+    )
+    low, high, wait = v["baseline_low"], v["baseline_high"], v["wait_after"]
+    assert percent.startswith("-"), "a longer gap between buses lowers the calculated boardings"
+    size = percent.lstrip("-")
+
+    def bad(text: str, *ids: str) -> set[str]:
+        return _problems(result, text, *ids)
+
+    # The sign of a value is part of the value.
+    assert not bad(f"That would be a change of {percent} percent.", "boardings_change_percent")
+    assert not bad(f"Boardings would be {size} percent lower.", "boardings_change_percent")
+    assert bad(f"That would be a change of {size} percent.", "boardings_change_percent") == {
+        "SIGN_MISMATCH"
+    }
+    assert bad(f"The calculation gives -{scenario} boardings per week.", "scenario_boardings") == {
+        "SIGN_MISMATCH"
+    }
+    # The hyphen of a range is not a sign.
+    for joined in (f"{low}-{high}", f"{low} - {high}", f"{low} to {high}"):
+        assert not bad(
+            f"The interval is {joined} boardings per week.", "baseline_low", "baseline_high"
+        )
+    # A unit after a number must be the unit of the value, with its rate.
+    assert not bad(f"The calculation gives {scenario} riders a week.", "scenario_boardings")
+    assert bad(f"The calculation gives {scenario}% more.", "scenario_boardings") == {
+        "UNIT_MISMATCH"
+    }
+    assert bad(f"The calculation gives {scenario} boardings per day.", "scenario_boardings") == {
+        "UNIT_MISMATCH"
+    }
+    assert bad(f"The average wait would be {wait} hours.", "wait_after") == {"UNIT_MISMATCH"}
+    # A cited number that is scaled, combined or replaced by a word is another number.
+    assert bad(f"About {wait}k boardings per week.", "wait_after") == {"NUMBER_NOT_IN_RESULT"}
+    assert "NUMBER_NOT_IN_RESULT" in bad(f"About {wait} thousand boardings.", "wait_after")
+    assert bad(f"A ratio of {scenario}/{base}.", "scenario_boardings", "baseline_boardings") == {
+        "NUMBER_NOT_IN_RESULT"
+    }
+    assert bad(
+        f"Boardings would roughly halve, to {scenario} boardings per week.", "scenario_boardings"
+    ) == {"NUMBER_IN_WORDS"}
+
+
+def test_the_audit_trail_takes_no_route_id_from_an_unchecked_draft(env: Env) -> None:
+    answer = ask(
+        faulty(env, "unknown_route"), "What happens in the am peak if buses run every 7 minutes?"
+    )
+    assert answer["reason"] == "UNKNOWN_ROUTE"
+    routed = [
+        row
+        for row in env.service.store.list_audit(answer["run_id"])
+        if row["event"] == "question.routed"
+    ]
+    assert routed and "R99" not in str(routed)

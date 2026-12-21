@@ -243,17 +243,10 @@ def _interval_report(
                 NOMINAL_COVERAGE,
             )
         )
-        every = float(
-            np.quantile(
-                np.concatenate([normalised_residuals(x, y) for x, y in zip(a, p, strict=True)]),
-                NOMINAL_COVERAGE,
-            )
-        )
         out["levels"][level] = {
             "factor_from_earlier_folds": round(earlier, 4),
             "coverage_on_last_fold": coverage(a[-1], p[-1], earlier),
             "plain_poisson_coverage_on_last_fold": poisson_coverage(a[-1], p[-1]),
-            "factor": round(every, 4),
             "samples": int(sum(x.size for x in a)),
         }
     return out
@@ -262,7 +255,7 @@ def _interval_report(
 # Rules for the promotion decision. They were written down before the first benchmark run,
 # with one change that docs/decisions.md records: the upper coverage bound.
 PROMOTION_RULES: dict[str, Any] = {
-    "version": "promotion-rules/2",
+    "version": "promotion-rules/3",
     # The candidate must lower the pooled WAPE of the folds by at least this share of the baseline's.
     "min_relative_wape_gain": 0.02,
     # In no guarded slice may its WAPE be worse than the baseline's by more than this share.
@@ -290,6 +283,8 @@ def decide(
         reasons.append("the request asks for the baseline itself; no candidate was fitted")
     elif b is None or c is None:
         reasons.append("overall WAPE is undefined")
+    elif b == 0:
+        reasons.append("the baseline has no error; a relative gain is undefined")
     else:
         gain = (b - c) / b
         if gain < rules["min_relative_wape_gain"]:
@@ -303,7 +298,7 @@ def decide(
         bw, cw = base[name]["wape"], cand[name]["wape"]
         if bw is None or cw is None:
             continue  # shown as undefined in the report; it cannot be better or worse
-        if (cw - bw) / bw > rules["max_slice_relative_loss"]:
+        if cw > bw * (1 + rules["max_slice_relative_loss"]):
             reasons.append(
                 f"{name}: WAPE {cw:.4f} is worse than baseline {bw:.4f} beyond the tolerance"
             )
@@ -324,7 +319,10 @@ def decide(
         "winner": winner,
         "reasons": reasons,
         "interval_levels_offered": offered,
-        "interval_factors": {level: levels[level]["factor"] for level in offered},
+        # The factor that is served is the one whose coverage was checked on the last fold.
+        "interval_factors": {
+            level: levels[level]["factor_from_earlier_folds"] for level in offered
+        },
     }
 
 

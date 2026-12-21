@@ -26,7 +26,7 @@ Everything in this folder is synthetic. It is written by the seeded generator in
 
 ## demand_history.csv and future_window.csv
 
-One row per date, route and hour in which the route runs.
+One row per date, route and hour of the service day, for every route. An hour in which a route does not run has zero boardings.
 
 | Column | Meaning |
 | --- | --- |

@@ -287,6 +287,16 @@ def decide(lab: Lab, run_id: str, principal: Principal, decision: Decision) -> s
         traceparent=run["traceparent"],
         **{"run.id": run_id, "decision.action": decision.action},
     ):
+        # A rejection ends the run only while it is still waiting. If an approval of the same
+        # run was carried out a moment ago, the rejection comes too late and is refused.
+        if decision.action == "reject" and not lab.store.update_run(
+            run_id,
+            now,
+            status="rejected",
+            outcome={**run["outcome"], "reason": "REJECTED_BY_REVIEWER"},
+            expect_status="awaiting_approval",
+        ):
+            raise InvalidRequest(code="RUN_NOT_AWAITING_APPROVAL")
         lab.store.save_approval(
             {
                 "approval_id": approval_id,
@@ -313,14 +323,7 @@ def decide(lab: Lab, run_id: str, principal: Principal, decision: Decision) -> s
                 "artifact_version": proposed,
             },
         )
-        if decision.action == "reject":
-            lab.store.update_run(
-                run_id,
-                now,
-                status="rejected",
-                outcome={**run["outcome"], "reason": "REJECTED_BY_REVIEWER"},
-            )
-        else:
+        if decision.action == "approve":
             lab.store.enqueue(run_id, "promote", {"approval_id": approval_id}, now)
     return approval_id
 
@@ -422,18 +425,24 @@ def promote(lab: Lab, approval_id: str, expected_run_id: str | None = None) -> d
 def finish_promotion(lab: Lab, run_id: str, approval_id: str) -> str:
     """The worker's side of a promotion job: promote, then record how the run ended."""
     run = lab.store.get_run(run_id)
-    if run["status"] in ("promoted", "refused", "rejected"):
+    # The store marks the run promoted in the transaction that records the promotion. A run
+    # that is promoted but has no promotion in its outcome was interrupted right after that
+    # write; the replay below finds the recorded promotion and completes the outcome.
+    if run["status"] in ("refused", "rejected") or "promotion" in run["outcome"]:
         return run["status"]
     try:
         effect = promote(lab, approval_id, expected_run_id=run_id)
     except ExecutionRefused as exc:
-        lab.store.update_run(
+        # Only a run that is still waiting ends as refused. One that was promoted or rejected
+        # in the meantime keeps that ending.
+        refused = lab.store.update_run(
             run_id,
             lab.clock.now(),
             status="refused",
             outcome={**run["outcome"], "reason": exc.code},
+            expect_status="awaiting_approval",
         )
-        return "refused"
+        return "refused" if refused else lab.store.get_run(run_id)["status"]
     outcome = {
         **run["outcome"],
         "promotion": {

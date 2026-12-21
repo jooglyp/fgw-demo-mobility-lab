@@ -42,7 +42,10 @@ BAND_HELP = (
 # the scenario rule cannot say why anything happened.
 _ASKS_FOR_CAUSE = re.compile(
     r"\bwhy\b|\bcaus(?:e|ed|es|ing)\b|\bbecause of\b|\bdue to\b|\bresponsible for\b|"
-    r"\bwhat (?:explains|led to|drove)\b|\bthe reason\b",
+    r"\bwhat (?:explains|led to|drove|made|makes|contributed)\b|\bthe reason\b|\bhow come\b|"
+    r"\bwhat (?:is|was|'s) (?:driving|behind)\b|\b(?:a|the) result of\b|\bresult(?:s|ed)? from\b|"
+    r"\bcontribut\w+ to\b|\baccount(?:s|ed)? for\b|"
+    r"\bexplain(?:s|ed)? the (?:drop|fall|rise|decline|increase|decrease|change|loss|gain)\b",
     re.I,
 )
 
@@ -108,39 +111,95 @@ def route_question(
 # The network's own names for its bands, as a person writes them. "evening rush" and
 # "evening peak" are left to the model: people use them for the pm peak.
 _BAND_NAMES: dict[BandName, re.Pattern[str]] = {
-    "am_peak": re.compile(r"\bam[ -]peak\b", re.I),
+    "am_peak": re.compile(r"\b(?:am|a\.m\.)[ _-]peak\b", re.I),
     "midday": re.compile(r"\bmid-?day\b", re.I),
-    "pm_peak": re.compile(r"\bpm[ -]peak\b", re.I),
-    "evening": re.compile(r"\bevenings?\b(?!\s+(?:rush|peak))", re.I),
+    "pm_peak": re.compile(r"\b(?:pm|p\.m\.)[ _-]peak\b", re.I),
+    "evening": re.compile(r"\bevenings?\b(?![ -]+(?:rush|peak))", re.I),
     "weekend": re.compile(
         r"\bweekends?\b|\bsaturdays?\s+and\s+sundays?\b|\bsundays?\s+and\s+saturdays?\b", re.I
     ),
 }
-# Ways of naming a time of day or a kind of day. A band in the draft counts only when the
-# question has one of these; a question without any is about all bands.
+_WEEKEND_DAY = re.compile(r"\b(?:weekends?|saturdays?|sundays?)\b", re.I)
+# Ways of naming a time of day. A band in the draft counts only when the question has one of
+# these; a question without any is about all bands. This is a necessary condition, not a
+# reading: which band the words mean is still the model's to say.
 _TIME_OF_DAY = re.compile(
-    r"\b(?:mornings?|afternoons?|evenings?|nights?|noon|mid-?day|lunch(?:time)?|daytime|overnight|"
-    r"rush|peaks|(?:am|pm|morning|afternoon|evening|off|the)[ -]peak|weekends?|weekdays?|"
-    r"(?:mon|tues|wednes|thurs|fri|satur|sun)days?|early|late|o'clock|middle of the day|"
-    r"\d{1,2}(?::\d{2})?\s*(?:am|pm)|\d{1,2}:\d{2})\b",
+    r"\b(?:mornings?|afternoons?|evenings?|nights?|tonight|noon|mid-?day|lunch(?:time)?|daytime|"
+    r"overnight|rush|peaks|(?:am|pm|a\.m\.|p\.m\.|morning|afternoon|evening|off|the|at|during)[ _-]peak|"
+    r"peak[ -](?:hours?|times?|periods?)|weekends?|saturdays?|sundays?|early|late|o'clock|"
+    r"middle of the day|\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)|\d{1,2}:\d{2}|"
+    r"(?:before|after|until|from)\s+\d{1,2}(?!\s*(?:weeks?|days?|months?|minutes?|mins?|percent|%)))"
+    r"(?![A-Za-z])",
     re.I,
 )
 _WEEKS_STATED = re.compile(r"(?<![\d.])(\d{1,3})\s+weeks?\b", re.I)
-_PLAIN_NUMBER = re.compile(r"(?<![A-Za-z\d.])\d+(?:\.\d+)?(?![\d])")
-# Words that state how much more or less often. "More often" alone states no amount.
-_AMOUNT_WORDS = re.compile(
-    r"\b(?:twice|double[sd]?|doubling|half|halve[sd]?|halving|triple[sd]?|tripling|quadruple[sd]?|"
-    r"thirds?|quarters?|times|percent|per cent|fold)\b|%",
-    re.I,
+# A new gap between departures: a number with its unit, or an hour named in words.
+_GAP_STATED = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)[ -]?(minutes?|mins?|hours?|hrs?)\b", re.I)
+_GAP_WORDS: tuple[tuple[re.Pattern[str], float], ...] = (
+    (re.compile(r"\bhalf(?: an)?[ -]hour\b|\bhalf-hourly\b", re.I), 30.0),
+    (re.compile(r"\b(?:every|each|an|one|per) hour\b|\bhourly\b", re.I), 60.0),
 )
+# How many times as often, as the question states it.
+_TIMES_STATED = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s?(?:x\b|\u00d7|times\b|-?fold\b)", re.I)
+_TIMES_WORDS = {"two": 2.0, "three": 3.0, "four": 4.0, "five": 5.0, "six": 6.0, "ten": 10.0}
+_TIMES_NAMED: tuple[tuple[re.Pattern[str], float], ...] = (
+    (re.compile(r"\b(?:twice|doubl(?:e|es|ed|ing)|twofold)\b", re.I), 2.0),
+    (re.compile(r"\b(?:thrice|tripl(?:e|es|ed|ing)|threefold)\b", re.I), 3.0),
+    (re.compile(r"\bquadrupl(?:e|es|ed|ing)\b", re.I), 4.0),
+)
+# A share of today's frequency. "Half as often" is 0.5, "a third more" 1.33, "a quarter fewer" 0.75.
+_SHARE_WORDS: tuple[tuple[re.Pattern[str], float], ...] = (
+    (re.compile(r"\bhal(?:f|ve|ves|ved|ving)\b(?!(?: an)?[ -]hour)", re.I), 0.5),
+    (re.compile(r"\bthirds?\b", re.I), 1 / 3),
+    (re.compile(r"\bquarters?\b", re.I), 0.25),
+)
+_PERCENT_STATED = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s?(?:percent|per cent|%)", re.I)
+_MORE = re.compile(r"\b(?:more|additional|extra|added|increas\w+|higher|rais\w+)\b", re.I)
+_FEWER = re.compile(r"\b(?:fewer|less|cut|cuts|cutting|reduc\w+|decreas\w+|lower)\b", re.I)
 
 
 def band_named_in(question: str) -> BandName | None:
-    """The band the question names in the network's own words, if it names exactly one."""
+    """The band the question names in the network's own words, if it names exactly one.
+
+    The weekday bands do not cover a Saturday or a Sunday. "Saturday evening" therefore names
+    no band here and is left to the draft.
+    """
     found: list[BandName] = [
         name for name, pattern in _BAND_NAMES.items() if pattern.search(question)
     ]
-    return found[0] if len(found) == 1 else None
+    if len(found) != 1 or (found[0] != "weekend" and _WEEKEND_DAY.search(question)):
+        return None
+    return found[0]
+
+
+def headways_in_question(question: str) -> set[float]:
+    """Every gap between departures the question states, in minutes."""
+    found = {
+        float(n) * (60.0 if unit.lower().startswith("h") else 1.0)
+        for n, unit in _GAP_STATED.findall(question)
+    }
+    found.update(minutes for pattern, minutes in _GAP_WORDS if pattern.search(question))
+    return found
+
+
+def multipliers_in_question(question: str) -> set[float]:
+    """Every reading of "how many times as often" that the wording of the question allows."""
+    found = {float(n) for n in _TIMES_STATED.findall(question)}
+    found.update(x for pattern, x in _TIMES_NAMED if pattern.search(question))
+    found.update(
+        x for word, x in _TIMES_WORDS.items() if re.search(rf"\b{word} times\b", question, re.I)
+    )
+    more, fewer = bool(_MORE.search(question)), bool(_FEWER.search(question))
+    shares = [x for pattern, x in _SHARE_WORDS if pattern.search(question)]
+    shares += [float(n) / 100.0 for n in _PERCENT_STATED.findall(question)]
+    for share in shares:
+        if more:
+            found.add(1.0 + share)
+        if fewer:
+            found.add(1.0 - share)
+        if not more and not fewer:
+            found.add(share)  # "half as often", "at 50 percent of today's frequency"
+    return {x for x in found if x > 0}
 
 
 def weeks_in_question(question: str) -> int | None:
@@ -150,15 +209,15 @@ def weeks_in_question(question: str) -> int | None:
 
 
 def change_in_question(kind: str, value: float, question: str) -> bool:
-    """Is the drafted change something the question states?
+    """Is the drafted change one the question states?
 
-    A new headway must appear in the question as a number of minutes or of hours. A
-    multiplier must come with a word that states an amount.
+    A new headway must be in the question as a number of minutes or hours, or as an hour
+    named in words. A multiplier must be one of the readings the wording allows: "twice as
+    often" allows 2 and nothing else.
     """
     if kind == "headway_minutes":
-        numbers = [float(n) for n in _PLAIN_NUMBER.findall(question)]
-        return any(abs(n - value) < 1e-6 or abs(n * 60 - value) < 1e-6 for n in numbers)
-    return bool(_AMOUNT_WORDS.search(question))
+        return any(abs(m - value) < 1e-6 for m in headways_in_question(question))
+    return any(abs(x - value) < 0.006 for x in multipliers_in_question(question))
 
 
 def named_in(question: str, route: Route) -> bool:

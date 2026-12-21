@@ -40,7 +40,7 @@ The interactive path is the API service behind the load balancer. A question is 
 
 The batch path has three parts:
 
-1. On the schedule, the state machine runs the batch task. The task ingests the demand history, builds features, trains, evaluates and decides. It exits 0 when the run waits for a person, or when it has nothing new to propose. It never promotes a model.
+1. On the schedule, the state machine runs the batch task. The task ingests the demand history, builds features, trains, evaluates and decides. It exits 0 when the run waits for a person, or when it has nothing new to propose. It works pipeline steps only and never promotes a model: promotion jobs are left to the worker service.
 2. A person reads the benchmark on the lab screen and approves or rejects through the API. The person who approves must not be the one who started the run. A scheduled run is started as the demo operator identity, so any approver other than that identity can decide.
 3. The worker service carries out the approval and promotes the model. It runs all the time because an approval expires after 15 minutes by default.
 

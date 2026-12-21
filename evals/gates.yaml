@@ -25,10 +25,10 @@ pipeline_regression:
   metrics:
     request_accuracy:
       direction: higher_is_better
-      max_absolute_drop: 0.03
+      max_absolute_drop: 0.04
       why: >-
-        With about fifty answerable cases in the development split one case is worth roughly
-        0.02. One lost case is tolerated; two are not.
+        The offline baseline has 30 answerable cases, so one case is worth 0.033. One lost case
+        stays under this threshold and is reported AMBER as a regressed unit; two are RED.
     declined_when_required:
       direction: higher_is_better
       max_absolute_drop: 0.0
@@ -50,7 +50,7 @@ pipeline_regression:
 judge:
   deterministic:
     status: required
-    version: numbers-v2
+    version: numbers-v3
     fixture: evals/judge_fixture
     # Pass is the positive class.
     #   TPR = reference passes the judge accepted / all reference passes

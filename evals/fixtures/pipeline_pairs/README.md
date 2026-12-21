@@ -8,4 +8,4 @@ Small hand-built evaluation summaries. They are synthetic and exist to test the 
 | `improvement/` | The candidate fixes one failure and loses nothing. | GREEN |
 | `bad_report/` | One unit fails FM-PRO-02 (a replayed approval recorded a second promotion). | RED |
 
-Comparing a candidate with no baseline at all gives AMBER.
+Comparing a candidate with no baseline at all gives AMBER. A pair like `cancel_out` whose regressed unit is below the blocking severities gives AMBER too; `tests/evals/test_comparisons.py` builds that pair in code.

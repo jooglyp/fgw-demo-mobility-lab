@@ -118,7 +118,8 @@ def cmd_batch(args: argparse.Namespace) -> int:
         deadline = time.monotonic() + args.timeout
         while True:
             # Another worker on the same store may take the job first. Then this loop only waits.
-            service.drain()
+            # This command works pipeline steps only. Promotions belong to the worker.
+            service.drain(kinds=("advance",))
             run = service.store.get_run(run_id)
             if run["status"] in RESTING or time.monotonic() >= deadline:
                 break

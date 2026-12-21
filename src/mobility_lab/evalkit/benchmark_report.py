@@ -2,7 +2,11 @@
 
 The benchmark report uses the history only: four time-ordered folds, the
 seasonal-naive baseline against the two candidate feature sets. The final
-scoring is the only code that opens ``fixtures/future_window.csv``.
+scoring is the only code that reads ``fixtures/future_window.csv`` as data to
+score against. The generator writes that file and compares its bytes when
+asked whether the fixtures are current; no fitting, benchmark or tool code
+reads it. That is kept by a loader that demands a stated purpose and by a
+test over the source files, not by access control.
 """
 
 from __future__ import annotations
@@ -97,8 +101,8 @@ def render_benchmark(
         "The check below takes q from folds 1 to 3 and counts how often the interval holds the actual total in fold 4. "
         "The last column is the same count for an interval of plain Poisson width, which assumes no day-to-day variation.",
         "",
-        "| Model | Level | q from folds 1 to 3 | Coverage in fold 4 | Plain Poisson coverage in fold 4 | q used in service |",
-        "| --- | --- | --- | --- | --- | --- |",
+        "| Model | Level | q from folds 1 to 3 | Coverage in fold 4 | Plain Poisson coverage in fold 4 |",
+        "| --- | --- | --- | --- | --- |",
     ]
     for name in models:
         for level, entry in report["models"][name]["intervals"]["levels"].items():
@@ -108,7 +112,7 @@ def render_benchmark(
             )
             lines.append(
                 f"| {name} | {level} | {entry['factor_from_earlier_folds']} | {cov['value']:.3f} ({cov['inside']}/{cov['n']}) | "
-                f"{plain['value']:.3f} | {entry['factor']} |"
+                f"{plain['value']:.3f} |"
             )
     rules = benchmark.PROMOTION_RULES
     lines += [
