@@ -4,9 +4,9 @@
    "candidate": "full",
    "decision": "promote_candidate",
    "interval_factors": {
-    "band_week": 5.8018,
-    "hour": 2.5363,
-    "route_week": 9.583
+    "band_week": 6.2825,
+    "hour": 2.5142,
+    "route_week": 10.1098
    },
    "interval_levels_offered": [
     "hour",
@@ -14,14 +14,14 @@
     "route_week"
    ],
    "reasons": [],
-   "rules": "promotion-rules/2",
+   "rules": "promotion-rules/3",
    "winner": "full"
   },
   "hour_only": {
    "candidate": "hour_only",
    "decision": "keep_baseline",
    "interval_factors": {
-    "hour": 4.4189
+    "hour": 4.797
    },
    "interval_levels_offered": [
     "hour"
@@ -40,7 +40,7 @@
     "route:R6: WAPE 3.0861 is worse than baseline 0.2850 beyond the tolerance",
     "route:R7: WAPE 0.6665 is worse than baseline 0.2472 beyond the tolerance"
    ],
-   "rules": "promotion-rules/2",
+   "rules": "promotion-rules/3",
    "winner": "baseline"
   }
  },
@@ -112,7 +112,6 @@
         "n": 124,
         "value": 1.0
        },
-       "factor": 15.2738,
        "factor_from_earlier_folds": 18.1968,
        "plain_poisson_coverage_on_last_fold": {
         "inside": 27,
@@ -127,7 +126,6 @@
         "n": 2860,
         "value": 0.9206293706293707
        },
-       "factor": 4.4189,
        "factor_from_earlier_folds": 4.797,
        "plain_poisson_coverage_on_last_fold": {
         "inside": 1227,
@@ -142,7 +140,6 @@
         "n": 28,
         "value": 1.0
        },
-       "factor": 30.4993,
        "factor_from_earlier_folds": 36.8429,
        "plain_poisson_coverage_on_last_fold": {
         "inside": 1,
@@ -566,7 +563,6 @@
         "n": 124,
         "value": 0.9112903225806451
        },
-       "factor": 5.8018,
        "factor_from_earlier_folds": 6.2825,
        "plain_poisson_coverage_on_last_fold": {
         "inside": 38,
@@ -581,7 +577,6 @@
         "n": 2860,
         "value": 0.784965034965035
        },
-       "factor": 2.5363,
        "factor_from_earlier_folds": 2.5142,
        "plain_poisson_coverage_on_last_fold": {
         "inside": 1452,
@@ -596,7 +591,6 @@
         "n": 28,
         "value": 0.9285714285714286
        },
-       "factor": 9.583,
        "factor_from_earlier_folds": 10.1098,
        "plain_poisson_coverage_on_last_fold": {
         "inside": 5,
@@ -1020,7 +1014,6 @@
         "n": 124,
         "value": 0.7580645161290323
        },
-       "factor": 42.7612,
        "factor_from_earlier_folds": 42.2933,
        "plain_poisson_coverage_on_last_fold": {
         "inside": 1,
@@ -1035,7 +1028,6 @@
         "n": 2860,
         "value": 0.76993006993007
        },
-       "factor": 9.0587,
        "factor_from_earlier_folds": 8.9291,
        "plain_poisson_coverage_on_last_fold": {
         "inside": 252,
@@ -1050,7 +1042,6 @@
         "n": 28,
         "value": 0.7857142857142857
        },
-       "factor": 82.9017,
        "factor_from_earlier_folds": 82.7243,
        "plain_poisson_coverage_on_last_fold": {
         "inside": 0,

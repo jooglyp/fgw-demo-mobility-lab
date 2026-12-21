@@ -4,7 +4,7 @@ Synthetic data from an invented network. Nothing here is a finding about a real 
 
 - Data: `fixtures/demand_history.csv`, sha256 `edb6eecf68f3`, 26 weeks of hourly boardings on seven routes
 - Folds: origin weeks 10, 14, 18, 22; each fold forecasts the 4 weeks from its origin using only earlier weeks
-- Code version: `6ce61b6b7121d8c2bf0307371456a852f5c55257`
+- Code version: `cc02662a775060a174b27e8738dec324ea498ff0`
 - Models: `baseline` repeats the last observed week (seasonal naive). `full` is a Poisson regression on route, hour, day of week, the mean of the last four regular weeks and the published break calendar. `hour_only` is a Poisson regression on the hour alone; it is in the report to show a candidate that loses.
 - WAPE is the sum of absolute errors divided by the sum of actual boardings. MAE is in boardings per route and hour. Lower is better for both.
 
@@ -60,21 +60,21 @@ A slice with no scheduled service has no boardings and no forecast, so its WAPE 
 
 An interval around a forecast total S is S plus or minus q times the square root of S + 1. The factor q is the 80th percentile of the scaled absolute errors of earlier forecasts at the same level. The check below takes q from folds 1 to 3 and counts how often the interval holds the actual total in fold 4. The last column is the same count for an interval of plain Poisson width, which assumes no day-to-day variation.
 
-| Model | Level | q from folds 1 to 3 | Coverage in fold 4 | Plain Poisson coverage in fold 4 | q used in service |
-| --- | --- | --- | --- | --- | --- |
-| baseline | hour | 4.797 | 0.921 (2633/2860) | 0.429 | 4.4189 |
-| baseline | band_week | 18.1968 | 1.000 (124/124) | 0.218 | 15.2738 |
-| baseline | route_week | 36.8429 | 1.000 (28/28) | 0.036 | 30.4993 |
-| full | hour | 2.5142 | 0.785 (2245/2860) | 0.508 | 2.5363 |
-| full | band_week | 6.2825 | 0.911 (113/124) | 0.306 | 5.8018 |
-| full | route_week | 10.1098 | 0.929 (26/28) | 0.179 | 9.583 |
-| hour_only | hour | 8.9291 | 0.770 (2202/2860) | 0.088 | 9.0587 |
-| hour_only | band_week | 42.2933 | 0.758 (94/124) | 0.008 | 42.7612 |
-| hour_only | route_week | 82.7243 | 0.786 (22/28) | 0.000 | 82.9017 |
+| Model | Level | q from folds 1 to 3 | Coverage in fold 4 | Plain Poisson coverage in fold 4 |
+| --- | --- | --- | --- | --- |
+| baseline | hour | 4.797 | 0.921 (2633/2860) | 0.429 |
+| baseline | band_week | 18.1968 | 1.000 (124/124) | 0.218 |
+| baseline | route_week | 36.8429 | 1.000 (28/28) | 0.036 |
+| full | hour | 2.5142 | 0.785 (2245/2860) | 0.508 |
+| full | band_week | 6.2825 | 0.911 (113/124) | 0.306 |
+| full | route_week | 10.1098 | 0.929 (26/28) | 0.179 |
+| hour_only | hour | 8.9291 | 0.770 (2202/2860) | 0.088 |
+| hour_only | band_week | 42.2933 | 0.758 (94/124) | 0.008 |
+| hour_only | route_week | 82.7243 | 0.786 (22/28) | 0.000 |
 
 ## Decision for each candidate
 
-Rules `promotion-rules/2`: the candidate must lower the pooled WAPE by at least 2% of the baseline's, must not be worse than the baseline by more than 5% in any band or route, and an interval level is offered only when its fold 4 coverage is between 0.70 and 0.95.
+Rules `promotion-rules/3`: the candidate must lower the pooled WAPE by at least 2% of the baseline's, must not be worse than the baseline by more than 5% in any band or route, and an interval level is offered only when its fold 4 coverage is between 0.70 and 0.95.
 
 - `full`: **promote_candidate**. Intervals offered at: hour, band_week, route_week.
 - `hour_only`: **keep_baseline**.
