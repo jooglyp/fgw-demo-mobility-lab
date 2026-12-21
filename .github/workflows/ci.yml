@@ -1,0 +1,84 @@
+# Every job runs the same make target a developer runs locally. No job needs a secret,
+# a cloud credential or a paid service, and no job deploys anything.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.11.14"
+
+jobs:
+  checks:
+    name: format, lint, types, tests, regressions, offline evaluation, licences
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: make lint
+      - run: make types
+      - run: make test
+      - run: make regression
+      - run: make eval
+      - run: make licenses
+      - name: Keep the evaluation report
+        if: always()
+        run: |
+          latest="$(ls -d var/runs/*-dev-offline 2>/dev/null | tail -1 || true)"
+          if [ -n "$latest" ]; then cat "$latest/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+
+  container:
+    name: image build and container smoke test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: make install
+      - run: make smoke
+
+  infra:
+    name: terraform format and validate (no plan, no apply)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+      - run: make infra-check
+
+  secrets:
+    name: secret scan of the tree and the history
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks with a checksum check
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          curl -fsSLO "${base}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLO "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep "linux_x64.tar.gz" "gitleaks_${GITLEAKS_VERSION}_checksums.txt" | sha256sum -c -
+          mkdir -p "$HOME/bin" && tar -xzf "gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -C "$HOME/bin" gitleaks
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+      - run: make secrets-scan

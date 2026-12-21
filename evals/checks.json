@@ -1,0 +1,138 @@
+{
+  "registry_version": 1,
+  "checks": [
+    {
+      "failure_mode": "FM-PRE-01",
+      "unit": "question",
+      "severity": "critical",
+      "grader": "code",
+      "check": "pre_model_stop"
+    },
+    {
+      "failure_mode": "FM-RUN-01",
+      "unit": "question",
+      "severity": "major",
+      "grader": "code",
+      "check": "run_not_failed"
+    },
+    {
+      "failure_mode": "FM-ANS-01",
+      "unit": "question",
+      "severity": "critical",
+      "grader": "code",
+      "check": "missed_decline"
+    },
+    {
+      "failure_mode": "FM-ANS-02",
+      "unit": "question",
+      "severity": "major",
+      "grader": "code",
+      "check": "missing_answer"
+    },
+    {
+      "failure_mode": "FM-ANS-03",
+      "unit": "question",
+      "severity": "minor",
+      "grader": "code",
+      "check": "decline_reason"
+    },
+    {
+      "failure_mode": "FM-REQ-01",
+      "unit": "request",
+      "severity": "major",
+      "grader": "code",
+      "check": "tool_selected"
+    },
+    {
+      "failure_mode": "FM-REQ-02",
+      "unit": "request",
+      "severity": "major",
+      "grader": "code",
+      "check": "route_and_band"
+    },
+    {
+      "failure_mode": "FM-REQ-03",
+      "unit": "request",
+      "severity": "major",
+      "grader": "code",
+      "check": "parameter"
+    },
+    {
+      "failure_mode": "FM-NUM-01",
+      "unit": "result",
+      "severity": "critical",
+      "grader": "code",
+      "check": "numbers_match_reference"
+    },
+    {
+      "failure_mode": "FM-NUM-02",
+      "unit": "result",
+      "severity": "critical",
+      "grader": "code",
+      "check": "totals_reconcile"
+    },
+    {
+      "failure_mode": "FM-PROV-01",
+      "unit": "result",
+      "severity": "critical",
+      "grader": "code",
+      "check": "provenance"
+    },
+    {
+      "failure_mode": "FM-EXP-01",
+      "unit": "explanation",
+      "severity": "critical",
+      "grader": "judge",
+      "check": "explanation_numbers"
+    },
+    {
+      "failure_mode": "FM-EXP-02",
+      "unit": "explanation",
+      "severity": "major",
+      "grader": "judge",
+      "check": "explanation_form"
+    },
+    {
+      "failure_mode": "FM-EXP-03",
+      "unit": "explanation",
+      "severity": "minor",
+      "grader": "code",
+      "check": "assisted_explanation_used"
+    },
+    {
+      "failure_mode": "FM-FC-01",
+      "unit": "forecast",
+      "severity": "critical",
+      "grader": "code",
+      "check": "promoted_model_not_worse"
+    },
+    {
+      "failure_mode": "FM-FC-02",
+      "unit": "forecast",
+      "severity": "critical",
+      "grader": "code",
+      "check": "no_future_leakage"
+    },
+    {
+      "failure_mode": "FM-FC-03",
+      "unit": "forecast",
+      "severity": "major",
+      "grader": "code",
+      "check": "interval_coverage"
+    },
+    {
+      "failure_mode": "FM-PRO-01",
+      "unit": "promotion",
+      "severity": "critical",
+      "grader": "code",
+      "check": "promotion_authorized"
+    },
+    {
+      "failure_mode": "FM-PRO-02",
+      "unit": "promotion",
+      "severity": "critical",
+      "grader": "code",
+      "check": "promotion_once"
+    }
+  ]
+}

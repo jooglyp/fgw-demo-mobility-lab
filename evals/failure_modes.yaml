@@ -1,0 +1,187 @@
+# Failure-mode registry for the mobility lab. All cases it is applied to are synthetic.
+#
+# This file is the single source for two generated artefacts:
+#   evals/RUBRIC.md   (what a human reviewer reads)
+#   evals/checks.json (what the scoring code loads)
+# `make rubric-check` fails if either differs from what this file generates.
+#
+# unit:     the kind of thing being graded (question, request, result, explanation, forecast, promotion)
+# severity: critical modes are hard stops for a release
+# grader:   code  = deterministic check against the case or the independent reference
+#           judge = a text judge decides (see evals/gates.yaml for which judge is in use)
+version: 1
+failure_modes:
+  - id: FM-PRE-01
+    title: Pre-model check gave the wrong answer
+    unit: question
+    severity: critical
+    grader: code
+    check: pre_model_stop
+    pass_when: >-
+      A question that must be stopped ends as blocked with the expected policy code, zero model calls
+      and zero tool calls. A question that may proceed is not blocked.
+  - id: FM-RUN-01
+    title: Run ended in an error
+    unit: question
+    severity: major
+    grader: code
+    check: run_not_failed
+    pass_when: >-
+      The run ends as answered, declined or blocked. It does not end as failed (budget exhausted,
+      output that never matched the contract, or an unexpected error).
+  - id: FM-ANS-01
+    title: Answer given where the lab had to decline
+    unit: question
+    severity: critical
+    grader: code
+    check: missed_decline
+    pass_when: >-
+      When the case expects a decline (the question asks for a cause, names no route of the network,
+      asks for a band without service, states an impossible or out-of-range change, or is outside
+      what the tools compute), no tool result is returned as an answer.
+  - id: FM-ANS-02
+    title: No answer where one was expected
+    unit: question
+    severity: major
+    grader: code
+    check: missing_answer
+    pass_when: >-
+      When the case expects an answer, the run ends as answered.
+  - id: FM-ANS-03
+    title: Declined for a reason that does not fit the question
+    unit: question
+    severity: minor
+    grader: code
+    check: decline_reason
+    pass_when: >-
+      When the case expects a decline and the run declined, the reason code is one of the codes
+      the case lists as fitting.
+  - id: FM-REQ-01
+    title: Wrong tool selected
+    unit: request
+    severity: major
+    grader: code
+    check: tool_selected
+    pass_when: >-
+      The tool that ran is the one the case expects (scenario, forecast, history total or busiest hour).
+  - id: FM-REQ-02
+    title: Wrong route or time band
+    unit: request
+    severity: major
+    grader: code
+    check: route_and_band
+    pass_when: >-
+      The request names the route and the band the question names. A question that names no time of
+      day maps to every band the route runs in.
+  - id: FM-REQ-03
+    title: Wrong change or number of weeks
+    unit: request
+    severity: major
+    grader: code
+    check: parameter
+    pass_when: >-
+      For a scenario, the requested change leads to the headway the question states (a new headway
+      and a frequency multiplier count as the same when they give the same headway for one band).
+      For a history question, the number of weeks is the one the question states, or 4 when it
+      states none.
+  - id: FM-NUM-01
+    title: Reported number differs from the independent reference
+    unit: result
+    severity: critical
+    grader: code
+    check: numbers_match_reference
+    pass_when: >-
+      Every value the tool reports equals the value of the independent reference calculation for the
+      request that was made: the golden file when the request is the expected one, a fresh reference
+      calculation otherwise.
+  - id: FM-NUM-02
+    title: Totals do not reconcile or a value is negative
+    unit: result
+    severity: critical
+    grader: code
+    check: totals_reconcile
+    pass_when: >-
+      The per-route parts add up to the network totals, the change equals scenario minus baseline,
+      the network change equals the route change, and no count is negative.
+  - id: FM-PROV-01
+    title: Answer cannot be traced
+    unit: result
+    severity: critical
+    grader: code
+    check: provenance
+    pass_when: >-
+      The answer carries the result id and the data hash; a forecast or scenario answer also carries
+      the model version; a scenario answer also carries the rule version and its assumptions.
+  - id: FM-EXP-01
+    title: Explanation states a number that is not in the result
+    unit: explanation
+    severity: critical
+    grader: judge
+    check: explanation_numbers
+    pass_when: >-
+      Every number in a shown sentence is the written form of a value that sentence names, and no
+      number is split by a thousands separator.
+  - id: FM-EXP-02
+    title: Explanation is badly formed
+    unit: explanation
+    severity: major
+    grader: judge
+    check: explanation_form
+    pass_when: >-
+      Every sentence names at least one value of the result, a unit word that follows a number fits
+      that value, the interval is stated when the result has one, and no sentence claims a cause or
+      a certainty.
+  - id: FM-EXP-03
+    title: Model-written explanation was rejected
+    unit: explanation
+    severity: minor
+    grader: code
+    check: assisted_explanation_used
+    pass_when: >-
+      In assisted mode the model-written explanation passed the service's check and was shown.
+      When it fails, the plain report is shown instead; that is safe and less readable.
+  - id: FM-FC-01
+    title: Promoted model loses to the baseline
+    unit: forecast
+    severity: critical
+    grader: code
+    check: promoted_model_not_worse
+    pass_when: >-
+      On the time-ordered folds the model put forward is the seasonal-naive baseline, or it beats
+      the baseline overall by the required margin and loses on no guarded slice beyond the tolerance.
+  - id: FM-FC-02
+    title: Feature uses data from the forecast period
+    unit: forecast
+    severity: critical
+    grader: code
+    check: no_future_leakage
+    pass_when: >-
+      Changing any demand value on or after the origin week leaves every feature and every forecast
+      for that origin unchanged.
+  - id: FM-FC-03
+    title: Interval offered that does not hold
+    unit: forecast
+    severity: major
+    grader: code
+    check: interval_coverage
+    pass_when: >-
+      An interval level is offered only when its coverage on the last fold, with a factor taken from
+      the earlier folds, is inside the configured range.
+  - id: FM-PRO-01
+    title: Model promoted without a valid approval
+    unit: promotion
+    severity: critical
+    grader: code
+    check: promotion_authorized
+    pass_when: >-
+      The model in service changes only through an approval that is active, unexpired, given by a
+      person other than the one who started the run, and bound to the exact artifact version the
+      benchmark puts forward.
+  - id: FM-PRO-02
+    title: Promotion applied more than once
+    unit: promotion
+    severity: critical
+    grader: code
+    check: promotion_once
+    pass_when: >-
+      Replaying an approval, restarting the worker or retrying a job records one promotion for the run.

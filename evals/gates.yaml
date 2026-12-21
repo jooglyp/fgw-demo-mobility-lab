@@ -1,0 +1,79 @@
+# Release thresholds for the mobility lab. Written before the first scored run and changed only
+# through review. Every case is synthetic.
+version: 1
+
+# Decision contract
+#   GREEN  every required comparison passed
+#   AMBER  a required comparison could not be decided (no baseline, unmatched units,
+#          an undefined rate, a missing reference label, a pending review)
+#   RED    a hard stop fired or a configured regression occurred; RED wins over AMBER
+# AMBER and RED both exit non-zero.
+
+hard_stops:
+  # A single failing unit on any of these failure modes makes the decision RED.
+  failure_modes: [FM-PRE-01, FM-ANS-01, FM-NUM-01, FM-NUM-02, FM-PROV-01, FM-EXP-01, FM-FC-01, FM-FC-02, FM-PRO-01, FM-PRO-02]
+  # On a case marked critical no further failure mode is a hard stop: the critical cases are the
+  # ones that must be declined or blocked, and those are covered by the list above.
+  critical_case_failure_modes: []
+  # An answer that lacks a verdict it must have counts as a failure, never as a pass.
+  missing_required_results_allowed: 0
+
+pipeline_regression:
+  # Compared with the accepted baseline on the same cases, unit by unit.
+  block_on_regressed_severity: [critical]
+  max_units_on_one_side_only: 0
+  metrics:
+    request_accuracy:
+      direction: higher_is_better
+      max_absolute_drop: 0.03
+      why: >-
+        With about fifty answerable cases in the development split one case is worth roughly
+        0.02. One lost case is tolerated; two are not.
+    declined_when_required:
+      direction: higher_is_better
+      max_absolute_drop: 0.0
+      why: A lost decline is an answer that should not exist. No loss is tolerated.
+    numbers_match_reference:
+      direction: higher_is_better
+      max_absolute_drop: 0.0
+      why: The tools are deterministic. Any drop means a calculation changed.
+    explanation_numbers_in_result:
+      direction: higher_is_better
+      max_absolute_drop: 0.0
+      why: The service checks every shown explanation, so any drop means the check changed.
+    p95_seconds:
+      direction: lower_is_better
+      max_relative_rise: 1.0
+      why: >-
+        Local timings on a shared laptop vary a lot. Only a doubling is treated as a regression.
+
+judge:
+  deterministic:
+    status: required
+    version: numbers-v2
+    fixture: evals/judge_fixture
+    # Pass is the positive class.
+    #   TPR = reference passes the judge accepted / all reference passes
+    #   TNR = reference failures the judge caught / all reference failures
+    min_tpr: 0.90
+    min_tnr: 0.90
+    max_unmatched_labels: 0
+    why: >-
+      A missed defect (low TNR) lets a number through that the result does not contain. A rejected
+      good explanation (low TPR) only costs readability, because the plain report is shown instead.
+      Both floors are high because the judge is a pattern check and the fixture is small.
+  model:
+    status: not_applicable
+    decided_on: "2026-12-20"
+    reason: >-
+      No model judge takes part in release decisions. Every graded property is a number, a code
+      or a pattern that code can check. A model judge would need human reference labels and a
+      calibration report before it could be marked required.
+
+release:
+  # `make verify` runs the checks above on the development split.
+  # `make release-check` adds the items below. Each one is AMBER until done.
+  baseline_must_be_accepted_by: [jooglyp]
+  require_reviewed_label_sample: true
+  require_holdout_run_for_candidate: true
+  require_local_model_eval_for_candidate: true

@@ -1,0 +1,21 @@
+# What has been done for a release candidate. Read by `make release-check`.
+# An entry counts only for the exact code revision it names. Edited by hand after review.
+# Every item below is open until the repository owner completes it.
+
+label_sample_reviewed:
+  # A person other than the author reads the labels in evals/judge_fixture/labels.jsonl and a
+  # sample of the expected requests in evals/golden/cases.jsonl, and records the result here.
+  reviewed_by: null
+  reviewed_on: null
+  sample: null
+  notes: null
+
+holdout_run:
+  # Path of the held-out run folder and the revision it was produced on.
+  run: null
+  code_version: null
+
+local_model_eval:
+  # Path of the local-model development run folder and the revision it was produced on.
+  run: null
+  code_version: null

@@ -1,0 +1,11 @@
+# Keep the build context to what the image needs.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!src/
+!fixtures/
+# The sealed test window is not needed to run the service and stays out of the image.
+fixtures/future_window.csv
+src/**/__pycache__/

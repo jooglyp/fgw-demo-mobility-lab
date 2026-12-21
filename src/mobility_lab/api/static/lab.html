@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobility lab (synthetic data)</title>
+<style>
+  :root { --ink:#1c2430; --muted:#5b6675; --line:#d6dbe3; --bg:#f6f7f9; --card:#fff; --ok:#1d6b3a; --bad:#a12b2b; --warn:#8a5a00; --accent:#1f4e8c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:12px 20px; background:var(--card); border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; }
+  .tag { font-size:12px; padding:2px 8px; border:1px solid var(--warn); color:var(--warn); border-radius:10px; }
+  main { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:16px; padding:16px 20px; }
+  @media (max-width:980px) { main { grid-template-columns:1fr; } }
+  section { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:14px; margin-bottom:16px; }
+  h2 { font-size:14px; margin:0 0 10px; }
+  h3 { font-size:13px; margin:14px 0 6px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:8px 0 3px; }
+  textarea, select { width:100%; font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  textarea { min-height:60px; }
+  button { font:inherit; padding:6px 12px; border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:4px; cursor:pointer; margin:8px 6px 0 0; }
+  button.secondary { background:#fff; color:var(--accent); }
+  button.danger { background:#fff; color:var(--bad); border-color:var(--bad); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.run { cursor:pointer; } tr.run:hover { background:#eef2f8; }
+  .status { font-weight:600; }
+  .s-answered,.s-promoted { color:var(--ok); } .s-failed,.s-blocked,.s-refused,.s-rejected { color:var(--bad); } .s-declined,.s-awaiting_approval,.s-no_change { color:var(--warn); }
+  .sentence { border-left:3px solid var(--accent); padding:4px 10px; margin:8px 0; }
+  .muted { color:var(--muted); font-size:12px; }
+  code { font-size:12px; word-break:break-all; }
+  .banner { padding:8px 10px; border-radius:4px; margin:8px 0; font-size:13px; }
+  .banner.bad { background:#fbecec; color:var(--bad); } .banner.warn { background:#fdf4e2; color:var(--warn); }
+  img.chart { max-width:100%; border:1px solid var(--line); border-radius:6px; margin-top:8px; }
+  ul.plain { margin:4px 0; padding-left:18px; font-size:13px; }
+  .examples a { display:block; font-size:13px; color:var(--accent); cursor:pointer; margin:2px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mobility lab</h1><span class="tag">Synthetic data. Orrowmere Transit and its routes are invented.</span>
+  <span id="model" class="muted"></span>
+  <span style="margin-left:auto"><label for="who" style="display:inline">Acting as</label>
+  <select id="who" style="width:auto"></select></span>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>Ask a question</h2>
+      <label for="question">Question about one route</label>
+      <textarea id="question">What happens on R2 in the am peak if buses run every 7 minutes?</textarea>
+      <button id="ask">Ask</button>
+      <div class="examples">
+        <a>What changes if Velmar Trunk runs twice as often in the midday?</a>
+        <a>What is the forecast for R1 in the am peak next week?</a>
+        <a>How many boardings did R4 have on weekends over the last 4 weeks?</a>
+        <a>What was the busiest hour on R2 in the last 6 weeks?</a>
+        <a>Why did boardings on Velmar Trunk drop in December?</a>
+      </div>
+      <div class="muted">The lab answers four kinds of question: a headway scenario, next week's forecast, a count of past boardings and the busiest hour. It declines everything else and says why.</div>
+    </section>
+    <div id="answer"></div>
+  </div>
+  <div>
+    <section>
+      <h2>Batch runs</h2>
+      <div class="muted">An operator starts a run. A different person with the approver role decides on the model it proposes.</div>
+      <button id="start-full" class="secondary">Start run: full candidate</button>
+      <button id="start-weak" class="secondary">Start run: weak candidate</button>
+      <div id="start-msg" class="muted"></div>
+      <table id="runs"><thead><tr><th>Run</th><th>Started by</th><th>Status</th></tr></thead><tbody></tbody></table>
+    </section>
+    <div id="run"></div>
+  </div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const who = () => $("#who").value;
+async function api(path, opts = {}) {
+  const res = await fetch(path, {...opts, headers: {"Content-Type":"application/json", "X-Demo-User": who(), ...(opts.headers||{})}});
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || res.status);
+  return body;
+}
+async function loadIdentities() {
+  const list = await (await fetch("/api/identities")).json();
+  $("#who").innerHTML = list.map(i => `<option value="${esc(i.principal_id)}">${esc(i.display)}</option>`).join("");
+}
+async function loadModel() {
+  try {
+    const m = await api("/api/model");
+    $("#model").innerHTML = m.promoted ? `Model in service: <code>${esc(m.version)}</code> (${esc(m.kind)})` : "No model in service yet. Start a batch run and have it approved.";
+  } catch (e) { $("#model").textContent = ""; }
+}
+async function loadRuns() {
+  try {
+    const runs = await api("/api/pipeline/runs");
+    $("#runs tbody").innerHTML = runs.map(r => `<tr class="run" data-id="${esc(r.run_id)}"><td><code>${esc(r.run_id)}</code></td><td>${esc(r.requested_by)}</td><td class="status s-${esc(r.status)}">${esc(r.status)}</td></tr>`).join("");
+    document.querySelectorAll("tr.run").forEach(tr => tr.onclick = () => showRun(tr.dataset.id));
+  } catch (e) { $("#runs tbody").innerHTML = `<tr><td colspan="3" class="muted">Batch runs are shown to operators and approvers.</td></tr>`; }
+}
+function sentences(list) {
+  return list.map(s => `<div class="sentence">${esc(s.text)}<div class="muted">uses ${s.values.map(v => `<code>${esc(v)}</code>`).join(", ")}</div></div>`).join("");
+}
+async function ask() {
+  $("#answer").innerHTML = `<section><p class="muted">Working.</p></section>`;
+  let a;
+  try { a = await api("/api/questions", {method:"POST", body: JSON.stringify({text: $("#question").value})}); }
+  catch (e) { $("#answer").innerHTML = `<section><div class="banner bad">Refused: ${esc(e.message)}</div></section>`; return; }
+  let html = `<section><h2>Answer <span class="status s-${esc(a.status)}">${esc(a.status)}</span></h2>`;
+  if (a.status !== "answered") {
+    html += `<div class="banner ${a.status === "declined" ? "warn" : "bad"}">Reason: <code>${esc(a.reason)}</code></div>`;
+    html += `<div class="muted">Model calls ${a.usage.model_calls}, tool calls ${a.usage.tool_calls}. Run <code>${esc(a.run_id)}</code>, trace <code>${esc(a.trace_id)}</code>.</div></section>`;
+    $("#answer").innerHTML = html; return;
+  }
+  const ex = a.explanation;
+  html += `<div class="muted">${ex.source === "assisted" ? "Worded by the language model. Code checked every number against the result." : "Plain report written by code."}</div>`;
+  html += sentences(ex.sentences);
+  if (ex.rejected.length) html += `<div class="banner warn">A model-worded explanation was rejected and is not shown: ${ex.rejected.map(r => `<code>${esc(r.code)}</code>`).join(", ")}</div>`;
+  if (a.tool === "run_scenario") html += `<img class="chart" id="chart" alt="Scenario chart">`;
+  html += `<h3>Every value of the result</h3><table><thead><tr><th>Value</th><th class="num">Number</th><th>Unit</th><th>Kind</th></tr></thead><tbody>`;
+  html += a.result.values.map(v => `<tr><td>${esc(v.label)} <span class="muted">${esc(v.id)}</span></td><td class="num">${esc(v.display)}</td><td>${esc(v.unit)}</td><td>${esc(v.kind)}</td></tr>`).join("") + `</tbody></table>`;
+  const f = a.footer;
+  if (f.notes.length) html += `<h3>Notes</h3><ul class="plain">${f.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`;
+  html += `<h3>Assumptions</h3><ul class="plain">${f.assumptions.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`;
+  html += `<div class="muted">Tool <code>${esc(a.tool)}</code> with ${esc(JSON.stringify(a.request))}. Result <code>${esc(f.result_id)}</code>, model <code>${esc(f.model_version ?? "none needed")}</code>, rule <code>${esc(f.rule_version ?? "none")}</code>. Run <code>${esc(a.run_id)}</code>, trace <code>${esc(a.trace_id)}</code>.</div></section>`;
+  $("#answer").innerHTML = html;
+  if (a.tool === "run_scenario") {
+    const res = await fetch(`/api/questions/${a.run_id}/chart.svg`, {headers: {"X-Demo-User": who()}});
+    if (res.ok) $("#chart").src = URL.createObjectURL(await res.blob());
+  }
+}
+const pct = x => x == null ? "undefined" : (100 * x).toFixed(1) + "%";
+async function showRun(id) {
+  let v;
+  try { v = await api(`/api/pipeline/runs/${id}`); } catch (e) { $("#run").innerHTML = `<section><div class="banner bad">${esc(e.message)}</div></section>`; return; }
+  const gate = v.steps.gate;
+  let html = `<section><h2>Run <code>${esc(v.run_id)}</code> <span class="status s-${esc(v.status)}">${esc(v.status)}</span></h2>`;
+  html += `<div class="muted">Started by ${esc(v.requested_by)}. Steps done: ${esc(Object.keys(v.steps).join(", ") || "none yet")}.</div>`;
+  if (v.outcome && v.outcome.reason) html += `<div class="banner warn">Reason: <code>${esc(v.outcome.reason)}</code></div>`;
+  if (v.benchmark) {
+    html += `<h3>Benchmark on four time-ordered folds</h3><table><thead><tr><th>Model</th><th class="num">WAPE</th><th class="num">MAE per hour</th><th>WAPE by fold</th></tr></thead><tbody>`;
+    for (const [name, m] of Object.entries(v.benchmark))
+      html += `<tr><td>${esc(name)}</td><td class="num">${pct(m.overall.wape)}</td><td class="num">${esc(m.overall.mae)}</td><td>${m.by_fold.map(f => pct(f.wape)).join(", ")}</td></tr>`;
+    html += `</tbody></table><div class="muted">WAPE is the sum of absolute errors divided by the sum of actual boardings. Lower is better.</div>`;
+  }
+  if (gate) {
+    html += `<h3>What the benchmark puts forward</h3><div>${esc(gate.decision)}: <code>${esc(gate.artifact_version ?? "nothing new")}</code> (${esc(gate.artifact_kind)}), rules <code>${esc(gate.rules)}</code></div>`;
+    if (gate.reasons.length) html += `<ul class="plain">${gate.reasons.slice(0, 6).map(r => `<li>${esc(r)}</li>`).join("")}</ul>` + (gate.reasons.length > 6 ? `<div class="muted">and ${gate.reasons.length - 6} more reasons</div>` : "");
+    html += `<div class="muted">Intervals offered at: ${esc(gate.interval_levels_offered.join(", ") || "no level")}. Model in service before this run: ${esc(gate.previous_champion ?? "none")}.</div>`;
+  }
+  if (v.status === "awaiting_approval") {
+    html += `<button id="approve">Approve this version</button><button id="reject" class="danger">Reject</button><div id="decide-msg" class="muted">The person who started the run cannot approve it.</div>`;
+  }
+  if (v.approvals.length) html += `<h3>Decisions</h3><table><tbody>${v.approvals.map(a => `<tr><td>${esc(a.reviewer)}</td><td>${esc(a.action)}</td><td>${esc(a.state)}</td></tr>`).join("")}</tbody></table>`;
+  html += `<h3>Audit trail</h3><div id="audit" class="muted">Loading.</div></section>`;
+  $("#run").innerHTML = html;
+  const decide = action => async () => {
+    try { await api(`/api/pipeline/runs/${id}/decision`, {method:"POST", body: JSON.stringify({action, artifact_version: gate.artifact_version})}); setTimeout(() => { showRun(id); loadRuns(); loadModel(); }, 900); }
+    catch (e) { $("#decide-msg").innerHTML = `<span class="banner bad">Refused: ${esc(e.message)}</span>`; }
+  };
+  if ($("#approve")) { $("#approve").onclick = decide("approve"); $("#reject").onclick = decide("reject"); }
+  try {
+    const rows = await api(`/api/pipeline/runs/${id}/audit`);
+    $("#audit").innerHTML = `<table><tbody>${rows.map(r => `<tr><td>${esc(r.ts.slice(11, 19))}</td><td>${esc(r.actor)}</td><td>${esc(r.event)}</td><td>${esc(r.detail.code ?? r.detail.action ?? "")}</td></tr>`).join("")}</tbody></table>`;
+  } catch (e) { $("#audit").textContent = ""; }
+}
+async function start(candidate) {
+  try {
+    const r = await api("/api/pipeline/runs", {method:"POST", body: JSON.stringify({candidate})});
+    $("#start-msg").textContent = `Started ${r.run_id}. The worker runs the steps; this takes a few seconds.`;
+    const poll = async n => { await loadRuns(); const v = await api(`/api/pipeline/runs/${r.run_id}`); if (["queued","running"].includes(v.status) && n > 0) setTimeout(() => poll(n - 1), 1000); else showRun(r.run_id); };
+    poll(30);
+  } catch (e) { $("#start-msg").innerHTML = `<span class="banner bad">Refused: ${esc(e.message)}</span>`; }
+}
+$("#ask").onclick = ask;
+$("#start-full").onclick = () => start("full");
+$("#start-weak").onclick = () => start("hour_only");
+document.querySelectorAll(".examples a").forEach(a => a.onclick = () => { $("#question").value = a.textContent; ask(); });
+$("#who").onchange = () => { loadRuns(); loadModel(); $("#run").innerHTML = ""; };
+loadIdentities().then(() => { loadRuns(); loadModel(); });
+</script>
+</body>
+</html>

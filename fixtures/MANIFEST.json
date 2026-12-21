@@ -1,0 +1,12 @@
+{
+  "version": "synth/1",
+  "seed": 20310303,
+  "history_start": "2030-09-02",
+  "history_weeks": 26,
+  "future_weeks": 4,
+  "sha256": {
+    "network.json": "677628c5113f01b4db79e0483d6471a33eddccbb0a90d9af50e59c705f4a3586",
+    "demand_history.csv": "edb6eecf68f33a9abbf2e8fb150897258d8bc9cf59496978c30cd68da51875f1",
+    "future_window.csv": "7b79e9e4e635c5ae69f4447f2926493812e0fbb4b60f30a8ef1744ee22ca465c"
+  }
+}

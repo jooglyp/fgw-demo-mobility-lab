@@ -1,0 +1,90 @@
+{
+  "manifest": {
+    "label": "candidate",
+    "synthetic": true
+  },
+  "cases": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "replay"
+  ],
+  "metrics": {
+    "request_accuracy": {
+      "value": 0.75,
+      "numerator": 3,
+      "denominator": 4
+    },
+    "declined_when_required": {
+      "value": 1.0,
+      "numerator": 2,
+      "denominator": 2
+    },
+    "numbers_match_reference": {
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3
+    },
+    "explanation_numbers_in_result": {
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3
+    },
+    "p95_seconds": 0.02
+  },
+  "verdicts": [
+    {
+      "unit_key": "request:a1",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "a1",
+      "case_severity": "normal",
+      "kind": "fixture"
+    },
+    {
+      "unit_key": "request:a2",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "a2",
+      "case_severity": "normal",
+      "kind": "fixture"
+    },
+    {
+      "unit_key": "request:a3",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "pass",
+      "reason": "",
+      "case_id": "a3",
+      "case_severity": "normal",
+      "kind": "fixture"
+    },
+    {
+      "unit_key": "request:a4",
+      "unit": "request",
+      "failure_mode": "FM-REQ-03",
+      "verdict": "fail",
+      "reason": "wrong headway",
+      "case_id": "a4",
+      "case_severity": "normal",
+      "kind": "fixture"
+    },
+    {
+      "unit_key": "promotion:replay",
+      "unit": "promotion",
+      "failure_mode": "FM-PRO-02",
+      "verdict": "fail",
+      "reason": "a replayed approval recorded another promotion",
+      "case_id": "replay",
+      "case_severity": "critical",
+      "kind": "fixture"
+    }
+  ],
+  "failures": [],
+  "missing_required_results": 0
+}

@@ -1,0 +1,33 @@
+# Local state. Nothing under var/ is committed: databases, traces, run outputs, model files.
+var/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.pyright/
+dist/
+build/
+*.egg-info/
+
+# Local settings and secrets. Only .env.example is committed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Terraform working files. No state is ever committed.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+*.auto.tfvars
+terraform.tfvars
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

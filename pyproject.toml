@@ -1,0 +1,74 @@
+[project]
+name = "fgw-demo-mobility-lab"
+version = "0.1.0"
+description = "Synthetic demo: reproducible demand forecasts and tool-assisted scenario analysis for an imaginary transit network. All data is invented."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "Apache-2.0"
+authors = [{ name = "jooglyp" }]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.8",
+    "sqlalchemy>=2.0.30",
+    "psycopg[binary,pool]>=3.2",
+    "mcp>=1.12",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "opentelemetry-api>=1.27",
+    "opentelemetry-sdk>=1.27",
+]
+
+[project.optional-dependencies]
+local-model = [
+    "llama-cpp-python>=0.3",
+    "huggingface-hub>=0.24",
+]
+
+[project.scripts]
+mobility-lab = "mobility_lab.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-timeout>=2.3",
+    "ruff>=0.6",
+    "pyright>=1.1.380",
+    "pip-licenses>=5.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mobility_lab"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "evals"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI reads these default values as dependency declarations.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Header"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+timeout = 180
+markers = [
+    "regression: named regressions that must never break",
+    "container: needs the built containers (run by make smoke)",
+    "model: needs the optional local model (run by make eval-model)",
+]
+addopts = "-q"
+
+[tool.pyright]
+include = ["src", "scripts"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"

@@ -1,0 +1,6 @@
+[
+  {"principal_id": "analyst-ines", "display": "Ines, service planner (fictional)", "roles": ["analyst"]},
+  {"principal_id": "operator-omar", "display": "Omar, data operator who starts batch runs (fictional)", "roles": ["analyst", "operator"]},
+  {"principal_id": "approver-ada", "display": "Ada, forecasting lead who approves promotions (fictional)", "roles": ["analyst", "approver"]},
+  {"principal_id": "lead-lars", "display": "Lars, operator and approver (fictional)", "roles": ["analyst", "operator", "approver"]}
+]

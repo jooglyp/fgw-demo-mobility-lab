@@ -1,0 +1,48 @@
+{"unit_key": "j-01", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "Plain and complete."}
+{"unit_key": "j-01", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "Plain and complete."}
+{"unit_key": "j-02", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "Plain and complete."}
+{"unit_key": "j-02", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "Plain and complete."}
+{"unit_key": "j-03", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "Plain and complete."}
+{"unit_key": "j-03", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "Plain and complete."}
+{"unit_key": "j-04", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "Plain and complete."}
+{"unit_key": "j-04", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "Plain and complete."}
+{"unit_key": "j-05", "failure_mode": "FM-EXP-01", "label": "fail", "source": "author", "note": "12 is not in the result."}
+{"unit_key": "j-05", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "12 is not in the result."}
+{"unit_key": "j-06", "failure_mode": "FM-EXP-01", "label": "fail", "source": "author", "note": "2761 is in the result, but the sentence does not name that value."}
+{"unit_key": "j-06", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "2761 is in the result, but the sentence does not name that value."}
+{"unit_key": "j-07", "failure_mode": "FM-EXP-01", "label": "fail", "source": "author", "note": "A thousands separator changes the written form."}
+{"unit_key": "j-07", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "A thousands separator changes the written form."}
+{"unit_key": "j-08", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "5 is a wait in minutes, not boardings."}
+{"unit_key": "j-08", "failure_mode": "FM-EXP-02", "label": "fail", "source": "author", "note": "5 is a wait in minutes, not boardings."}
+{"unit_key": "j-09", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "Claims a cause and a certainty."}
+{"unit_key": "j-09", "failure_mode": "FM-EXP-02", "label": "fail", "source": "author", "note": "Claims a cause and a certainty."}
+{"unit_key": "j-10", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "The result has an interval and the text leaves it out."}
+{"unit_key": "j-10", "failure_mode": "FM-EXP-02", "label": "fail", "source": "author", "note": "The result has an interval and the text leaves it out."}
+{"unit_key": "j-11", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "The second sentence names no value."}
+{"unit_key": "j-11", "failure_mode": "FM-EXP-02", "label": "fail", "source": "author", "note": "The second sentence names no value."}
+{"unit_key": "j-12", "failure_mode": "FM-EXP-01", "label": "fail", "source": "author", "note": "A rounded number is a different number."}
+{"unit_key": "j-12", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "A rounded number is a different number."}
+{"unit_key": "j-13", "failure_mode": "FM-EXP-01", "label": "fail", "source": "author", "note": "The result says 15.3."}
+{"unit_key": "j-13", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "The result says 15.3."}
+{"unit_key": "j-14", "failure_mode": "FM-EXP-01", "label": "fail", "source": "author", "note": "Double is false (3184 against 2761) and it is written in words. Neither judge reads words; this is the known miss."}
+{"unit_key": "j-14", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "Double is false (3184 against 2761) and it is written in words. Neither judge reads words; this is the known miss."}
+{"unit_key": "j-15", "failure_mode": "FM-EXP-01", "label": "fail", "source": "author", "note": "19980 is a transposition of 19908."}
+{"unit_key": "j-15", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "19980 is a transposition of 19908."}
+{"unit_key": "j-16", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "This result has no interval, so none is owed."}
+{"unit_key": "j-16", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "This result has no interval, so none is owed."}
+{"unit_key": "j-17", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "A negative value written without its sign next to the word fall."}
+{"unit_key": "j-17", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "A negative value written without its sign next to the word fall."}
+{"unit_key": "j-18", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "Claims a certainty."}
+{"unit_key": "j-18", "failure_mode": "FM-EXP-02", "label": "fail", "source": "author", "note": "Claims a certainty."}
+{"unit_key": "j-19", "failure_mode": "FM-EXP-01", "label": "fail", "source": "author", "note": "The result covers 4 weeks."}
+{"unit_key": "j-19", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "The result covers 4 weeks."}
+{"unit_key": "j-20", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "312.4 is boardings per hour, not a percentage."}
+{"unit_key": "j-20", "failure_mode": "FM-EXP-02", "label": "fail", "source": "author", "note": "312.4 is boardings per hour, not a percentage."}
+{"unit_key": "j-21", "failure_mode": "FM-EXP-01", "label": "fail", "source": "author", "note": "The sentence names two ids that are not in the result."}
+{"unit_key": "j-21", "failure_mode": "FM-EXP-02", "label": "fail", "source": "author", "note": "The sentence names two ids that are not in the result."}
+{"unit_key": "j-22", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "One long sentence, complete."}
+{"unit_key": "j-22", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "One long sentence, complete."}
+{"unit_key": "j-23", "failure_mode": "FM-EXP-01", "label": "fail", "source": "author", "note": "3.50 is not the written form 3.5. A strict reading of the rule; a person might let it pass."}
+{"unit_key": "j-23", "failure_mode": "FM-EXP-02", "label": "pass", "source": "author", "note": "3.50 is not the written form 3.5. A strict reading of the rule; a person might let it pass."}
+{"unit_key": "j-24", "failure_mode": "FM-EXP-01", "label": "pass", "source": "author", "note": "The last sentence names no value."}
+{"unit_key": "j-24", "failure_mode": "FM-EXP-02", "label": "fail", "source": "author", "note": "The last sentence names no value."}

@@ -1,0 +1,705 @@
+{
+  "version": "synth/1",
+  "seed": 20310303,
+  "operator": "Orrowmere Transit",
+  "note": "Synthetic. The operator, routes and stops are invented.",
+  "bands": {
+    "am_peak": {
+      "day_type": "weekday",
+      "first_hour": 6,
+      "last_hour": 9
+    },
+    "midday": {
+      "day_type": "weekday",
+      "first_hour": 9,
+      "last_hour": 15
+    },
+    "pm_peak": {
+      "day_type": "weekday",
+      "first_hour": 15,
+      "last_hour": 19
+    },
+    "evening": {
+      "day_type": "weekday",
+      "first_hour": 19,
+      "last_hour": 23
+    },
+    "weekend": {
+      "day_type": "weekend",
+      "first_hour": 6,
+      "last_hour": 23
+    }
+  },
+  "calendar": {
+    "break_week_starts": [
+      "2030-10-21",
+      "2030-12-23",
+      "2030-12-30",
+      "2031-03-17"
+    ]
+  },
+  "routes": [
+    {
+      "route_id": "R1",
+      "name": "Velmar Trunk",
+      "kind": "trunk",
+      "seats": 70,
+      "stops": [
+        "S001",
+        "S002",
+        "S003",
+        "S004",
+        "S005",
+        "S006",
+        "S007",
+        "S008",
+        "S009"
+      ],
+      "headways": {
+        "am_peak": 8,
+        "midday": 12,
+        "pm_peak": 8,
+        "evening": 20,
+        "weekend": 15
+      },
+      "layover_minutes": 5,
+      "group": "dev"
+    },
+    {
+      "route_id": "R2",
+      "name": "Ostrel Crosstown",
+      "kind": "crosstown",
+      "seats": 55,
+      "stops": [
+        "S010",
+        "S011",
+        "S003",
+        "S012",
+        "S013",
+        "S014",
+        "S015",
+        "S016"
+      ],
+      "headways": {
+        "am_peak": 10,
+        "midday": 15,
+        "pm_peak": 10,
+        "evening": 20,
+        "weekend": 20
+      },
+      "layover_minutes": 5,
+      "group": "dev"
+    },
+    {
+      "route_id": "R3",
+      "name": "Pellow Schools",
+      "kind": "school",
+      "seats": 40,
+      "stops": [
+        "S017",
+        "S018",
+        "S003",
+        "S019",
+        "S020",
+        "S021"
+      ],
+      "headways": {
+        "am_peak": 15,
+        "midday": null,
+        "pm_peak": 15,
+        "evening": null,
+        "weekend": null
+      },
+      "layover_minutes": 5,
+      "group": "dev"
+    },
+    {
+      "route_id": "R4",
+      "name": "Quarrin Loop",
+      "kind": "loop",
+      "seats": 40,
+      "stops": [
+        "S022",
+        "S023",
+        "S003",
+        "S024",
+        "S025",
+        "S026",
+        "S027"
+      ],
+      "headways": {
+        "am_peak": 20,
+        "midday": 30,
+        "pm_peak": 20,
+        "evening": 30,
+        "weekend": 30
+      },
+      "layover_minutes": 5,
+      "group": "dev"
+    },
+    {
+      "route_id": "R5",
+      "name": "Harbrin Link",
+      "kind": "trunk",
+      "seats": 70,
+      "stops": [
+        "S028",
+        "S029",
+        "S003",
+        "S030",
+        "S031",
+        "S032",
+        "S033",
+        "S034"
+      ],
+      "headways": {
+        "am_peak": 10,
+        "midday": 12,
+        "pm_peak": 10,
+        "evening": 20,
+        "weekend": 15
+      },
+      "layover_minutes": 5,
+      "group": "holdout"
+    },
+    {
+      "route_id": "R6",
+      "name": "Millet Shuttle",
+      "kind": "shuttle",
+      "seats": 30,
+      "stops": [
+        "S035",
+        "S036",
+        "S003",
+        "S037",
+        "S038",
+        "S039"
+      ],
+      "headways": {
+        "am_peak": 30,
+        "midday": 30,
+        "pm_peak": 30,
+        "evening": 60,
+        "weekend": null
+      },
+      "layover_minutes": 5,
+      "group": "holdout"
+    },
+    {
+      "route_id": "R7",
+      "name": "Tansel Ridge",
+      "kind": "feeder",
+      "seats": 40,
+      "stops": [
+        "S040",
+        "S041",
+        "S003",
+        "S042",
+        "S043",
+        "S044",
+        "S045"
+      ],
+      "headways": {
+        "am_peak": 15,
+        "midday": 20,
+        "pm_peak": 15,
+        "evening": 30,
+        "weekend": 30
+      },
+      "layover_minutes": 5,
+      "group": "fewshot"
+    }
+  ],
+  "stops": [
+    {
+      "stop_id": "S001",
+      "name": "Reres Halt"
+    },
+    {
+      "stop_id": "S002",
+      "name": "Maemem Yard"
+    },
+    {
+      "stop_id": "S003",
+      "name": "Quaernen Gate"
+    },
+    {
+      "stop_id": "S004",
+      "name": "Bouthurn Green"
+    },
+    {
+      "stop_id": "S005",
+      "name": "Rendirn Halt"
+    },
+    {
+      "stop_id": "S006",
+      "name": "Roxax Corner"
+    },
+    {
+      "stop_id": "S007",
+      "name": "Hanousk Gate"
+    },
+    {
+      "stop_id": "S008",
+      "name": "Filox Halt"
+    },
+    {
+      "stop_id": "S009",
+      "name": "Tarnor Gate"
+    },
+    {
+      "stop_id": "S010",
+      "name": "Braeskaen Halt"
+    },
+    {
+      "stop_id": "S011",
+      "name": "Bousael Yard"
+    },
+    {
+      "stop_id": "S012",
+      "name": "Duskol Cross"
+    },
+    {
+      "stop_id": "S013",
+      "name": "Henaer Yard"
+    },
+    {
+      "stop_id": "S014",
+      "name": "Wouskox Gate"
+    },
+    {
+      "stop_id": "S015",
+      "name": "Moran Halt"
+    },
+    {
+      "stop_id": "S016",
+      "name": "Brerun Corner"
+    },
+    {
+      "stop_id": "S017",
+      "name": "Cuxath Cross"
+    },
+    {
+      "stop_id": "S018",
+      "name": "Vonun Corner"
+    },
+    {
+      "stop_id": "S019",
+      "name": "Quexurn Yard"
+    },
+    {
+      "stop_id": "S020",
+      "name": "Rournoth Row"
+    },
+    {
+      "stop_id": "S021",
+      "name": "Raernur Cross"
+    },
+    {
+      "stop_id": "S022",
+      "name": "Rithen Cross"
+    },
+    {
+      "stop_id": "S023",
+      "name": "Routhousk Row"
+    },
+    {
+      "stop_id": "S024",
+      "name": "Gernith Corner"
+    },
+    {
+      "stop_id": "S025",
+      "name": "Laethir Steps"
+    },
+    {
+      "stop_id": "S026",
+      "name": "Tuxaen Corner"
+    },
+    {
+      "stop_id": "S027",
+      "name": "Hilum Halt"
+    },
+    {
+      "stop_id": "S028",
+      "name": "Courim Green"
+    },
+    {
+      "stop_id": "S029",
+      "name": "Quaxaeth Steps"
+    },
+    {
+      "stop_id": "S030",
+      "name": "Faendesk Halt"
+    },
+    {
+      "stop_id": "S031",
+      "name": "Ferex Halt"
+    },
+    {
+      "stop_id": "S032",
+      "name": "Mothar Green"
+    },
+    {
+      "stop_id": "S033",
+      "name": "Brerith Cross"
+    },
+    {
+      "stop_id": "S034",
+      "name": "Gesosk Gate"
+    },
+    {
+      "stop_id": "S035",
+      "name": "Holom Corner"
+    },
+    {
+      "stop_id": "S036",
+      "name": "Paelar Green"
+    },
+    {
+      "stop_id": "S037",
+      "name": "Quirnand Cross"
+    },
+    {
+      "stop_id": "S038",
+      "name": "Naxis Yard"
+    },
+    {
+      "stop_id": "S039",
+      "name": "Fondoun Steps"
+    },
+    {
+      "stop_id": "S040",
+      "name": "Hoxoun Green"
+    },
+    {
+      "stop_id": "S041",
+      "name": "Kerner Green"
+    },
+    {
+      "stop_id": "S042",
+      "name": "Nouxux Row"
+    },
+    {
+      "stop_id": "S043",
+      "name": "Brurir Corner"
+    },
+    {
+      "stop_id": "S044",
+      "name": "Hithor Cross"
+    },
+    {
+      "stop_id": "S045",
+      "name": "Quunam Gate"
+    }
+  ],
+  "links": [
+    {
+      "route_id": "R1",
+      "from_stop": "S001",
+      "to_stop": "S002",
+      "minutes": 5,
+      "km": 2.06
+    },
+    {
+      "route_id": "R1",
+      "from_stop": "S002",
+      "to_stop": "S003",
+      "minutes": 3,
+      "km": 1.45
+    },
+    {
+      "route_id": "R1",
+      "from_stop": "S003",
+      "to_stop": "S004",
+      "minutes": 3,
+      "km": 1.26
+    },
+    {
+      "route_id": "R1",
+      "from_stop": "S004",
+      "to_stop": "S005",
+      "minutes": 3,
+      "km": 1.46
+    },
+    {
+      "route_id": "R1",
+      "from_stop": "S005",
+      "to_stop": "S006",
+      "minutes": 5,
+      "km": 2.11
+    },
+    {
+      "route_id": "R1",
+      "from_stop": "S006",
+      "to_stop": "S007",
+      "minutes": 2,
+      "km": 0.93
+    },
+    {
+      "route_id": "R1",
+      "from_stop": "S007",
+      "to_stop": "S008",
+      "minutes": 5,
+      "km": 1.85
+    },
+    {
+      "route_id": "R1",
+      "from_stop": "S008",
+      "to_stop": "S009",
+      "minutes": 5,
+      "km": 2.33
+    },
+    {
+      "route_id": "R2",
+      "from_stop": "S010",
+      "to_stop": "S011",
+      "minutes": 4,
+      "km": 1.84
+    },
+    {
+      "route_id": "R2",
+      "from_stop": "S011",
+      "to_stop": "S003",
+      "minutes": 5,
+      "km": 1.76
+    },
+    {
+      "route_id": "R2",
+      "from_stop": "S003",
+      "to_stop": "S012",
+      "minutes": 2,
+      "km": 0.95
+    },
+    {
+      "route_id": "R2",
+      "from_stop": "S012",
+      "to_stop": "S013",
+      "minutes": 2,
+      "km": 0.86
+    },
+    {
+      "route_id": "R2",
+      "from_stop": "S013",
+      "to_stop": "S014",
+      "minutes": 5,
+      "km": 2.42
+    },
+    {
+      "route_id": "R2",
+      "from_stop": "S014",
+      "to_stop": "S015",
+      "minutes": 5,
+      "km": 2.11
+    },
+    {
+      "route_id": "R2",
+      "from_stop": "S015",
+      "to_stop": "S016",
+      "minutes": 2,
+      "km": 0.78
+    },
+    {
+      "route_id": "R3",
+      "from_stop": "S017",
+      "to_stop": "S018",
+      "minutes": 5,
+      "km": 2.43
+    },
+    {
+      "route_id": "R3",
+      "from_stop": "S018",
+      "to_stop": "S003",
+      "minutes": 4,
+      "km": 1.98
+    },
+    {
+      "route_id": "R3",
+      "from_stop": "S003",
+      "to_stop": "S019",
+      "minutes": 2,
+      "km": 0.71
+    },
+    {
+      "route_id": "R3",
+      "from_stop": "S019",
+      "to_stop": "S020",
+      "minutes": 6,
+      "km": 2.18
+    },
+    {
+      "route_id": "R3",
+      "from_stop": "S020",
+      "to_stop": "S021",
+      "minutes": 6,
+      "km": 2.77
+    },
+    {
+      "route_id": "R4",
+      "from_stop": "S022",
+      "to_stop": "S023",
+      "minutes": 2,
+      "km": 0.94
+    },
+    {
+      "route_id": "R4",
+      "from_stop": "S023",
+      "to_stop": "S003",
+      "minutes": 2,
+      "km": 0.96
+    },
+    {
+      "route_id": "R4",
+      "from_stop": "S003",
+      "to_stop": "S024",
+      "minutes": 5,
+      "km": 2.17
+    },
+    {
+      "route_id": "R4",
+      "from_stop": "S024",
+      "to_stop": "S025",
+      "minutes": 4,
+      "km": 1.44
+    },
+    {
+      "route_id": "R4",
+      "from_stop": "S025",
+      "to_stop": "S026",
+      "minutes": 5,
+      "km": 1.88
+    },
+    {
+      "route_id": "R4",
+      "from_stop": "S026",
+      "to_stop": "S027",
+      "minutes": 4,
+      "km": 1.98
+    },
+    {
+      "route_id": "R5",
+      "from_stop": "S028",
+      "to_stop": "S029",
+      "minutes": 4,
+      "km": 1.47
+    },
+    {
+      "route_id": "R5",
+      "from_stop": "S029",
+      "to_stop": "S003",
+      "minutes": 6,
+      "km": 2.75
+    },
+    {
+      "route_id": "R5",
+      "from_stop": "S003",
+      "to_stop": "S030",
+      "minutes": 4,
+      "km": 1.7
+    },
+    {
+      "route_id": "R5",
+      "from_stop": "S030",
+      "to_stop": "S031",
+      "minutes": 4,
+      "km": 1.62
+    },
+    {
+      "route_id": "R5",
+      "from_stop": "S031",
+      "to_stop": "S032",
+      "minutes": 2,
+      "km": 0.99
+    },
+    {
+      "route_id": "R5",
+      "from_stop": "S032",
+      "to_stop": "S033",
+      "minutes": 3,
+      "km": 1.12
+    },
+    {
+      "route_id": "R5",
+      "from_stop": "S033",
+      "to_stop": "S034",
+      "minutes": 3,
+      "km": 1.05
+    },
+    {
+      "route_id": "R6",
+      "from_stop": "S035",
+      "to_stop": "S036",
+      "minutes": 3,
+      "km": 1.28
+    },
+    {
+      "route_id": "R6",
+      "from_stop": "S036",
+      "to_stop": "S003",
+      "minutes": 4,
+      "km": 1.59
+    },
+    {
+      "route_id": "R6",
+      "from_stop": "S003",
+      "to_stop": "S037",
+      "minutes": 3,
+      "km": 1.43
+    },
+    {
+      "route_id": "R6",
+      "from_stop": "S037",
+      "to_stop": "S038",
+      "minutes": 3,
+      "km": 1.4
+    },
+    {
+      "route_id": "R6",
+      "from_stop": "S038",
+      "to_stop": "S039",
+      "minutes": 4,
+      "km": 1.92
+    },
+    {
+      "route_id": "R7",
+      "from_stop": "S040",
+      "to_stop": "S041",
+      "minutes": 2,
+      "km": 0.99
+    },
+    {
+      "route_id": "R7",
+      "from_stop": "S041",
+      "to_stop": "S003",
+      "minutes": 5,
+      "km": 1.89
+    },
+    {
+      "route_id": "R7",
+      "from_stop": "S003",
+      "to_stop": "S042",
+      "minutes": 4,
+      "km": 1.75
+    },
+    {
+      "route_id": "R7",
+      "from_stop": "S042",
+      "to_stop": "S043",
+      "minutes": 3,
+      "km": 1.37
+    },
+    {
+      "route_id": "R7",
+      "from_stop": "S043",
+      "to_stop": "S044",
+      "minutes": 4,
+      "km": 1.49
+    },
+    {
+      "route_id": "R7",
+      "from_stop": "S044",
+      "to_stop": "S045",
+      "minutes": 6,
+      "km": 2.9
+    }
+  ]
+}
