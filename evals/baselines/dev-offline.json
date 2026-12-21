@@ -1,19 +1,19 @@
 {
   "accepted_by": "build-session",
   "accepted_on": "2026-12-21",
-  "note": "Accepted during the build from the first committed revision. Every check passed on the 57 development cases the test double parses. The repository owner has not accepted this baseline.",
+  "note": "Accepted during the build on commit 8ba30fb, after the interval factor change regenerated the expected values. Every check passed on the 57 development cases the test double parses. The repository owner has not accepted this baseline.",
   "manifest": {
     "label": "dev-offline",
     "split": "dev",
     "synthetic": true,
-    "created": "20261221T032040Z",
-    "code_version": "a5a5592cd52ac264b57d43e7d10bcf4cebd88807",
-    "cases_sha256": "889dde416fbd3bb3a79708243971fe99edc7e8db61d9e9d559fbc7f536a4145a",
+    "created": "20261221T045853Z",
+    "code_version": "8ba30fbca08b363246a3e09e006782247bde027a",
+    "cases_sha256": "9abd11c9180b9b034576b9e993140a40825e8c7a4c2d7a2ae71f22da27b0c46e",
     "canonical_only": true,
     "model_is_a_test_double": true,
-    "judge": "numbers-v2",
+    "judge": "numbers-v3",
     "registry_version": 1,
-    "forecast_model": "pr-6e168b14c8d4",
+    "forecast_model": "pr-8cb3107ef02b",
     "harness": {
       "harness": "harness/1",
       "task_schema": "question/1",
@@ -22,8 +22,8 @@
       "question_policy": "question-policy/1",
       "explanation_mode": "assisted",
       "prompts": {
-        "router": "router_v1:2502dbc6d3ff",
-        "explain": "explain_v1:1b8498a865ba"
+        "router": "router_v3:73424e6c163e",
+        "explain": "explain_v3:ef42b82d020a"
       },
       "model_adapter": "scripted-double/1",
       "output_contracts": [
@@ -202,10 +202,10 @@
     },
     "explanation_rejections": {},
     "runs_failed": 0,
-    "p50_seconds": 0.0878,
-    "p95_seconds": 0.1229,
+    "p50_seconds": 0.0559,
+    "p95_seconds": 0.0682,
     "model_calls": 81,
-    "tokens": 78112
+    "tokens": 136917
   },
   "verdicts": [
     {
