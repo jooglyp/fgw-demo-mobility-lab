@@ -188,7 +188,10 @@ def cmd_compare(args: argparse.Namespace) -> int:
     result = cmp.compare_pipeline(baseline, candidate, gates, load_registry())
     hard = cmp.check_hard_stops(candidate, gates)
     decision = cmp.worst(result["decision"], hard["decision"])
-    print(json.dumps({"decision": decision, "hard_stops": hard, **result}, indent=2))
+    # The overall decision goes last, so that the pipeline part's own decision does not
+    # replace it in the printed result.
+    out = {**result, "pipeline_decision": result["decision"], "decision": decision}
+    print(json.dumps({"hard_stops": hard, **out}, indent=2))
     return cmp.EXIT[decision]
 
 
