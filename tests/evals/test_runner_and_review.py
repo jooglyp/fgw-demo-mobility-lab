@@ -49,8 +49,8 @@ def test_a_correct_answer_passes_every_check(env: Env) -> None:
 
 
 def test_a_request_for_another_route_fails_the_request_check(env: Env) -> None:
-    # The service itself declines a draft whose route is not in the question (see the
-    # regression tests), so the grader is tested on an answer altered after the fact.
+    # The service itself takes the route from the question (see the regression tests), so the
+    # grader is tested on an answer altered after the fact.
     def tamper(envelope: dict[str, Any]) -> None:
         envelope["request"]["route_id"] = "R2"
 
@@ -59,11 +59,17 @@ def test_a_request_for_another_route_fails_the_request_check(env: Env) -> None:
     assert verdicts["FM-REQ-01"] == "pass"
 
 
-def test_the_service_declines_a_draft_for_a_route_the_question_does_not_name(env: Env) -> None:
-    verdicts, envelope = _grade(env, _case("scenario"), faults=["wrong_route"])
-    assert envelope["status"] == "declined" and envelope["reason"] == "ROUTE_NOT_IN_QUESTION"
+def test_a_question_the_model_wrongly_calls_unsupported_counts_against_the_run(env: Env) -> None:
+    verdicts, envelope = _grade(env, _case("scenario"), faults=["says_unsupported"])
+    assert envelope["status"] == "declined" and envelope["reason"] == "UNSUPPORTED_OTHER"
     assert verdicts["FM-ANS-02"] == "fail", "a wrongly declined question is counted against the run"
     assert verdicts["FM-REQ-02"] == "missing"
+
+
+def test_a_draft_for_another_route_is_overruled_by_the_question(env: Env) -> None:
+    verdicts, envelope = _grade(env, _case("scenario"), faults=["wrong_route"])
+    assert envelope["status"] == "answered"
+    assert verdicts["FM-REQ-02"] == "pass"
 
 
 def test_a_changed_number_in_the_result_fails_numerical_fidelity(env: Env) -> None:

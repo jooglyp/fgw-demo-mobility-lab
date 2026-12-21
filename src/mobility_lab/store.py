@@ -558,34 +558,46 @@ class Store:
         existing = self.get_promotion(effect_key)
         if existing is not None:
             return {**existing, "duplicate": True}
+        duplicate = False
         try:
             with self.engine.begin() as conn:
-                row = conn.execute(sa.select(kv.c.value).where(kv.c.key == CHAMPION_KEY)).first()
-                current = json.loads(row.value)["version"] if row else None
-                if current != expected_previous:
-                    raise ExecutionRefused(code="CHAMPION_CHANGED")
-                conn.execute(
-                    promotions.insert().values(
-                        effect_key=effect_key,
-                        run_id=run_id,
-                        approval_id=approval_id,
-                        artifact_version=artifact_version,
-                        previous_version=current,
-                        promoted_at=_iso(now),
+                # Looked up again inside the transaction: another executor may have recorded
+                # this promotion since the lookup above. That is a replay, not a changed champion.
+                seen = conn.execute(
+                    sa.select(promotions.c.effect_key).where(promotions.c.effect_key == effect_key)
+                ).first()
+                duplicate = seen is not None
+                if not duplicate:
+                    row = conn.execute(
+                        sa.select(kv.c.value).where(kv.c.key == CHAMPION_KEY)
+                    ).first()
+                    current = json.loads(row.value)["version"] if row else None
+                    if current != expected_previous:
+                        raise ExecutionRefused(code="CHAMPION_CHANGED")
+                    conn.execute(
+                        promotions.insert().values(
+                            effect_key=effect_key,
+                            run_id=run_id,
+                            approval_id=approval_id,
+                            artifact_version=artifact_version,
+                            previous_version=current,
+                            promoted_at=_iso(now),
+                        )
                     )
-                )
-                pointer = json.dumps(
-                    {"version": artifact_version, "run_id": run_id, "promoted_at": _iso(now)}
-                )
-                if row:
-                    conn.execute(kv.update().where(kv.c.key == CHAMPION_KEY).values(value=pointer))
-                else:
-                    conn.execute(kv.insert().values(key=CHAMPION_KEY, value=pointer))
-                conn.execute(
-                    approvals.update()
-                    .where(approvals.c.approval_id == approval_id)
-                    .values(state="consumed")
-                )
+                    pointer = json.dumps(
+                        {"version": artifact_version, "run_id": run_id, "promoted_at": _iso(now)}
+                    )
+                    if row:
+                        conn.execute(
+                            kv.update().where(kv.c.key == CHAMPION_KEY).values(value=pointer)
+                        )
+                    else:
+                        conn.execute(kv.insert().values(key=CHAMPION_KEY, value=pointer))
+                    conn.execute(
+                        approvals.update()
+                        .where(approvals.c.approval_id == approval_id)
+                        .values(state="consumed")
+                    )
         except IntegrityError:
             raced = self.get_promotion(effect_key)
             if raced is not None:
@@ -593,7 +605,7 @@ class Store:
             raise ExecutionRefused(code="CHAMPION_CHANGED") from None
         done = self.get_promotion(effect_key)
         assert done is not None
-        return {**done, "duplicate": False}
+        return {**done, "duplicate": duplicate}
 
     # -- audit ---------------------------------------------------------------------
     def audit(

@@ -69,6 +69,7 @@
       <div class="muted">An operator starts a run. A different person with the approver role decides on the model it proposes.</div>
       <button id="start-full" class="secondary">Start run: full candidate</button>
       <button id="start-weak" class="secondary">Start run: weak candidate</button>
+      <button id="start-fallback" class="secondary">Start run: fall back to the baseline</button>
       <div id="start-msg" class="muted"></div>
       <table id="runs"><thead><tr><th>Run</th><th>Started by</th><th>Status</th></tr></thead><tbody></tbody></table>
     </section>
@@ -179,6 +180,7 @@ async function start(candidate) {
 $("#ask").onclick = ask;
 $("#start-full").onclick = () => start("full");
 $("#start-weak").onclick = () => start("hour_only");
+$("#start-fallback").onclick = () => start("baseline");
 document.querySelectorAll(".examples a").forEach(a => a.onclick = () => { $("#question").value = a.textContent; ask(); });
 $("#who").onchange = () => { loadRuns(); loadModel(); $("#run").innerHTML = ""; };
 loadIdentities().then(() => { loadRuns(); loadModel(); });

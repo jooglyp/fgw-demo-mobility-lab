@@ -18,7 +18,7 @@ from typing import Any, TypeVar
 from pydantic import BaseModel, ValidationError
 
 from .data import Network, Route
-from .domain import ForecastSpec, HistorySpec, RouterDraft, ScenarioSpec
+from .domain import BandName, ForecastSpec, HistorySpec, RouterDraft, ScenarioSpec
 from .errors import InvalidRequest, MalformedOutput
 from .harness import load_prompt
 from .models.base import ModelAdapter
@@ -105,6 +105,62 @@ def route_question(
     )
 
 
+# The network's own names for its bands, as a person writes them. "evening rush" and
+# "evening peak" are left to the model: people use them for the pm peak.
+_BAND_NAMES: dict[BandName, re.Pattern[str]] = {
+    "am_peak": re.compile(r"\bam[ -]peak\b", re.I),
+    "midday": re.compile(r"\bmid-?day\b", re.I),
+    "pm_peak": re.compile(r"\bpm[ -]peak\b", re.I),
+    "evening": re.compile(r"\bevenings?\b(?!\s+(?:rush|peak))", re.I),
+    "weekend": re.compile(
+        r"\bweekends?\b|\bsaturdays?\s+and\s+sundays?\b|\bsundays?\s+and\s+saturdays?\b", re.I
+    ),
+}
+# Ways of naming a time of day or a kind of day. A band in the draft counts only when the
+# question has one of these; a question without any is about all bands.
+_TIME_OF_DAY = re.compile(
+    r"\b(?:mornings?|afternoons?|evenings?|nights?|noon|mid-?day|lunch(?:time)?|daytime|overnight|"
+    r"rush|peaks|(?:am|pm|morning|afternoon|evening|off|the)[ -]peak|weekends?|weekdays?|"
+    r"(?:mon|tues|wednes|thurs|fri|satur|sun)days?|early|late|o'clock|middle of the day|"
+    r"\d{1,2}(?::\d{2})?\s*(?:am|pm)|\d{1,2}:\d{2})\b",
+    re.I,
+)
+_WEEKS_STATED = re.compile(r"(?<![\d.])(\d{1,3})\s+weeks?\b", re.I)
+_PLAIN_NUMBER = re.compile(r"(?<![A-Za-z\d.])\d+(?:\.\d+)?(?![\d])")
+# Words that state how much more or less often. "More often" alone states no amount.
+_AMOUNT_WORDS = re.compile(
+    r"\b(?:twice|double[sd]?|doubling|half|halve[sd]?|halving|triple[sd]?|tripling|quadruple[sd]?|"
+    r"thirds?|quarters?|times|percent|per cent|fold)\b|%",
+    re.I,
+)
+
+
+def band_named_in(question: str) -> BandName | None:
+    """The band the question names in the network's own words, if it names exactly one."""
+    found: list[BandName] = [
+        name for name, pattern in _BAND_NAMES.items() if pattern.search(question)
+    ]
+    return found[0] if len(found) == 1 else None
+
+
+def weeks_in_question(question: str) -> int | None:
+    """The number of weeks the question states in digits, if it states exactly one."""
+    found = {int(n) for n in _WEEKS_STATED.findall(question)}
+    return found.pop() if len(found) == 1 else None
+
+
+def change_in_question(kind: str, value: float, question: str) -> bool:
+    """Is the drafted change something the question states?
+
+    A new headway must appear in the question as a number of minutes or of hours. A
+    multiplier must come with a word that states an amount.
+    """
+    if kind == "headway_minutes":
+        numbers = [float(n) for n in _PLAIN_NUMBER.findall(question)]
+        return any(abs(n - value) < 1e-6 or abs(n * 60 - value) < 1e-6 for n in numbers)
+    return bool(_AMOUNT_WORDS.search(question))
+
+
 def named_in(question: str, route: Route) -> bool:
     """Is this route named in the question, by its id or by the first word of its name?"""
     first_word = route.name.split()[0]
@@ -126,12 +182,21 @@ def resolve(draft: RouterDraft, question: str, network: Network) -> Routed:
         raise InvalidRequest(code="UNSUPPORTED_ASKS_FOR_A_CAUSE")
     if draft.intent == "unsupported":
         raise InvalidRequest(code=f"UNSUPPORTED_{(draft.unsupported_reason or 'other').upper()}")
-    if not draft.route_id:
-        raise InvalidRequest(code="ROUTE_NOT_STATED")
-    route = network.route(draft.route_id)  # raises UNKNOWN_ROUTE
-    if not named_in(question, route):
-        raise InvalidRequest(code="ROUTE_NOT_IN_QUESTION")
-    band = draft.band or "all"
+    # What the question states literally is read by code, whatever the draft says: the one
+    # route it names, a band it names in the network's own words, a number of weeks in digits.
+    named = [r for r in network.routes if named_in(question, r)]
+    if len(named) == 1:
+        route = named[0]
+    else:
+        if not draft.route_id:
+            raise InvalidRequest(code="ROUTE_NOT_STATED")
+        route = network.route(draft.route_id)  # raises UNKNOWN_ROUTE
+        if route not in named:
+            raise InvalidRequest(code="ROUTE_NOT_IN_QUESTION")
+    # Other ways of naming a time of day are left to the model, but only when the question
+    # names a time of day at all.
+    drafted_band = draft.band if _TIME_OF_DAY.search(question) else None
+    band = band_named_in(question) or drafted_band or "all"
     tool = INTENT_TOOL[draft.intent]
     if tool == "run_scenario":
         change = draft.change
@@ -139,6 +204,8 @@ def resolve(draft: RouterDraft, question: str, network: Network) -> Routed:
             raise InvalidRequest(code="CHANGE_NOT_STATED")
         if not math.isfinite(change.value) or change.value <= 0:
             raise InvalidRequest(code="IMPOSSIBLE_CHANGE")
+        if not change_in_question(change.kind, change.value, question):
+            raise InvalidRequest(code="CHANGE_NOT_IN_QUESTION")
         if change.kind == "headway_minutes":
             return Routed(
                 tool, ScenarioSpec(route_id=route.route_id, band=band, headway_minutes=change.value)
@@ -152,7 +219,8 @@ def resolve(draft: RouterDraft, question: str, network: Network) -> Routed:
         )
     if tool == "forecast_summary":
         return Routed(tool, ForecastSpec(route_id=route.route_id, band=band))
-    weeks = 4 if draft.weeks is None else draft.weeks
+    stated = weeks_in_question(question)
+    weeks = stated if stated is not None else 4 if draft.weeks is None else draft.weeks
     if not 1 <= weeks <= 12:
         raise InvalidRequest(code="WEEKS_OUT_OF_RANGE")
     return Routed(tool, HistorySpec(route_id=route.route_id, band=band, weeks=weeks))

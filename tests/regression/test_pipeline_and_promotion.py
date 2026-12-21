@@ -361,3 +361,105 @@ def test_every_adapter_enforces_the_same_rules(empty_env: Env):
             "decide_promotion", {"run_id": run_id, "action": "approve", "artifact_version": version}
         )
     assert err.value.code in ("APPROVER_ROLE_REQUIRED", "ROLE_NOT_HELD")
+
+
+def test_a_second_executor_that_missed_the_first_promotion_records_nothing(env: Env):
+    """Two executors pass the first lookup at the same moment. The unique effect key stops the second."""
+    champion = env.service.store.champion()
+    assert champion is not None
+    store = env.service.store
+    first = store.get_promotion(f"{champion['run_id']}:{champion['version']}")
+    assert first is not None
+    real_lookup = store.get_promotion
+    calls = {"n": 0}
+
+    def lookup_that_misses_once(effect_key: str):
+        calls["n"] += 1
+        return None if calls["n"] == 1 else real_lookup(effect_key)
+
+    store.get_promotion = lookup_that_misses_once  # type: ignore[method-assign]
+    try:
+        again = store.promote(
+            effect_key=first["effect_key"],
+            run_id=first["run_id"],
+            approval_id=first["approval_id"],
+            artifact_version=first["artifact_version"],
+            expected_previous=first["previous_version"],
+            now=env.clock.now(),
+        )
+    finally:
+        store.get_promotion = real_lookup  # type: ignore[method-assign]
+    assert again["duplicate"] is True and again["promoted_at"] == first["promoted_at"]
+    assert store.count_promotions() == 1
+    assert store.champion() == champion
+
+
+def test_a_step_that_keeps_failing_is_tried_three_times_and_then_the_run_fails(empty_env: Env):
+    env = empty_env
+    attempts = {"n": 0}
+
+    def break_training(where: str) -> None:
+        if where == "before-save:train":
+            attempts["n"] += 1
+            raise RuntimeError("disk full")
+
+    broken = env.new_service(fault_hook=break_training)
+    run_id = broken.start_pipeline(PipelineRequest(candidate="full"), OMAR)
+    for _ in range(6):
+        broken.drain()
+        env.clock.advance(seconds=180)
+    run = env.service.store.get_run(run_id)
+    assert attempts["n"] == 3
+    assert run["status"] == "failed"
+    assert run["outcome"]["reason"] == "RETRIES_EXHAUSTED:UNEXPECTED_ERROR:RuntimeError"
+    assert "disk full" not in str(run["outcome"]), "the error text is not stored, only its class"
+    assert env.service.store.champion() is None
+
+
+def test_one_transient_failure_is_retried_and_the_run_completes(empty_env: Env):
+    env = empty_env
+    armed = {"on": True}
+
+    def fail_once(where: str) -> None:
+        if where == "before-save:evaluate" and armed["on"]:
+            armed["on"] = False
+            raise RuntimeError("connection reset")
+
+    flaky = env.new_service(fault_hook=fail_once)
+    run_id = flaky.start_pipeline(PipelineRequest(candidate="full"), OMAR)
+    for _ in range(3):
+        flaky.drain()
+        env.clock.advance(seconds=180)
+    assert status(env, run_id) == "awaiting_approval"
+    seen = events(env, run_id)
+    assert seen.count("pipeline.train") == 1, "the saved training step is not repeated"
+
+
+# -- fallback ---------------------------------------------------------------------------------
+def test_an_operator_can_fall_back_to_the_baseline_through_the_same_review(env: Env):
+    """The rollback path for a promoted model: a run that puts the baseline forward, then a review."""
+    before = env.service.store.champion()
+    assert before is not None
+    run_id, version = env.run_to_review("baseline")
+    run = env.service.store.get_run(run_id)
+    assert run["status"] == "awaiting_approval" and version.startswith("sn-")
+    assert run["state"]["steps"]["train"]["training_rows"] == 0, "nothing is fitted"
+    assert env.service.store.champion() == before, "nothing changes before the review"
+    with pytest.raises(AccessDenied):
+        env.approve(run_id, version, who=OMAR)  # the operator who started it cannot approve it
+    env.approve(run_id, version)
+    env.service.drain()
+    after = env.service.store.champion()
+    assert after is not None and after["version"] == version
+    assert env.service.store.count_promotions() == 2
+    answer = env.ask("What is the forecast for R2 in the am peak next week?")
+    assert answer["status"] == "answered" and answer["footer"]["model_version"] == version
+    # A second fallback has nothing to propose.
+    again, nothing = env.run_to_review("baseline")
+    assert nothing is None and status(env, again) == "no_change"
+    # And the full candidate can be promoted again through the same path.
+    forward, full_version = env.run_to_review("full")
+    assert full_version == before["version"]
+    env.approve(forward, full_version)
+    env.service.drain()
+    assert env.service.store.champion()["version"] == before["version"]  # type: ignore[index]

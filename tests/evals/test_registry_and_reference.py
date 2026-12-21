@@ -51,7 +51,14 @@ def test_cases_match_the_generator_and_the_splits_do_not_share_a_family() -> Non
 def test_holdout_and_few_shot_routes_never_appear_in_dev_questions() -> None:
     dev = [c for c in questions.load_cases(split="dev") if c["expect"]["status"] == "answered"]
     assert {c["expect"]["request"]["route_id"] for c in dev} <= {"R1", "R2", "R3", "R4"}
-    for name in ("router_v1.txt", "explain_v1.txt"):
+    for name in (
+        "router_v1.txt",
+        "explain_v1.txt",
+        "router_v2.txt",
+        "explain_v2.txt",
+        "router_v3.txt",
+        "explain_v3.txt",
+    ):
         prompt = (Path("src/mobility_lab/prompts") / name).read_text(encoding="utf-8")
         for case in questions.load_cases():
             if case["split"] != "fewshot":

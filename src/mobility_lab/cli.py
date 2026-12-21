@@ -123,9 +123,15 @@ def cmd_batch(args: argparse.Namespace) -> int:
             if run["status"] in RESTING or time.monotonic() >= deadline:
                 break
             time.sleep(0.5)
+        proposed = (run["state"]["steps"].get("gate") or {}).get("artifact_version")
         print(
             json.dumps(
-                {"run_id": run_id, "status": run["status"], "reason": run["outcome"].get("reason")}
+                {
+                    "run_id": run_id,
+                    "status": run["status"],
+                    "reason": run["outcome"].get("reason"),
+                    "proposed_artifact_version": proposed,
+                }
             )
         )
         return 0 if run["status"] in ("awaiting_approval", "no_change") else 1
@@ -531,7 +537,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("serve", help="run the API and the lab screen").set_defaults(fn=cmd_serve)
     sub.add_parser("worker", help="run the external batch worker").set_defaults(fn=cmd_worker)
     p = sub.add_parser("batch", help="one batch run up to the point where a person decides")
-    p.add_argument("--candidate", default="full", choices=["full", "hour_only"])
+    p.add_argument("--candidate", default="full", choices=["full", "hour_only", "baseline"])
     p.add_argument("--user", default="operator-omar")
     p.add_argument(
         "--timeout", type=float, default=600.0, help="seconds to wait for the run to rest"

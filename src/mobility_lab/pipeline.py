@@ -87,11 +87,19 @@ def _features(lab: Lab, state: dict[str, Any]) -> dict[str, Any]:
 
 def _train(lab: Lab, state: dict[str, Any], run_id: str) -> dict[str, Any]:
     demand = lab.demand(state["steps"]["ingest"]["dataset_sha"])
-    fitted = fit_poisson(demand, lab.network, demand.weeks, state["request"]["candidate"])
     baseline = naive_artifact(demand, lab.network, demand.weeks)
     now = lab.clock.now()
-    lab.store.put_artifact("fit:" + fitted["model_version"], "fit", fitted, now, run_id)
     lab.store.put_artifact("fit:" + baseline["model_version"], "fit", baseline, now, run_id)
+    if state["request"]["candidate"] == "baseline":
+        # A fallback run fits nothing. The baseline needs no training.
+        return {
+            "candidate_fit": baseline["model_version"],
+            "baseline_fit": baseline["model_version"],
+            "training_rows": 0,
+            "dispersion": None,
+        }
+    fitted = fit_poisson(demand, lab.network, demand.weeks, state["request"]["candidate"])
+    lab.store.put_artifact("fit:" + fitted["model_version"], "fit", fitted, now, run_id)
     return {
         "candidate_fit": fitted["model_version"],
         "baseline_fit": baseline["model_version"],
@@ -103,7 +111,9 @@ def _train(lab: Lab, state: dict[str, Any], run_id: str) -> dict[str, Any]:
 def _evaluate(lab: Lab, state: dict[str, Any], run_id: str) -> dict[str, Any]:
     demand = lab.demand(state["steps"]["ingest"]["dataset_sha"])
     candidate = state["request"]["candidate"]
-    report = benchmark.run_folds(demand, lab.network, (candidate,))
+    report = benchmark.run_folds(
+        demand, lab.network, () if candidate == "baseline" else (candidate,)
+    )
     report["dataset_sha"] = demand.sha256
     report["features_version"] = FEATURES_VERSION
     benchmark_id = "bench-" + hashlib.sha256(canonical(report).encode()).hexdigest()[:12]
@@ -144,6 +154,7 @@ def _gate(lab: Lab, state: dict[str, Any], run_id: str) -> dict[str, Any]:
     elif (
         current is not None
         and decision["winner"] == "baseline"
+        and state["request"]["candidate"] != "baseline"
         and current["data_sha256"] == artifact["data_sha256"]
     ):
         nothing_to_do = "CANDIDATE_LOST_CURRENT_MODEL_KEPT"
@@ -234,6 +245,7 @@ def experiment_record(lab: Lab, run_id: str, state: dict[str, Any]) -> dict[str,
             "weeks": steps["ingest"]["weeks"],
             "network_sha256": lab.network.sha256,
             "generator": lab.network.version,
+            "seed": lab.network.seed,
         },
         "features": steps["features"],
         "candidate": {"feature_set": state["request"]["candidate"], **steps["train"]},

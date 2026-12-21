@@ -132,9 +132,14 @@ class ExplanationDraft(Strict):
 
 # -- promotion --------------------------------------------------------------------------------
 class PipelineRequest(Strict):
-    """Input of the batch path. ``candidate`` names a feature set to fit and test."""
+    """Input of the batch path.
 
-    candidate: Literal["full", "hour_only"] = "full"
+    ``candidate`` names a feature set to fit and test. ``baseline`` fits nothing: it puts the
+    seasonal-naive baseline forward for review, which is how an operator falls back from a
+    promoted model that turned out badly.
+    """
+
+    candidate: Literal["full", "hour_only", "baseline"] = "full"
 
 
 class Decision(Strict):

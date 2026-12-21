@@ -359,7 +359,15 @@ def forecast_summary(
         ],
         assumptions=[
             "The forecast uses demand before the origin week, the published schedule and the published break weeks.",
-            "The interval is sized to hold the actual total about 8 times in 10, judged on earlier forecasts of the same kind.",
+            *(
+                [
+                    "The interval is sized to hold the actual total about 8 times in 10, judged on earlier forecasts of the same kind."
+                ]
+                if low is not None
+                else []
+            ),
         ],
-        notes=[] if low is not None else ["No interval is offered for this forecast."],
+        notes=[]
+        if low is not None
+        else ["No interval is offered: the promoted model has no interval factor for this level."],
     )

@@ -78,8 +78,8 @@ class Limits:
 @dataclass(frozen=True)
 class HarnessConfig:
     limits: Limits = field(default_factory=Limits)
-    router_prompt: str = "router_v1"
-    explain_prompt: str = "explain_v1"
+    router_prompt: str = "router_v3"
+    explain_prompt: str = "explain_v3"
     # "assisted": a model words the explanation and code checks it; on failure the plain report is used.
     # "plain": the plain report only. No model call for the explanation.
     explanation_mode: str = "assisted"

@@ -175,6 +175,10 @@ def plain_report(result: ToolResult, route_name: str) -> list[dict[str, Any]]:
     return out
 
 
+# A result that comes with an interval is not explained without it.
+INTERVAL_PAIRS = (("baseline_low", "baseline_high"), ("forecast_low", "forecast_high"))
+
+
 def _unit_family(word: str) -> str:
     word = word.lower().rstrip("s") if word != "%" else word
     return _UNIT_FAMILY.get(word, word)
@@ -220,6 +224,10 @@ def check(
                 or (sign == 0 and (up or down))
             ):
                 found.append(("DIRECTION_MISMATCH", where))
+    for low, high in INTERVAL_PAIRS:
+        offered = low in by_id and high in by_id and by_id[low].value is not None
+        if offered and not {low, high} <= cited_anywhere:
+            found.append(("INTERVAL_NOT_STATED", f"{low},{high}"))
     required = REQUIRED_VALUES.get(result.tool, ())
     if required and not cited_anywhere & set(required) & set(by_id):
         found.append(("REQUIRED_VALUE_MISSING", ",".join(required)))

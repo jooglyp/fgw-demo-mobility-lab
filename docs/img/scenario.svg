@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 292" width="760" height="292" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' role="img" aria-labelledby="t d">
+<title id="t">Ostrel Crosstown: boardings per week with and without the schedule change</title>
+<desc id="d">Synthetic data. Forecast 2,761, scenario 3,184 boardings per week. headway 10 to 7 minutes.</desc>
+<rect width="760" height="292" rx="8" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="15" font-weight="600" fill="#191919" text-anchor="start">Ostrel Crosstown (R2), am peak, forecast week 1</text>
+<text x="24.0" y="54.0" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Boardings per week. Synthetic data from an invented network.</text>
+<line x1="290.0" y1="80" x2="290.0" y2="214" stroke="#e7e7e7" stroke-width="1"/>
+<text x="290.0" y="232.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">2,000</text>
+<line x1="397.5" y1="80" x2="397.5" y2="214" stroke="#e7e7e7" stroke-width="1"/>
+<text x="397.5" y="232.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">2,500</text>
+<line x1="505.0" y1="80" x2="505.0" y2="214" stroke="#e7e7e7" stroke-width="1"/>
+<text x="505.0" y="232.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">3,000</text>
+<line x1="612.5" y1="80" x2="612.5" y2="214" stroke="#e7e7e7" stroke-width="1"/>
+<text x="612.5" y="232.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">3,500</text>
+<line x1="720.0" y1="80" x2="720.0" y2="214" stroke="#e7e7e7" stroke-width="1"/>
+<text x="720.0" y="232.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">4,000</text>
+<line x1="290" y1="214" x2="720" y2="214" stroke="#c2c2c2" stroke-width="1"/>
+<text x="24.0" y="110.0" font-size="13" font-weight="600" fill="#191919" text-anchor="start">Forecast, schedule unchanged</text>
+<text x="24.0" y="127.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start">Bar: forecast interval (about 8 in 10)</text>
+<rect x="388.0" y="107" width="131.2" height="10" rx="5" fill="#84b9f3" fill-opacity="0.3"><title>Bar: forecast interval (about 8 in 10): 2,456 to 3,066</title></rect>
+<circle cx="453.6" cy="112" r="6" fill="#84b9f3" stroke="#ffffff" stroke-width="2"><title>Forecast, schedule unchanged: 2,761 boardings per week</title></circle>
+<text x="453.6" y="98.0" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">2,761</text>
+<text x="24.0" y="174.0" font-size="13" font-weight="600" fill="#191919" text-anchor="start">Scenario, headway 10 to 7 minutes</text>
+<text x="24.0" y="191.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start">Bar: weak to strong rider response</text>
+<rect x="497.5" y="171" width="97.8" height="10" rx="5" fill="#257de0" fill-opacity="0.3"><title>Bar: weak to strong rider response: 2,965 to 3,420</title></rect>
+<circle cx="544.6" cy="176" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Scenario, headway 10 to 7 minutes: 3,184 boardings per week</title></circle>
+<text x="544.6" y="162.0" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">3,184</text>
+<text x="24.0" y="260.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start">A scenario is a calculation from stated assumptions. It is not an observed effect.</text>
+<text x="24.0" y="277.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start">Result res_f053cb86fc52d1da. Model pr-6e168b14c8d4. Rule scenario-rule/1.</text>
+</svg>

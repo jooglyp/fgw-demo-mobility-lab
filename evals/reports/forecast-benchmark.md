@@ -4,7 +4,7 @@ Synthetic data from an invented network. Nothing here is a finding about a real 
 
 - Data: `fixtures/demand_history.csv`, sha256 `edb6eecf68f3`, 26 weeks of hourly boardings on seven routes
 - Folds: origin weeks 10, 14, 18, 22; each fold forecasts the 4 weeks from its origin using only earlier weeks
-- Code version: `a5a5592cd52ac264b57d43e7d10bcf4cebd88807+uncommitted`
+- Code version: `6ce61b6b7121d8c2bf0307371456a852f5c55257`
 - Models: `baseline` repeats the last observed week (seasonal naive). `full` is a Poisson regression on route, hour, day of week, the mean of the last four regular weeks and the published break calendar. `hour_only` is a Poisson regression on the hour alone; it is in the report to show a candidate that loses.
 - WAPE is the sum of absolute errors divided by the sum of actual boardings. MAE is in boardings per route and hour. Lower is better for both.
 

@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import pytest
 
+from mobility_lab.errors import InvalidRequest
 from mobility_lab.harness import HarnessConfig, Limits
 from mobility_lab.models.scripted import ScriptedModel
 
-from ..conftest import INES, OMAR, SCENARIO, Env
+from ..conftest import INES, OMAR, ROOT, SCENARIO, Env
 
 pytestmark = pytest.mark.regression
 
@@ -76,11 +77,17 @@ def test_a_question_about_a_cause_is_declined_even_if_the_model_routes_it_to_a_t
     assert answer["usage"]["tool_calls"] == 0
 
 
-def test_a_route_the_question_does_not_name_is_refused(env: Env):
-    answer = ask(faulty(env, "wrong_route"))
-    assert answer["status"] == "declined" and answer["reason"] == "ROUTE_NOT_IN_QUESTION"
-    answer = ask(faulty(env, "unknown_route"))
-    assert answer["status"] == "declined" and answer["reason"] == "UNKNOWN_ROUTE"
+def test_the_route_comes_from_the_question_and_not_from_the_draft(env: Env):
+    # The question names R2. A draft for another route, or for one that does not exist, is
+    # overruled by what the question says.
+    for fault in ("wrong_route", "unknown_route"):
+        answer = ask(faulty(env, fault))
+        assert answer["status"] == "answered" and answer["request"]["route_id"] == "R2"
+    # A question that names no route leaves the draft nothing to stand on.
+    no_route = "What happens in the am peak if buses run every 7 minutes?"
+    assert ask(env.service, no_route)["reason"] == "ROUTE_NOT_STATED"
+    assert ask(faulty(env, "wrong_route"), no_route)["reason"] == "ROUTE_NOT_IN_QUESTION"
+    assert ask(faulty(env, "unknown_route"), no_route)["reason"] == "UNKNOWN_ROUTE"
 
 
 def test_no_model_promoted_means_no_forecast_and_history_still_works(empty_env: Env):
@@ -168,7 +175,7 @@ def test_every_answer_names_its_result_model_rule_and_assumptions(env: Env):
     assert footer["model_version"] == env.service.model_view()["version"]
     assert footer["rule_version"] == "scenario-rule/1"
     assert any("not an observed effect" in a for a in footer["assumptions"])
-    assert answer["harness"]["prompts"]["router"].startswith("router_v1:")
+    assert answer["harness"]["prompts"]["router"].startswith("router_v3:")
     stored = env.service.answer(answer["run_id"], INES)
     assert stored["footer"] == footer and stored["question"] == SCENARIO
 
@@ -190,3 +197,117 @@ def test_the_plain_report_and_the_tool_agree_for_every_tool(env: Env):
         )
         verdict = JUDGES["numbers-v2"](item)
         assert (verdict.numbers, verdict.form) == ("pass", "pass"), (text, verdict.reasons)
+
+
+# -- what the draft may not decide -----------------------------------------------------------
+def test_a_band_the_question_names_in_the_networks_words_wins_over_the_draft() -> None:
+    from mobility_lab.data import load_network
+    from mobility_lab.domain import RouterDraft
+    from mobility_lab.router import band_named_in, resolve
+
+    network = load_network(ROOT)
+    question = "What is the forecast for R2 on weekends next week?"
+    for drafted in (None, "am_peak"):
+        draft = RouterDraft(intent="forecast_summary", route_id="R2", band=drafted)
+        assert resolve(draft, question, network).spec.band == "weekend"
+    # Other wordings are left to the model, and two named bands settle nothing.
+    assert band_named_in("How busy is R2 after 7 pm on weekdays?") is None
+    assert band_named_in("Compare the am peak and the pm peak on R2") is None
+    assert band_named_in("R2 in the evening rush") is None
+    assert band_named_in("R2 in the evening") == "evening"
+    assert band_named_in("R2 on Saturdays and Sundays") == "weekend"
+    assert band_named_in("R2 on Saturdays") is None
+
+
+def test_a_drafted_band_needs_a_time_of_day_in_the_question() -> None:
+    from mobility_lab.data import load_network
+    from mobility_lab.domain import RouterDraft
+    from mobility_lab.router import resolve
+
+    network = load_network(ROOT)
+
+    def band(question: str, drafted: str | None) -> str:
+        draft = RouterDraft(intent="forecast_summary", route_id="R1", band=drafted)  # type: ignore[arg-type]
+        return resolve(draft, question, network).spec.band
+
+    # No time of day in the question: a band in the draft is the model's invention.
+    assert band("How many boardings are expected on Velmar Trunk next week?", "am_peak") == "all"
+    assert band("At what time of day does Velmar Trunk peak?", "pm_peak") == "all"
+    # The question names one in other words: the draft's reading is used.
+    assert band("How busy will R1 be next week during the morning rush?", "am_peak") == "am_peak"
+    assert band("How busy will R1 be next week after 7 pm on weekdays?", "evening") == "evening"
+    assert band("How busy will R1 be next week during the morning rush?", None) == "all"
+
+
+def test_weeks_stated_in_digits_come_from_the_question() -> None:
+    from mobility_lab.data import load_network
+    from mobility_lab.domain import RouterDraft
+    from mobility_lab.router import resolve
+
+    network = load_network(ROOT)
+
+    def weeks(question: str, drafted: int | None) -> int:
+        draft = RouterDraft(intent="history_total", route_id="R1", weeks=drafted)
+        return resolve(draft, question, network).spec.weeks  # type: ignore[union-attr]
+
+    assert weeks("Add up the riders on R1 for the past 3 weeks.", 5) == 3
+    assert weeks("Add up the riders on R1 for the past 3 weeks.", None) == 3
+    assert weeks("Add up the riders on R1 for the past month.", 4) == 4
+    assert weeks("Add up the riders on R1.", None) == 4
+    for drafted in (None, 4):  # a draft that drops or replaces an impossible number
+        with pytest.raises(InvalidRequest) as err:
+            weeks("What was the busiest hour on R1 in the last 0 weeks?", drafted)
+        assert err.value.code == "WEEKS_OUT_OF_RANGE"
+
+
+def test_a_change_the_question_does_not_state_is_refused() -> None:
+    from mobility_lab.data import load_network
+    from mobility_lab.domain import Change, RouterDraft
+    from mobility_lab.router import resolve
+
+    network = load_network(ROOT)
+
+    def routed(question: str, kind: str, value: float):
+        draft = RouterDraft(
+            intent="headway_scenario",
+            route_id="R4",
+            band="weekend",
+            change=Change(kind=kind, value=value),  # type: ignore[arg-type]
+        )
+        return resolve(draft, question, network).spec
+
+    every_20 = "What happens on R4 on weekends if buses run every 20 minutes?"
+    assert routed(every_20, "headway_minutes", 20).headway_minutes == 20  # type: ignore[union-attr]
+    with pytest.raises(InvalidRequest) as err:
+        routed(every_20, "frequency_multiplier", 2.0)  # the model turned 20 minutes into "twice"
+    assert err.value.code == "CHANGE_NOT_IN_QUESTION"
+    with pytest.raises(InvalidRequest):
+        routed(every_20, "headway_minutes", 2)  # the 2 of "20" is not a number of the question
+    with pytest.raises(InvalidRequest):
+        routed("What if R4 ran more often on weekends?", "frequency_multiplier", 2.0)
+    two_hours = "What if R4 came only every 2 hours on weekends?"
+    assert routed(two_hours, "headway_minutes", 120).headway_minutes == 120  # type: ignore[union-attr]
+    twice = "What changes if R4 runs twice as often on weekends?"
+    assert routed(twice, "frequency_multiplier", 2.0).headway_factor == 0.5  # type: ignore[union-attr]
+
+
+def test_an_explanation_that_leaves_out_the_interval_is_replaced(env: Env) -> None:
+    from mobility_lab.domain import ExplanationDraft, ToolResult
+    from mobility_lab.explain import check
+
+    answer = env.ask("What is the forecast for R2 in the am peak next week?")
+    result = ToolResult.model_validate(answer["result"])
+    values = {v.id: v for v in result.values}
+    boardings = values["forecast_boardings"]
+    draft = ExplanationDraft.model_validate(
+        {
+            "sentences": [
+                {
+                    "text": f"The forecast is {boardings.display} boardings per week.",
+                    "values": ["forecast_boardings"],
+                }
+            ]
+        }
+    )
+    codes = [code for code, _detail in check(draft, result, list(result.values))]
+    assert codes == ["INTERVAL_NOT_STATED"]

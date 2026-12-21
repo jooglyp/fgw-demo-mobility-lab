@@ -129,3 +129,16 @@ def test_long_attribute_values_are_replaced_by_their_length() -> None:
     kept = telemetry.safe_attrs({"a": "short", "b": "x" * 5000, "c": {"k": 1}, "d": None})
     assert kept["a"] == "short" and kept["b"] == "<5000 chars withheld>"
     assert kept["c"] == "<dict withheld>" and "d" not in kept
+
+
+def test_the_trace_summary_counts_model_and_tool_calls(env: Env, tmp_path) -> None:  # type: ignore[no-untyped-def]
+    telemetry.init_tracing("tests-file", tmp_path)
+    try:
+        env.ask()
+        env.ask("Why did boardings fall on R1 last month?")
+    finally:
+        telemetry.init_tracing("tests", None)
+    summary = telemetry.summarise(telemetry.load_spans(tmp_path))
+    assert summary["tool_calls"] == 1 and summary["tool_errors"] == 0
+    assert summary["model_calls"] == 3, "router twice, explanation once"
+    assert summary["spans"]["question.ask"]["count"] == 2

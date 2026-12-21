@@ -204,6 +204,6 @@ def summarise(spans: list[dict[str, Any]]) -> dict[str, Any]:
         "model_calls": len(model),
         "input_tokens": sum(int(m["attributes"].get("tokens.input", 0)) for m in model),
         "output_tokens": sum(int(m["attributes"].get("tokens.output", 0)) for m in model),
-        "tool_calls": sum(v["count"] for k, v in table.items() if k.startswith("mcp.tool.")),
-        "tool_errors": sum(v["errors"] for k, v in table.items() if k.startswith("mcp.tool.")),
+        "tool_calls": sum(v["count"] for k, v in table.items() if k.startswith("tool.")),
+        "tool_errors": sum(v["errors"] for k, v in table.items() if k.startswith("tool.")),
     }

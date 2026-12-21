@@ -286,7 +286,9 @@ def decide(
     cand = report["models"][candidate]["pooled"]
     reasons: list[str] = []
     b, c = base["overall"]["wape"], cand["overall"]["wape"]
-    if b is None or c is None:
+    if candidate == "baseline":
+        reasons.append("the request asks for the baseline itself; no candidate was fitted")
+    elif b is None or c is None:
         reasons.append("overall WAPE is undefined")
     else:
         gain = (b - c) / b

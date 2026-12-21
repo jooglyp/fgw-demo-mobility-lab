@@ -63,6 +63,7 @@ class Band:
 class Network:
     operator: str
     version: str
+    seed: int | None  # the generator seed written into the file, if any
     routes: tuple[Route, ...]
     bands: dict[str, Band]
     stop_names: dict[str, str]
@@ -136,6 +137,7 @@ def parse_network(text: str) -> Network:
     return Network(
         operator=raw["operator"],
         version=raw["version"],
+        seed=raw.get("seed"),
         routes=routes,
         bands=bands,
         stop_names={s["stop_id"]: s["name"] for s in raw["stops"]},

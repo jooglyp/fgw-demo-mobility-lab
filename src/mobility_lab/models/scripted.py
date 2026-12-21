@@ -107,6 +107,10 @@ class ScriptedModel:
             out["route_id"] = next(n for n in names if n != out["route_id"])
         if "unknown_route" in self.faults:
             out["route_id"] = "R99"
+        if "wrong_band" in self.faults:
+            out["band"] = "pm_peak" if out["band"] != "pm_peak" else "midday"
+        if "says_unsupported" in self.faults:
+            out.update(intent="unsupported", change=None, unsupported_reason="other")
         if "answers_a_cause" in self.faults:
             out.update(
                 intent="headway_scenario",
