@@ -52,9 +52,17 @@ Both paths read and write the same Postgres database.
 - **Database.** It expects an existing Postgres instance, its security group and a Secrets Manager secret holding the connection URL.
 - **Certificate and sign-in.** It expects an ACM certificate. The demo has no sign-in: it trusts a request header that names a demo user. A real deployment needs sign-in in front of the lab screen, the API and the MCP endpoint.
 - **Writing to the bucket.** This part is design only. The application does not call S3. Today the pipeline keeps model artifacts and the experiment record in Postgres and writes a copy of the record to the directory named by `MOBILITY_LAB_EXPERIMENT_DIR`, which is `/tmp` in these task definitions and is lost when the task stops. An export step that copies both to the bucket has not been written. The pipeline role already carries the one permission that step would need.
-- **Remote state and a deployment pipeline.** There is no backend block and no job that plans or applies.
+- **Remote state and a deployment pipeline.** There is no backend block and no job that plans or applies. The next section says what a pipeline would look like.
 - **Language model.** The image carries the offline profile, where a scripted test double stands in for the model. A hosted or self-hosted model endpoint would be configured through the model adapter settings.
 - **Alarms.** Nothing notifies a person when a scheduled execution fails or when a run waits for approval.
+
+## Delivery, sign-in and storage (design only)
+
+None of this was built or run.
+
+- **Delivery.** A pull request runs the CI workflow in this repository, which needs no credentials. On merge, a build job would assume an AWS role through GitHub's OIDC provider, with the role's trust policy limited to this repository and the main branch, and push an image tagged with the commit id. No long-lived key is stored in GitHub. A person approves the deployment in a protected environment, and only then a job plans and applies with the new image tag. This needs remote state with locking and separate roles for plan and apply.
+- **Sign-in.** OIDC sign-in at the load balancer, with the user and groups passed to the API as verified claims. The reviewer named in a promotion approval would come from that claim in place of the demo header.
+- **Storage by purpose.** Postgres holds what must be consistent with a promotion: runs, step outputs, approvals, the model in service and the audit trail. Model artifacts and experiment records would go to the versioned S3 bucket in the example, written by the batch task's role. A key-value table such as DynamoDB was considered for short-lived state and left out, because the only such state is the job lease, and it must change in one transaction with the run. No vector index is needed, because nothing is retrieved by similarity.
 
 ## Deploy, roll back and tear down
 

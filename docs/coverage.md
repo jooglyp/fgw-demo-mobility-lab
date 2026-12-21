@@ -83,6 +83,7 @@ Status values:
 | CI workflow | `.github/workflows/ci.yml` | Validated with actionlint. It has not run on GitHub |
 | Terraform for AWS | `infra/aws` | Validated with `terraform validate`. Never planned or applied |
 | Azure and Google Cloud mapping | `infra/README.md` | Design |
+| A delivery pipeline with short-lived credentials, sign-in at the load balancer, storage by purpose | `infra/README.md` | Design |
 | Load test | `scripts/load_test.py`, `docs/load-test.md` | Run locally with the test double |
 | Runbook | `docs/runbook.md` | Its commands were run once on a scratch database |
 | Alerts, dashboards, retention, migrations, sign-in | Not built | Listed in `SECURITY.md` and `docs/architecture/data-and-operations.md` |
