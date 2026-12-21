@@ -1,0 +1,781 @@
+{
+ "baseline": "sn-82c8cfb62117",
+ "candidate": "pr-8cb3107ef02b",
+ "code_version": "a41a5294908e9fac1fdef2700e74a6eddca348f7",
+ "future_sha256": "7b79e9e4e635c5ae69f4447f2926493812e0fbb4b60f30a8ef1744ee22ca465c",
+ "history_sha256": "edb6eecf68f33a9abbf2e8fb150897258d8bc9cf59496978c30cd68da51875f1",
+ "result": {
+  "models": {
+   "baseline": {
+    "interval_coverage": {},
+    "metrics": {
+     "band:am_peak": {
+      "actual_total": 64237.0,
+      "bias": 9.1976,
+      "mae": 31.631,
+      "n": 420,
+      "wape": 0.20681
+     },
+     "band:evening": {
+      "actual_total": 39392.0,
+      "bias": 5.2833,
+      "mae": 20.425,
+      "n": 480,
+      "wape": 0.24888
+     },
+     "band:midday": {
+      "actual_total": 95545.0,
+      "bias": 8.4875,
+      "mae": 28.9014,
+      "n": 720,
+      "wape": 0.21779
+     },
+     "band:pm_peak": {
+      "actual_total": 98628.0,
+      "bias": 12.3143,
+      "mae": 37.3107,
+      "n": 560,
+      "wape": 0.21185
+     },
+     "band:weekend": {
+      "actual_total": 66556.0,
+      "bias": -5.6706,
+      "mae": 20.0706,
+      "n": 680,
+      "wape": 0.20506
+     },
+     "horizon_week:1": {
+      "actual_total": 101801.0,
+      "bias": -9.5441,
+      "mae": 26.9259,
+      "n": 715,
+      "wape": 0.18911
+     },
+     "horizon_week:2": {
+      "actual_total": 95676.0,
+      "bias": -0.9776,
+      "mae": 23.3972,
+      "n": 715,
+      "wape": 0.17485
+     },
+     "horizon_week:3": {
+      "actual_total": 70797.0,
+      "bias": 33.8182,
+      "mae": 35.5497,
+      "n": 715,
+      "wape": 0.35903
+     },
+     "horizon_week:4": {
+      "actual_total": 96084.0,
+      "bias": -1.5483,
+      "mae": 23.8336,
+      "n": 715,
+      "wape": 0.17736
+     },
+     "overall": {
+      "actual_total": 364358.0,
+      "bias": 5.4371,
+      "mae": 27.4266,
+      "n": 2860,
+      "wape": 0.21528
+     },
+     "route:R1": {
+      "actual_total": 117244.0,
+      "bias": -4.9328,
+      "mae": 49.6933,
+      "n": 476,
+      "wape": 0.20175
+     },
+     "route:R2": {
+      "actual_total": 68583.0,
+      "bias": 15.6324,
+      "mae": 33.2962,
+      "n": 476,
+      "wape": 0.23109
+     },
+     "route:R3": {
+      "actual_total": 11649.0,
+      "bias": 1.45,
+      "mae": 17.3786,
+      "n": 140,
+      "wape": 0.20886
+     },
+     "route:R4": {
+      "actual_total": 28963.0,
+      "bias": -3.3424,
+      "mae": 15.25,
+      "n": 476,
+      "wape": 0.25063
+     },
+     "route:R5": {
+      "actual_total": 92541.0,
+      "bias": 8.2164,
+      "mae": 35.3172,
+      "n": 476,
+      "wape": 0.18166
+     },
+     "route:R6": {
+      "actual_total": 10564.0,
+      "bias": 4.3412,
+      "mae": 9.7588,
+      "n": 340,
+      "wape": 0.31409
+     },
+     "route:R7": {
+      "actual_total": 34814.0,
+      "bias": 13.5672,
+      "mae": 19.1513,
+      "n": 476,
+      "wape": 0.26185
+     },
+     "route_band:R1:am_peak": {
+      "actual_total": 20495.0,
+      "bias": 5.0167,
+      "mae": 67.6167,
+      "n": 60,
+      "wape": 0.19795
+     },
+     "route_band:R1:evening": {
+      "actual_total": 13364.0,
+      "bias": -3.95,
+      "mae": 35.8,
+      "n": 80,
+      "wape": 0.21431
+     },
+     "route_band:R1:midday": {
+      "actual_total": 29485.0,
+      "bias": 0.425,
+      "mae": 48.4417,
+      "n": 120,
+      "wape": 0.19715
+     },
+     "route_band:R1:pm_peak": {
+      "actual_total": 30706.0,
+      "bias": 1.525,
+      "mae": 76.8,
+      "n": 80,
+      "wape": 0.20009
+     },
+     "route_band:R1:weekend": {
+      "actual_total": 23194.0,
+      "bias": -18.4265,
+      "mae": 35.1176,
+      "n": 136,
+      "wape": 0.20592
+     },
+     "route_band:R2:am_peak": {
+      "actual_total": 9176.0,
+      "bias": 23.2667,
+      "mae": 31.3667,
+      "n": 60,
+      "wape": 0.2051
+     },
+     "route_band:R2:evening": {
+      "actual_total": 7591.0,
+      "bias": 18.3125,
+      "mae": 25.8125,
+      "n": 80,
+      "wape": 0.27203
+     },
+     "route_band:R2:midday": {
+      "actual_total": 20700.0,
+      "bias": 32.9,
+      "mae": 42.2833,
+      "n": 120,
+      "wape": 0.24512
+     },
+     "route_band:R2:pm_peak": {
+      "actual_total": 17307.0,
+      "bias": 36.9625,
+      "mae": 44.0875,
+      "n": 80,
+      "wape": 0.20379
+     },
+     "route_band:R2:weekend": {
+      "actual_total": 13809.0,
+      "bias": -17.0956,
+      "mae": 24.2721,
+      "n": 136,
+      "wape": 0.23905
+     },
+     "route_band:R3:am_peak": {
+      "actual_total": 5665.0,
+      "bias": 0.45,
+      "mae": 19.7167,
+      "n": 60,
+      "wape": 0.20883
+     },
+     "route_band:R3:evening": {
+      "actual_total": 0.0,
+      "bias": null,
+      "mae": null,
+      "n": 0,
+      "undefined": "NO_SCHEDULED_SERVICE",
+      "wape": null
+     },
+     "route_band:R3:midday": {
+      "actual_total": 0.0,
+      "bias": null,
+      "mae": null,
+      "n": 0,
+      "undefined": "NO_SCHEDULED_SERVICE",
+      "wape": null
+     },
+     "route_band:R3:pm_peak": {
+      "actual_total": 5984.0,
+      "bias": 2.2,
+      "mae": 15.625,
+      "n": 80,
+      "wape": 0.20889
+     },
+     "route_band:R3:weekend": {
+      "actual_total": 0.0,
+      "bias": null,
+      "mae": null,
+      "n": 0,
+      "undefined": "NO_SCHEDULED_SERVICE",
+      "wape": null
+     },
+     "route_band:R4:am_peak": {
+      "actual_total": 3641.0,
+      "bias": -2.75,
+      "mae": 14.6833,
+      "n": 60,
+      "wape": 0.24197
+     },
+     "route_band:R4:evening": {
+      "actual_total": 3138.0,
+      "bias": -1.925,
+      "mae": 9.625,
+      "n": 80,
+      "wape": 0.24538
+     },
+     "route_band:R4:midday": {
+      "actual_total": 9410.0,
+      "bias": -1.4167,
+      "mae": 18.3667,
+      "n": 120,
+      "wape": 0.23422
+     },
+     "route_band:R4:pm_peak": {
+      "actual_total": 7274.0,
+      "bias": 0.425,
+      "mae": 22.0,
+      "n": 80,
+      "wape": 0.24196
+     },
+     "route_band:R4:weekend": {
+      "actual_total": 5500.0,
+      "bias": -8.3529,
+      "mae": 12.0882,
+      "n": 136,
+      "wape": 0.29891
+     },
+     "route_band:R5:am_peak": {
+      "actual_total": 16588.0,
+      "bias": 13.8,
+      "mae": 52.8,
+      "n": 60,
+      "wape": 0.19098
+     },
+     "route_band:R5:evening": {
+      "actual_total": 10613.0,
+      "bias": 8.2875,
+      "mae": 30.0375,
+      "n": 80,
+      "wape": 0.22642
+     },
+     "route_band:R5:midday": {
+      "actual_total": 23649.0,
+      "bias": 3.6917,
+      "mae": 36.0417,
+      "n": 120,
+      "wape": 0.18288
+     },
+     "route_band:R5:pm_peak": {
+      "actual_total": 24322.0,
+      "bias": 15.225,
+      "mae": 58.25,
+      "n": 80,
+      "wape": 0.1916
+     },
+     "route_band:R5:weekend": {
+      "actual_total": 17369.0,
+      "bias": 5.5809,
+      "mae": 16.5809,
+      "n": 136,
+      "wape": 0.12983
+     },
+     "route_band:R6:am_peak": {
+      "actual_total": 2361.0,
+      "bias": 6.1167,
+      "mae": 11.25,
+      "n": 60,
+      "wape": 0.2859
+     },
+     "route_band:R6:evening": {
+      "actual_total": 1081.0,
+      "bias": 2.6875,
+      "mae": 5.3375,
+      "n": 80,
+      "wape": 0.395
+     },
+     "route_band:R6:midday": {
+      "actual_total": 3573.0,
+      "bias": 3.1917,
+      "mae": 9.875,
+      "n": 120,
+      "wape": 0.33165
+     },
+     "route_band:R6:pm_peak": {
+      "actual_total": 3549.0,
+      "bias": 6.3875,
+      "mae": 12.8875,
+      "n": 80,
+      "wape": 0.2905
+     },
+     "route_band:R6:weekend": {
+      "actual_total": 0.0,
+      "bias": null,
+      "mae": null,
+      "n": 0,
+      "undefined": "NO_SCHEDULED_SERVICE",
+      "wape": null
+     },
+     "route_band:R7:am_peak": {
+      "actual_total": 6311.0,
+      "bias": 18.4833,
+      "mae": 23.9833,
+      "n": 60,
+      "wape": 0.22801
+     },
+     "route_band:R7:evening": {
+      "actual_total": 3605.0,
+      "bias": 8.2875,
+      "mae": 15.9375,
+      "n": 80,
+      "wape": 0.35368
+     },
+     "route_band:R7:midday": {
+      "actual_total": 8728.0,
+      "bias": 12.1333,
+      "mae": 18.4,
+      "n": 120,
+      "wape": 0.25298
+     },
+     "route_band:R7:pm_peak": {
+      "actual_total": 9486.0,
+      "bias": 23.475,
+      "mae": 31.525,
+      "n": 80,
+      "wape": 0.26587
+     },
+     "route_band:R7:weekend": {
+      "actual_total": 6684.0,
+      "bias": 9.9412,
+      "mae": 12.2941,
+      "n": 136,
+      "wape": 0.25015
+     }
+    },
+    "model_version": "sn-82c8cfb62117"
+   },
+   "candidate": {
+    "interval_coverage": {
+     "band_week": {
+      "inside": 108,
+      "n": 124,
+      "value": 0.8709677419354839
+     },
+     "hour": {
+      "inside": 2395,
+      "n": 2860,
+      "value": 0.8374125874125874
+     },
+     "route_week": {
+      "inside": 23,
+      "n": 28,
+      "value": 0.8214285714285714
+     }
+    },
+    "metrics": {
+     "band:am_peak": {
+      "actual_total": 64237.0,
+      "bias": -1.4863,
+      "mae": 18.7436,
+      "n": 420,
+      "wape": 0.12255
+     },
+     "band:evening": {
+      "actual_total": 39392.0,
+      "bias": -2.8145,
+      "mae": 12.3535,
+      "n": 480,
+      "wape": 0.15053
+     },
+     "band:midday": {
+      "actual_total": 95545.0,
+      "bias": -2.4859,
+      "mae": 16.5122,
+      "n": 720,
+      "wape": 0.12443
+     },
+     "band:pm_peak": {
+      "actual_total": 98628.0,
+      "bias": -3.379,
+      "mae": 21.6752,
+      "n": 560,
+      "wape": 0.12307
+     },
+     "band:weekend": {
+      "actual_total": 66556.0,
+      "bias": -9.9974,
+      "mae": 15.2909,
+      "n": 680,
+      "wape": 0.15623
+     },
+     "horizon_week:1": {
+      "actual_total": 101801.0,
+      "bias": -9.4389,
+      "mae": 21.1984,
+      "n": 715,
+      "wape": 0.14889
+     },
+     "horizon_week:2": {
+      "actual_total": 95676.0,
+      "bias": -0.8725,
+      "mae": 15.6988,
+      "n": 715,
+      "wape": 0.11732
+     },
+     "horizon_week:3": {
+      "actual_total": 70797.0,
+      "bias": -5.6658,
+      "mae": 14.199,
+      "n": 715,
+      "wape": 0.1434
+     },
+     "horizon_week:4": {
+      "actual_total": 96084.0,
+      "bias": -1.4431,
+      "mae": 16.3538,
+      "n": 715,
+      "wape": 0.1217
+     },
+     "overall": {
+      "actual_total": 364358.0,
+      "bias": -4.3551,
+      "mae": 16.8625,
+      "n": 2860,
+      "wape": 0.13236
+     },
+     "route:R1": {
+      "actual_total": 117244.0,
+      "bias": -17.6695,
+      "mae": 29.7749,
+      "n": 476,
+      "wape": 0.12088
+     },
+     "route:R2": {
+      "actual_total": 68583.0,
+      "bias": 0.5942,
+      "mae": 18.7224,
+      "n": 476,
+      "wape": 0.12994
+     },
+     "route:R3": {
+      "actual_total": 11649.0,
+      "bias": 3.8595,
+      "mae": 12.8029,
+      "n": 140,
+      "wape": 0.15387
+     },
+     "route:R4": {
+      "actual_total": 28963.0,
+      "bias": -3.2274,
+      "mae": 8.6374,
+      "n": 476,
+      "wape": 0.14195
+     },
+     "route:R5": {
+      "actual_total": 92541.0,
+      "bias": -7.4933,
+      "mae": 26.0458,
+      "n": 476,
+      "wape": 0.13397
+     },
+     "route:R6": {
+      "actual_total": 10564.0,
+      "bias": 0.2443,
+      "mae": 5.8285,
+      "n": 340,
+      "wape": 0.18759
+     },
+     "route:R7": {
+      "actual_total": 34814.0,
+      "bias": 0.3192,
+      "mae": 10.2074,
+      "n": 476,
+      "wape": 0.13956
+     },
+     "route_band:R1:am_peak": {
+      "actual_total": 20495.0,
+      "bias": -21.4546,
+      "mae": 36.0074,
+      "n": 60,
+      "wape": 0.10541
+     },
+     "route_band:R1:evening": {
+      "actual_total": 13364.0,
+      "bias": -14.2861,
+      "mae": 22.7501,
+      "n": 80,
+      "wape": 0.13619
+     },
+     "route_band:R1:midday": {
+      "actual_total": 29485.0,
+      "bias": -9.6483,
+      "mae": 26.059,
+      "n": 120,
+      "wape": 0.10606
+     },
+     "route_band:R1:pm_peak": {
+      "actual_total": 30706.0,
+      "bias": -28.6125,
+      "mae": 42.5644,
+      "n": 80,
+      "wape": 0.1109
+     },
+     "route_band:R1:weekend": {
+      "actual_total": 23194.0,
+      "bias": -18.6303,
+      "mae": 26.9131,
+      "n": 136,
+      "wape": 0.15781
+     },
+     "route_band:R2:am_peak": {
+      "actual_total": 9176.0,
+      "bias": 17.4173,
+      "mae": 20.4018,
+      "n": 60,
+      "wape": 0.1334
+     },
+     "route_band:R2:evening": {
+      "actual_total": 7591.0,
+      "bias": 2.2236,
+      "mae": 14.3135,
+      "n": 80,
+      "wape": 0.15085
+     },
+     "route_band:R2:midday": {
+      "actual_total": 20700.0,
+      "bias": 2.6788,
+      "mae": 18.0995,
+      "n": 120,
+      "wape": 0.10492
+     },
+     "route_band:R2:pm_peak": {
+      "actual_total": 17307.0,
+      "bias": 9.2604,
+      "mae": 23.317,
+      "n": 80,
+      "wape": 0.10778
+     },
+     "route_band:R2:weekend": {
+      "actual_total": 13809.0,
+      "bias": -14.7233,
+      "mae": 18.4218,
+      "n": 136,
+      "wape": 0.18143
+     },
+     "route_band:R3:am_peak": {
+      "actual_total": 5665.0,
+      "bias": 2.098,
+      "mae": 12.0691,
+      "n": 60,
+      "wape": 0.12783
+     },
+     "route_band:R3:evening": {
+      "actual_total": 0.0,
+      "bias": null,
+      "mae": null,
+      "n": 0,
+      "undefined": "NO_SCHEDULED_SERVICE",
+      "wape": null
+     },
+     "route_band:R3:midday": {
+      "actual_total": 0.0,
+      "bias": null,
+      "mae": null,
+      "n": 0,
+      "undefined": "NO_SCHEDULED_SERVICE",
+      "wape": null
+     },
+     "route_band:R3:pm_peak": {
+      "actual_total": 5984.0,
+      "bias": 5.1807,
+      "mae": 13.3532,
+      "n": 80,
+      "wape": 0.17852
+     },
+     "route_band:R3:weekend": {
+      "actual_total": 0.0,
+      "bias": null,
+      "mae": null,
+      "n": 0,
+      "undefined": "NO_SCHEDULED_SERVICE",
+      "wape": null
+     },
+     "route_band:R4:am_peak": {
+      "actual_total": 3641.0,
+      "bias": 3.2219,
+      "mae": 8.2191,
+      "n": 60,
+      "wape": 0.13544
+     },
+     "route_band:R4:evening": {
+      "actual_total": 3138.0,
+      "bias": -1.4857,
+      "mae": 5.4783,
+      "n": 80,
+      "wape": 0.13966
+     },
+     "route_band:R4:midday": {
+      "actual_total": 9410.0,
+      "bias": -6.7597,
+      "mae": 11.4604,
+      "n": 120,
+      "wape": 0.14615
+     },
+     "route_band:R4:pm_peak": {
+      "actual_total": 7274.0,
+      "bias": -1.7597,
+      "mae": 11.4741,
+      "n": 80,
+      "wape": 0.12619
+     },
+     "route_band:R4:weekend": {
+      "actual_total": 5500.0,
+      "bias": -4.8436,
+      "mae": 6.5208,
+      "n": 136,
+      "wape": 0.16124
+     },
+     "route_band:R5:am_peak": {
+      "actual_total": 16588.0,
+      "bias": -10.8562,
+      "mae": 37.4915,
+      "n": 60,
+      "wape": 0.13561
+     },
+     "route_band:R5:evening": {
+      "actual_total": 10613.0,
+      "bias": -6.122,
+      "mae": 19.7942,
+      "n": 80,
+      "wape": 0.14921
+     },
+     "route_band:R5:midday": {
+      "actual_total": 23649.0,
+      "bias": -1.8063,
+      "mae": 28.3568,
+      "n": 120,
+      "wape": 0.14389
+     },
+     "route_band:R5:pm_peak": {
+      "actual_total": 24322.0,
+      "bias": -7.9997,
+      "mae": 38.5961,
+      "n": 80,
+      "wape": 0.12695
+     },
+     "route_band:R5:weekend": {
+      "actual_total": 17369.0,
+      "bias": -11.5366,
+      "mae": 15.2521,
+      "n": 136,
+      "wape": 0.11942
+     },
+     "route_band:R6:am_peak": {
+      "actual_total": 2361.0,
+      "bias": -1.0993,
+      "mae": 6.822,
+      "n": 60,
+      "wape": 0.17337
+     },
+     "route_band:R6:evening": {
+      "actual_total": 1081.0,
+      "bias": 2.082,
+      "mae": 3.7813,
+      "n": 80,
+      "wape": 0.27983
+     },
+     "route_band:R6:midday": {
+      "actual_total": 3573.0,
+      "bias": -0.1248,
+      "mae": 5.4745,
+      "n": 120,
+      "wape": 0.18386
+     },
+     "route_band:R6:pm_peak": {
+      "actual_total": 3549.0,
+      "bias": -0.0318,
+      "mae": 7.6617,
+      "n": 80,
+      "wape": 0.17271
+     },
+     "route_band:R6:weekend": {
+      "actual_total": 0.0,
+      "bias": null,
+      "mae": null,
+      "n": 0,
+      "undefined": "NO_SCHEDULED_SERVICE",
+      "wape": null
+     },
+     "route_band:R7:am_peak": {
+      "actual_total": 6311.0,
+      "bias": 0.2688,
+      "mae": 10.1945,
+      "n": 60,
+      "wape": 0.09692
+     },
+     "route_band:R7:evening": {
+      "actual_total": 3605.0,
+      "bias": 0.7012,
+      "mae": 8.0037,
+      "n": 80,
+      "wape": 0.17761
+     },
+     "route_band:R7:midday": {
+      "actual_total": 8728.0,
+      "bias": 0.745,
+      "mae": 9.6233,
+      "n": 120,
+      "wape": 0.13231
+     },
+     "route_band:R7:pm_peak": {
+      "actual_total": 9486.0,
+      "bias": 0.3097,
+      "mae": 14.7597,
+      "n": 80,
+      "wape": 0.12448
+     },
+     "route_band:R7:weekend": {
+      "actual_total": 6684.0,
+      "bias": -0.2534,
+      "mae": 9.3469,
+      "n": 136,
+      "wape": 0.19018
+     }
+    },
+    "model_version": "pr-8cb3107ef02b"
+   }
+  },
+  "origin_week": 26,
+  "test_weeks": [
+   26,
+   29
+  ]
+ },
+ "synthetic": true
+}

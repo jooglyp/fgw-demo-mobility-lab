@@ -12,10 +12,12 @@ label_sample_reviewed:
 
 holdout_run:
   # Path of the held-out run folder and the revision it was produced on.
-  run: null
-  code_version: null
+  # Run once on 2026-12-21 (UTC). The report is copied to evals/reports/holdout-local-model.md.
+  run: var/runs/20261221T052623Z-holdout-local-model
+  code_version: a41a5294908e9fac1fdef2700e74a6eddca348f7
 
 local_model_eval:
   # Path of the local-model development run folder and the revision it was produced on.
-  run: null
-  code_version: null
+  # The report is copied to evals/reports/dev-local-model.md.
+  run: var/runs/20261221T045948Z-dev-local-model
+  code_version: a41a5294908e9fac1fdef2700e74a6eddca348f7

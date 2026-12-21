@@ -17,7 +17,7 @@
 <line x1="290" y1="214" x2="720" y2="214" stroke="#c2c2c2" stroke-width="1"/>
 <text x="24.0" y="110.0" font-size="13" font-weight="600" fill="#191919" text-anchor="start">Forecast, schedule unchanged</text>
 <text x="24.0" y="127.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start">Bar: forecast interval (about 8 in 10)</text>
-<rect x="388.0" y="107" width="131.2" height="10" rx="5" fill="#84b9f3" fill-opacity="0.3"><title>Bar: forecast interval (about 8 in 10): 2,456 to 3,066</title></rect>
+<rect x="382.7" y="107" width="141.9" height="10" rx="5" fill="#84b9f3" fill-opacity="0.3"><title>Bar: forecast interval (about 8 in 10): 2,431 to 3,091</title></rect>
 <circle cx="453.6" cy="112" r="6" fill="#84b9f3" stroke="#ffffff" stroke-width="2"><title>Forecast, schedule unchanged: 2,761 boardings per week</title></circle>
 <text x="453.6" y="98.0" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">2,761</text>
 <text x="24.0" y="174.0" font-size="13" font-weight="600" fill="#191919" text-anchor="start">Scenario, headway 10 to 7 minutes</text>
@@ -26,5 +26,5 @@
 <circle cx="544.6" cy="176" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Scenario, headway 10 to 7 minutes: 3,184 boardings per week</title></circle>
 <text x="544.6" y="162.0" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">3,184</text>
 <text x="24.0" y="260.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start">A scenario is a calculation from stated assumptions. It is not an observed effect.</text>
-<text x="24.0" y="277.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start">Result res_f053cb86fc52d1da. Model pr-6e168b14c8d4. Rule scenario-rule/1.</text>
+<text x="24.0" y="277.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start">Result res_48347a87bfe0e34e. Model pr-8cb3107ef02b. Rule scenario-rule/1.</text>
 </svg>

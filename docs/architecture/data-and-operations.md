@@ -28,7 +28,7 @@ Design only. The demo keeps everything until `make clean`. A real deployment wou
 
 | Part | Limit in this repository | What would change first |
 | --- | --- | --- |
-| Question path | One process answers a scenario question in about 0.1 s with the test double (see `docs/load-test.md`). With the local model on a laptop CPU a question takes tens of seconds | The language model. It is the only slow call and it is behind one adapter |
+| Question path | With the test double a single question takes about 0.15 s, and about 0.6 s when eight clients ask at once in one process (see `docs/load-test.md`). With the local model on a laptop CPU a question takes about 20 s, or about 3 s when the explanation is the plain report | The language model. It is the only slow call and it is behind one adapter |
 | Forecast for a question | Computed from stored coefficients and hourly means; no fitting | Cache per model version if profiles show it matters |
 | Batch run | Fits on 26 weeks of seven routes in about a second | A real table would need the fit moved out of the web image's memory budget, and incremental ingestion |
 | Worker | One polling loop per process; jobs are leased, so several workers are safe | Lease renewal for long steps (not built: a step longer than the lease can be picked up twice; saved steps and the effect key keep the result correct) |
